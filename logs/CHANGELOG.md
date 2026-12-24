@@ -1,5 +1,15 @@
 # Change record
 
+## 2026-12-24 All Coral Cover and NCRMP
+
+Shared the analysis report figure cards and zoom controls with the cover page.
+Archived the prior all_coral_cover.qmd and docs/all_coral_cover_files/ under
+archive/2026-12-24_before_cover_redesign/ with the figures in docs/cover_figures/.
+The new page embeds three SVGs.
+Switched the NCRMP map from CARTO to OpenStreetMap and retained Esri imagery.
+Verified the same 283 station records and species metadata against the separate
+NCRMP build. The homepage already used OpenStreetMap and Esri.
+
 ## 2026-12-24 Report redesign and November surveys
 
 Replaced the public report tables with an overview and eight figure tabs.

@@ -1,210 +1,73 @@
 ---
 title: "All Coral Cover"
-format:
-  html:
-    theme:
-      - cosmo
-      - styles.scss
-    toc: true
-    code-fold: true
-    embed-resources: false
+page-layout: full
+toc: false
 execute:
   echo: false
   warning: false
   message: false
 ---
 
-## Overview
-
-This section contains whole-plot coral cover results for **all coral annotations**, not just tracked outplants. Every plot uses the same workflow and appears on this page as soon as its survey exports are added to `data_raw/All_Coral/` and its plot config is completed under `config/all_coral_survey_files/`.
-
-Plots A through H share this page. Only configured surveys are analyzed; plots awaiting data are not assigned zero cover.
-
 ```{r}
-#| label: all-coral-setup
+#| include: false
 
-library(tidyverse)
-library(knitr)
+# Rebuild the full set of observations, QA checks and downloads in the background.
+source("R/04_all_coral_cover_workflow.R")
+source("R/report_figures.R")
 
-report_path <- knitr::current_input(dir = TRUE)
-report_dir <- if (!is.null(report_path)) {
-  dirname(normalizePath(report_path, mustWork = TRUE))
-} else {
-  getwd()
+# Keep the same date colours for area, cover and the species comparison.
+survey_totals <- all_coral_cover_summary |>
+  arrange(plot, survey_date) |>
+  mutate(survey = factor(format(survey_date, "%d %b %Y"), levels = survey_labels))
+date_colours <- setNames(survey_colors[seq_along(survey_labels)], survey_labels)
+
+survey_bars <- function(records, metric, suffix) {
+  ggplot(records, aes(survey, .data[[metric]], fill = survey)) +
+    geom_col(width = 0.55, show.legend = FALSE) +
+    geom_text(aes(label = sprintf("%.2f%s", .data[[metric]], suffix)),
+              vjust = -0.65, size = 5, fontface = "bold", colour = ink) +
+    scale_fill_manual(values = date_colours) +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.18))) +
+    labs(x = NULL, y = NULL)
 }
+```
 
-project_root <- report_dir
-while (!dir.exists(file.path(project_root, "config", "all_coral_survey_files"))) {
-  parent_dir <- dirname(project_root)
-  if (identical(parent_dir, project_root)) {
-    stop(
-      "Could not find config/all_coral_survey_files/. ",
-      "Render this page from inside Coral_survivorship_project.",
-      call. = FALSE
-    )
-  }
-  project_root <- parent_dir
+<div class="reef-hero">
+<span>St. Thomas &nbsp; / &nbsp; Reef monitoring</span>
+<h1>All coral cover</h1>
+<p>See how much of the reef corals covered on each survey date. These measurements include both naturally occurring corals and restoration outplants. Select a figure to enlarge it.</p>
+</div>
+
+```{r}
+#| results: asis
+
+for (site in unique(survey_totals$plot)) {
+  visits <- filter(survey_totals, plot == site)
+  site_name <- sub("^Plot ", "Coki ", site)
+  latest <- slice_tail(visits, n = 1)
+  cat(sprintf('<div class="reef-intro"><div><span>Latest survey · %s</span><h2>%s</h2></div><p>Corals occupied <strong>%.2f%%</strong> of the %.3f m² survey area at the latest visit.</p></div>\n',
+              as.character(latest$survey), site_name, latest$percent_coral_cover, latest$plot_area_m2))
+
+  cat('<div class="reef-grid">\n')
+  figure_card("Coral cover",
+              "Each bar shows the percentage of the full survey area covered by coral.",
+              survey_bars(visits, "percent_coral_cover", "%"))
+  figure_card("Mapped coral area",
+              "The same corals measured in square metres from the overhead reef images.",
+              survey_bars(visits, "total_coral_area_m2", " m²"))
+  cat('</div>\n')
+
+  # Use the same species ranking and grouping as the exported analysis.
+  species <- filter(all_coral_species_plot_data, plot == site_name)
+  comparison <- ggplot(species, aes(percent_plot_cover, species_group, fill = survey)) +
+    geom_col(position = position_dodge(width = 0.8), width = 0.68, orientation = "y") +
+    scale_fill_manual(values = date_colours) +
+    scale_x_continuous(labels = scales::label_number(accuracy = 0.01, suffix = "%")) +
+    labs(x = "Share of the whole survey area", y = NULL)
+  figure_card("Cover by species",
+              sprintf("Compare the share of the reef covered by each coral class. The %s largest classes by total mapped area across surveys appear individually. The remaining classes are grouped together.", n_top_species),
+              comparison, 9, 6.2)
 }
-
-knitr::opts_knit$set(root.dir = project_root)
-setwd(project_root)
-source(file.path(project_root, "R", "04_all_coral_cover_workflow.R"))
 ```
 
-## Plot Status
-
-This table shows which plots currently have whole-plot survey files configured. A plot will populate the figures and tables below automatically after its config rows and annotation exports are added.
-
-```{r}
-#| label: all-coral-plot-status
-
-plot_status <- tibble(plot = paste("Plot", LETTERS[1:8])) |>
-  left_join(
-    all_coral_config |>
-      group_by(plot) |>
-      summarise(
-        surveys = n_distinct(survey_date),
-        first_survey = min(survey_date),
-        latest_survey = max(survey_date),
-        .groups = "drop"
-      ),
-    by = "plot"
-  ) |>
-  mutate(
-    status = if_else(is.na(surveys), "Not configured", "Configured"),
-    surveys = replace_na(surveys, 0L)
-  ) |>
-  select(plot, status, surveys, first_survey, latest_survey)
-
-plot_status |>
-  kable(
-    col.names = c("Plot", "Status", "Surveys", "First survey", "Latest survey")
-  )
-```
-
-## Coral Cover Through Time
-
-Percent coral cover is calculated as the summed area of all coral annotations divided by the configured plot area. TagLab areas in cm² are divided by 10,000 to obtain m². Plot A uses the
-user-confirmed 425.561 m² plot area. Labels classified as `Empty` are excluded.
-
-```{r}
-#| label: all-coral-cover-plot
-#| fig-width: 9
-#| fig-height: 5
-#| fig-alt: "Line plot of whole-plot coral cover through time for configured plots, with survey dates on the x-axis and coral cover percentage on the y-axis."
-
-all_coral_cover_plot
-```
-
-```{r}
-#| label: all-coral-cover-table
-
-all_coral_cover_summary |>
-  mutate(
-    total_coral_area_m2 = round(total_coral_area_m2, 3),
-    percent_coral_cover = round(percent_coral_cover, 2)
-  ) |>
-  select(
-    plot, survey_date, n_annotations, n_species_classes,
-    total_coral_area_m2, plot_area_m2, percent_coral_cover
-  ) |>
-  kable(
-    col.names = c(
-      "Plot", "Survey date", "Annotations", "Coral classes",
-      "Coral area (m2)", "Plot area (m2)", "Coral cover (%)"
-    )
-  )
-```
-
-## Cover by Species
-
-Horizontal bars compare measured cover by species at each survey date. Colors identify dates, so each species can be compared directly across surveys. The eight largest classes across the configured surveys are shown separately and the remaining classes are grouped as `Other coral classes`.
-
-```{r}
-#| label: all-coral-species-cover-plot
-#| fig-width: 10
-#| fig-height: 7
-#| fig-alt: "Horizontal bars grouped by coral species, comparing measured percent plot cover at each survey date for each configured plot."
-
-all_coral_species_cover_plot
-```
-
-The table below lists the ten coral classes with the most annotated area in each plot's latest survey.
-
-```{r}
-#| label: all-coral-latest-species-table
-
-latest_species_cover <- all_coral_species_cover_summary |>
-  group_by(plot) |>
-  filter(survey_date == max(survey_date)) |>
-  slice_max(species_area_m2, n = 10, with_ties = FALSE) |>
-  ungroup() |>
-  mutate(
-    species_area_m2 = round(species_area_m2, 3),
-    percent_plot_cover = round(percent_plot_cover, 2),
-    percent_of_coral_cover = round(percent_of_coral_cover, 1)
-  ) |>
-  select(
-    plot, survey_date, species, n_annotations, species_area_m2,
-    percent_plot_cover, percent_of_coral_cover
-  )
-
-latest_species_cover |>
-  kable(
-    col.names = c(
-      "Plot", "Survey date", "Coral class", "Annotations", "Area (m2)",
-      "Plot cover (%)", "Share of coral cover (%)"
-    )
-  )
-```
-
-## QA/QC
-
-Check this section before interpreting or publishing new surveys. Date mismatches indicate that an export's TagLab date does not match the survey date recorded in the config. Missing sections indicate that an expected photomosaic section was not found.
-
-```{r}
-#| label: all-coral-file-audit
-
-all_coral_file_audit |>
-  select(plot, survey_date, file, sheet, file_exists) |>
-  kable(
-    col.names = c("Plot", "Survey date", "Source file", "Sheet", "File exists")
-  )
-```
-
-```{r}
-#| label: all-coral-survey-qa
-
-all_coral_survey_qa |>
-  select(
-    plot, survey_date, observed_sections, missing_sections,
-    taglab_dates, n_date_mismatches, n_missing_species,
-    n_missing_area, n_duplicate_annotation_ids
-  ) |>
-  kable(
-    col.names = c(
-      "Plot", "Survey date", "Observed sections", "Missing sections",
-      "TagLab dates", "Date mismatches", "Missing class", "Missing area",
-      "Duplicate annotation IDs"
-    )
-  )
-```
-
-## Downloads
-
--   Detailed observations: `data_processed/all_corals/all_coral_observations.csv.gz`
--   Cover summary: `outputs/Tables/all_corals/all_coral_cover_summary.csv`
--   Species cover summary: `outputs/Tables/all_corals/all_coral_species_cover_summary.csv`
--   Survey QA: `outputs/Tables/all_corals/all_coral_survey_qa.csv`
--   Section QA: `outputs/Tables/all_corals/all_coral_section_qa.csv`
--   File audit: `outputs/Tables/all_corals/all_coral_file_audit.csv`
-
-## Adding Another Plot
-
-1. Put the reviewed section CSVs or combined Excel workbooks under `data_raw/All_Coral/Plot_<letter>/<year>/`.
-2. Add one row per source file to `config/all_coral_survey_files/Plot_<letter>.csv`.
-3. Use either the section CSVs or their combined workbook for each survey, never both. Confirm area units, plot area, and expected sections.
-4. Render the Quarto website.
-5. Check the file audit and QA/QC tables before publishing.
-
-No new Quarto page or navigation item is needed for later plots; they will join this section automatically.
+{{< include _figure_viewer.qmd >}}

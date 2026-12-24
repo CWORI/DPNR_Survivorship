@@ -111,26 +111,12 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#plot-status" id="toc-plot-status" class="nav-link" data-scroll-target="#plot-status">Plot Status</a></li>
-  <li><a href="#coral-cover-through-time" id="toc-coral-cover-through-time" class="nav-link" data-scroll-target="#coral-cover-through-time">Coral Cover Through Time</a></li>
-  <li><a href="#cover-by-species" id="toc-cover-by-species" class="nav-link" data-scroll-target="#cover-by-species">Cover by Species</a></li>
-  <li><a href="#qaqc" id="toc-qaqc" class="nav-link" data-scroll-target="#qaqc">QA/QC</a></li>
-  <li><a href="#downloads" id="toc-downloads" class="nav-link" data-scroll-target="#downloads">Downloads</a></li>
-  <li><a href="#adding-another-plot" id="toc-adding-another-plot" class="nav-link" data-scroll-target="#adding-another-plot">Adding Another Plot</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -139,7 +125,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page">
 
     
   
@@ -151,427 +137,78 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>This section contains whole-plot coral cover results for <strong>all coral annotations</strong>, not just tracked outplants. Every plot uses the same workflow and appears on this page as soon as its survey exports are added to <code>data_raw/All_Coral/</code> and its plot config is completed under <code>config/all_coral_survey_files/</code>.</p>
-<p>Plots A through H share this page. Only configured surveys are analyzed; plots awaiting data are not assigned zero cover.</p>
-</section>
-<section id="plot-status" class="level2">
-<h2 class="anchored" data-anchor-id="plot-status">Plot Status</h2>
-<p>This table shows which plots currently have whole-plot survey files configured. A plot will populate the figures and tables below automatically after its config rows and annotation exports are added.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Plot</th>
-<th style="text-align: left;">Status</th>
-<th style="text-align: right;">Surveys</th>
-<th style="text-align: left;">First survey</th>
-<th style="text-align: left;">Latest survey</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">Configured</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: left;">2025-11-14</td>
-<td style="text-align: left;">2026-04-21</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot B</td>
-<td style="text-align: left;">Not configured</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">NA</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Plot C</td>
-<td style="text-align: left;">Not configured</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">NA</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot D</td>
-<td style="text-align: left;">Not configured</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">NA</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Plot E</td>
-<td style="text-align: left;">Not configured</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">NA</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot F</td>
-<td style="text-align: left;">Not configured</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">NA</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Plot G</td>
-<td style="text-align: left;">Not configured</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">NA</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot H</td>
-<td style="text-align: left;">Not configured</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">NA</td>
-</tr>
-</tbody>
-</table>
+<div class="reef-hero">
+<span>St.&nbsp;Thomas &nbsp; / &nbsp; Reef monitoring</span>
+<h1>
+All coral cover
+</h1>
+<p>
+See how much of the reef corals covered on each survey date. These measurements include both naturally occurring corals and restoration outplants. Select a figure to enlarge it.
+</p>
 </div>
-</div>
-</section>
-<section id="coral-cover-through-time" class="level2">
-<h2 class="anchored" data-anchor-id="coral-cover-through-time">Coral Cover Through Time</h2>
-<p>Percent coral cover is calculated as the summed area of all coral annotations divided by the configured plot area. TagLab areas in cm² are divided by 10,000 to obtain m². Plot A uses the user-confirmed 425.561 m² plot area. Labels classified as <code>Empty</code> are excluded.</p>
-<div class="cell">
-<div class="cell-output-display">
+<div class="reef-intro">
 <div>
-<figure class="figure">
-<p><img src="all_coral_cover_files/figure-html/all-coral-cover-plot-1.svg" class="img-fluid figure-img" alt="Line plot of whole-plot coral cover through time for configured plots, with survey dates on the x-axis and coral cover percentage on the y-axis."></p>
-</figure>
+<span>Latest survey · 21 Apr 2026</span>
+<h2 class="anchored">
+Coki A
+</h2>
 </div>
+<p>
+Corals occupied <strong>2.02%</strong> of the 425.561 m² survey area at the latest visit.
+</p>
 </div>
+<div class="reef-grid">
+<article class="reef-card">
+<h3 class="anchored">
+Coral cover
+</h3>
+<p>
+Each bar shows the percentage of the full survey area covered by coral.
+</p>
+<button type="button" class="reef-zoom" aria-label="Enlarge Coral cover">
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnID8+CjxzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB4bWxuczp4bGluaz0naHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluaycgY2xhc3M9J3N2Z2xpdGUnIHdpZHRoPSc0MzIuMDBwdCcgaGVpZ2h0PScyNTkuMjBwdCcgdmlld0JveD0nMCAwIDQzMi4wMCAyNTkuMjAnPgo8ZGVmcz4KICA8c3R5bGUgdHlwZT0ndGV4dC9jc3MnPjwhW0NEQVRBWwogICAgLnN2Z2xpdGUgbGluZSwgLnN2Z2xpdGUgcG9seWxpbmUsIC5zdmdsaXRlIHBvbHlnb24sIC5zdmdsaXRlIHBhdGgsIC5zdmdsaXRlIHJlY3QsIC5zdmdsaXRlIGNpcmNsZSB7CiAgICAgIGZpbGw6IG5vbmU7CiAgICAgIHN0cm9rZTogIzAwMDAwMDsKICAgICAgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kOwogICAgICBzdHJva2UtbGluZWpvaW46IHJvdW5kOwogICAgICBzdHJva2UtbWl0ZXJsaW1pdDogMTAuMDA7CiAgICB9CiAgICAuc3ZnbGl0ZSB0ZXh0IHsKICAgICAgd2hpdGUtc3BhY2U6IHByZTsKICAgIH0KICBdXT48L3N0eWxlPgo8L2RlZnM+CjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIHN0eWxlPSdzdHJva2U6IG5vbmU7IGZpbGw6ICNGRkZGRkY7Jy8+CjxkZWZzPgogIDxjbGlwUGF0aCBpZD0nY3BNQzR3TUh3ME16SXVNREI4TUM0d01Id3lOVGt1TWpBPSc+CiAgICA8cmVjdCB4PScwLjAwJyB5PScwLjAwJyB3aWR0aD0nNDMyLjAwJyBoZWlnaHQ9JzI1OS4yMCcgLz4KICA8L2NsaXBQYXRoPgo8L2RlZnM+CjxnIGNsaXAtcGF0aD0ndXJsKCNjcE1DNHdNSHcwTXpJdU1EQjhNQzR3TUh3eU5Ua3VNakE9KSc+CjxyZWN0IHg9Jy0wLjAwMDAwMDAwMDAwMDAzMicgeT0nMC4wMDAwMDAwMDAwMDAwNTcnIHdpZHRoPSc0MzIuMDAnIGhlaWdodD0nMjU5LjIwJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6IG5vbmU7IGZpbGw6ICNGRkZGRkY7JyAvPgo8L2c+CjxkZWZzPgogIDxjbGlwUGF0aCBpZD0nY3BNekV1TnpsOE5ERTNMakEyZkRrdU9UWjhNak0wTGpRMSc+CiAgICA8cmVjdCB4PSczMS43OScgeT0nOS45Nicgd2lkdGg9JzM4NS4yNicgaGVpZ2h0PScyMjQuNDknIC8+CiAgPC9jbGlwUGF0aD4KPC9kZWZzPgo8ZyBjbGlwLXBhdGg9J3VybCgjY3BNekV1TnpsOE5ERTNMakEyZkRrdU9UWjhNak0wTGpRMSknPgo8cG9seWxpbmUgcG9pbnRzPSczMS43OSwyMzQuNDUgNDE3LjA2LDIzNC40NSAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogI0UxRUJFQjsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7JyAvPgo8cG9seWxpbmUgcG9pbnRzPSczMS43OSwxODcuNDQgNDE3LjA2LDE4Ny40NCAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogI0UxRUJFQjsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7JyAvPgo8cG9seWxpbmUgcG9pbnRzPSczMS43OSwxNDAuNDIgNDE3LjA2LDE0MC40MiAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogI0UxRUJFQjsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7JyAvPgo8cG9seWxpbmUgcG9pbnRzPSczMS43OSw5My40MSA0MTcuMDYsOTMuNDEgJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6ICNFMUVCRUI7IHN0cm9rZS1saW5lY2FwOiBidXR0OycgLz4KPHBvbHlsaW5lIHBvaW50cz0nMzEuNzksNDYuNDAgNDE3LjA2LDQ2LjQwICcgc3R5bGU9J3N0cm9rZS13aWR0aDogMS4zNjsgc3Ryb2tlOiAjRTFFQkVCOyBzdHJva2UtbGluZWNhcDogYnV0dDsnIC8+CjxyZWN0IHg9Jzg4LjcxJyB5PSc3Ny4yNicgd2lkdGg9Jzk2LjMyJyBoZWlnaHQ9JzE1Ny4xOScgc3R5bGU9J3N0cm9rZS13aWR0aDogMS4zNjsgc3Ryb2tlOiBub25lOyBzdHJva2UtbGluZWNhcDogYnV0dDsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlcjsgZmlsbDogIzI0NDY1QzsnIC8+CjxyZWN0IHg9JzI2My44MycgeT0nNDQuMjEnIHdpZHRoPSc5Ni4zMicgaGVpZ2h0PScxOTAuMjQnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogbm9uZTsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IGZpbGw6ICMyMThDODM7JyAvPgo8dGV4dCB4PScxMzYuODYnIHk9JzcwLjYxJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBzdHlsZT0nZm9udC1zaXplOiAxNC4yM3B4OyBmb250LXdlaWdodDogYm9sZDtmaWxsOiAjMTUzQjQ2OyBmb250LWZhbWlseTogIkFyaWFsIjsnIHRleHRMZW5ndGg9JzQwLjMxcHgnIGxlbmd0aEFkanVzdD0nc3BhY2luZ0FuZEdseXBocyc+MS42NyU8L3RleHQ+Cjx0ZXh0IHg9JzMxMS45OCcgeT0nMzcuNTYnIHRleHQtYW5jaG9yPSdtaWRkbGUnIHN0eWxlPSdmb250LXNpemU6IDE0LjIzcHg7IGZvbnQtd2VpZ2h0OiBib2xkO2ZpbGw6ICMxNTNCNDY7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nNDAuMzFweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz4yLjAyJTwvdGV4dD4KPC9nPgo8ZyBjbGlwLXBhdGg9J3VybCgjY3BNQzR3TUh3ME16SXVNREI4TUM0d01Id3lOVGt1TWpBPSknPgo8dGV4dCB4PScyNS41MScgeT0nMjM4LjQ2JyB0ZXh0LWFuY2hvcj0nZW5kJyBzdHlsZT0nZm9udC1zaXplOiAxMS4yMHB4O2ZpbGw6ICMxNTNCNDY7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nMTUuNTVweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz4wLjA8L3RleHQ+Cjx0ZXh0IHg9JzI1LjUxJyB5PScxOTEuNDUnIHRleHQtYW5jaG9yPSdlbmQnIHN0eWxlPSdmb250LXNpemU6IDExLjIwcHg7ZmlsbDogIzE1M0I0NjsgZm9udC1mYW1pbHk6ICJBcmlhbCI7JyB0ZXh0TGVuZ3RoPScxNS41NXB4JyBsZW5ndGhBZGp1c3Q9J3NwYWNpbmdBbmRHbHlwaHMnPjAuNTwvdGV4dD4KPHRleHQgeD0nMjUuNTEnIHk9JzE0NC40NCcgdGV4dC1hbmNob3I9J2VuZCcgc3R5bGU9J2ZvbnQtc2l6ZTogMTEuMjBweDtmaWxsOiAjMTUzQjQ2OyBmb250LWZhbWlseTogIkFyaWFsIjsnIHRleHRMZW5ndGg9JzE1LjU1cHgnIGxlbmd0aEFkanVzdD0nc3BhY2luZ0FuZEdseXBocyc+MS4wPC90ZXh0Pgo8dGV4dCB4PScyNS41MScgeT0nOTcuNDInIHRleHQtYW5jaG9yPSdlbmQnIHN0eWxlPSdmb250LXNpemU6IDExLjIwcHg7ZmlsbDogIzE1M0I0NjsgZm9udC1mYW1pbHk6ICJBcmlhbCI7JyB0ZXh0TGVuZ3RoPScxNS41NXB4JyBsZW5ndGhBZGp1c3Q9J3NwYWNpbmdBbmRHbHlwaHMnPjEuNTwvdGV4dD4KPHRleHQgeD0nMjUuNTEnIHk9JzUwLjQxJyB0ZXh0LWFuY2hvcj0nZW5kJyBzdHlsZT0nZm9udC1zaXplOiAxMS4yMHB4O2ZpbGw6ICMxNTNCNDY7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nMTUuNTVweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz4yLjA8L3RleHQ+Cjx0ZXh0IHg9JzEzNi44NicgeT0nMjQ4Ljc1JyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBzdHlsZT0nZm9udC1zaXplOiAxMS4yMHB4O2ZpbGw6ICMxNTNCNDY7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nNjMuNDRweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz4xNCBOb3YgMjAyNTwvdGV4dD4KPHRleHQgeD0nMzExLjk4JyB5PScyNDguNzUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIHN0eWxlPSdmb250LXNpemU6IDExLjIwcHg7ZmlsbDogIzE1M0I0NjsgZm9udC1mYW1pbHk6ICJBcmlhbCI7JyB0ZXh0TGVuZ3RoPSc2MC45NXB4JyBsZW5ndGhBZGp1c3Q9J3NwYWNpbmdBbmRHbHlwaHMnPjIxIEFwciAyMDI2PC90ZXh0Pgo8L2c+Cjwvc3ZnPg==" alt="Coral cover">
+</button>
+</article>
+<article class="reef-card">
+<h3 class="anchored">
+Mapped coral area
+</h3>
+<p>
+The same corals measured in square metres from the overhead reef images.
+</p>
+<button type="button" class="reef-zoom" aria-label="Enlarge Mapped coral area">
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnID8+CjxzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB4bWxuczp4bGluaz0naHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluaycgY2xhc3M9J3N2Z2xpdGUnIHdpZHRoPSc0MzIuMDBwdCcgaGVpZ2h0PScyNTkuMjBwdCcgdmlld0JveD0nMCAwIDQzMi4wMCAyNTkuMjAnPgo8ZGVmcz4KICA8c3R5bGUgdHlwZT0ndGV4dC9jc3MnPjwhW0NEQVRBWwogICAgLnN2Z2xpdGUgbGluZSwgLnN2Z2xpdGUgcG9seWxpbmUsIC5zdmdsaXRlIHBvbHlnb24sIC5zdmdsaXRlIHBhdGgsIC5zdmdsaXRlIHJlY3QsIC5zdmdsaXRlIGNpcmNsZSB7CiAgICAgIGZpbGw6IG5vbmU7CiAgICAgIHN0cm9rZTogIzAwMDAwMDsKICAgICAgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kOwogICAgICBzdHJva2UtbGluZWpvaW46IHJvdW5kOwogICAgICBzdHJva2UtbWl0ZXJsaW1pdDogMTAuMDA7CiAgICB9CiAgICAuc3ZnbGl0ZSB0ZXh0IHsKICAgICAgd2hpdGUtc3BhY2U6IHByZTsKICAgIH0KICBdXT48L3N0eWxlPgo8L2RlZnM+CjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIHN0eWxlPSdzdHJva2U6IG5vbmU7IGZpbGw6ICNGRkZGRkY7Jy8+CjxkZWZzPgogIDxjbGlwUGF0aCBpZD0nY3BNQzR3TUh3ME16SXVNREI4TUM0d01Id3lOVGt1TWpBPSc+CiAgICA8cmVjdCB4PScwLjAwJyB5PScwLjAwJyB3aWR0aD0nNDMyLjAwJyBoZWlnaHQ9JzI1OS4yMCcgLz4KICA8L2NsaXBQYXRoPgo8L2RlZnM+CjxnIGNsaXAtcGF0aD0ndXJsKCNjcE1DNHdNSHcwTXpJdU1EQjhNQzR3TUh3eU5Ua3VNakE9KSc+CjxyZWN0IHg9JzAuMDAnIHk9JzAuMDAwMDAwMDAwMDAwMDU3JyB3aWR0aD0nNDMyLjAwJyBoZWlnaHQ9JzI1OS4yMCcgc3R5bGU9J3N0cm9rZS13aWR0aDogMS4zNjsgc3Ryb2tlOiBub25lOyBmaWxsOiAjRkZGRkZGOycgLz4KPC9nPgo8ZGVmcz4KICA8Y2xpcFBhdGggaWQ9J2NwTXpndU1ERjhOREUzTGpBMmZEa3VPVFo4TWpNMExqUTEnPgogICAgPHJlY3QgeD0nMzguMDEnIHk9JzkuOTYnIHdpZHRoPSczNzkuMDQnIGhlaWdodD0nMjI0LjQ5JyAvPgogIDwvY2xpcFBhdGg+CjwvZGVmcz4KPGcgY2xpcC1wYXRoPSd1cmwoI2NwTXpndU1ERjhOREUzTGpBMmZEa3VPVFo4TWpNMExqUTEpJz4KPHBvbHlsaW5lIHBvaW50cz0nMzguMDEsMjM0LjQ1IDQxNy4wNiwyMzQuNDUgJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6ICNFMUVCRUI7IHN0cm9rZS1saW5lY2FwOiBidXR0OycgLz4KPHBvbHlsaW5lIHBvaW50cz0nMzguMDEsMTc5LjIxIDQxNy4wNiwxNzkuMjEgJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6ICNFMUVCRUI7IHN0cm9rZS1saW5lY2FwOiBidXR0OycgLz4KPHBvbHlsaW5lIHBvaW50cz0nMzguMDEsMTIzLjk4IDQxNy4wNiwxMjMuOTggJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6ICNFMUVCRUI7IHN0cm9rZS1saW5lY2FwOiBidXR0OycgLz4KPHBvbHlsaW5lIHBvaW50cz0nMzguMDEsNjguNzQgNDE3LjA2LDY4Ljc0ICcgc3R5bGU9J3N0cm9rZS13aWR0aDogMS4zNjsgc3Ryb2tlOiAjRTFFQkVCOyBzdHJva2UtbGluZWNhcDogYnV0dDsnIC8+Cjxwb2x5bGluZSBwb2ludHM9JzM4LjAxLDEzLjUwIDQxNy4wNiwxMy41MCAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogI0UxRUJFQjsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7JyAvPgo8cmVjdCB4PSc5NC4wMScgeT0nNzcuMjYnIHdpZHRoPSc5NC43NicgaGVpZ2h0PScxNTcuMTknIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogbm9uZTsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IGZpbGw6ICMyNDQ2NUM7JyAvPgo8cmVjdCB4PScyNjYuMzAnIHk9JzQ0LjIxJyB3aWR0aD0nOTQuNzYnIGhlaWdodD0nMTkwLjI0JyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6IG5vbmU7IHN0cm9rZS1saW5lY2FwOiBidXR0OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBmaWxsOiAjMjE4QzgzOycgLz4KPHRleHQgeD0nMTQxLjM5JyB5PSc3MC42MScgdGV4dC1hbmNob3I9J21pZGRsZScgc3R5bGU9J2ZvbnQtc2l6ZTogMTQuMjNweDsgZm9udC13ZWlnaHQ6IGJvbGQ7ZmlsbDogIzE1M0I0NjsgZm9udC1mYW1pbHk6ICJBcmlhbCI7JyB0ZXh0TGVuZ3RoPSc0OS4wMHB4JyBsZW5ndGhBZGp1c3Q9J3NwYWNpbmdBbmRHbHlwaHMnPjcuMTEgbcKyPC90ZXh0Pgo8dGV4dCB4PSczMTMuNjgnIHk9JzM3LjU2JyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBzdHlsZT0nZm9udC1zaXplOiAxNC4yM3B4OyBmb250LXdlaWdodDogYm9sZDtmaWxsOiAjMTUzQjQ2OyBmb250LWZhbWlseTogIkFyaWFsIjsnIHRleHRMZW5ndGg9JzQ5LjAwcHgnIGxlbmd0aEFkanVzdD0nc3BhY2luZ0FuZEdseXBocyc+OC42MSBtwrI8L3RleHQ+CjwvZz4KPGcgY2xpcC1wYXRoPSd1cmwoI2NwTUM0d01IdzBNekl1TURCOE1DNHdNSHd5TlRrdU1qQT0pJz4KPHRleHQgeD0nMzEuNzQnIHk9JzIzOC40NicgdGV4dC1hbmNob3I9J2VuZCcgc3R5bGU9J2ZvbnQtc2l6ZTogMTEuMjBweDtmaWxsOiAjMTUzQjQ2OyBmb250LWZhbWlseTogIkFyaWFsIjsnIHRleHRMZW5ndGg9JzE1LjU1cHgnIGxlbmd0aEFkanVzdD0nc3BhY2luZ0FuZEdseXBocyc+MC4wPC90ZXh0Pgo8dGV4dCB4PSczMS43NCcgeT0nMTgzLjIzJyB0ZXh0LWFuY2hvcj0nZW5kJyBzdHlsZT0nZm9udC1zaXplOiAxMS4yMHB4O2ZpbGw6ICMxNTNCNDY7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nMTUuNTVweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz4yLjU8L3RleHQ+Cjx0ZXh0IHg9JzMxLjc0JyB5PScxMjcuOTknIHRleHQtYW5jaG9yPSdlbmQnIHN0eWxlPSdmb250LXNpemU6IDExLjIwcHg7ZmlsbDogIzE1M0I0NjsgZm9udC1mYW1pbHk6ICJBcmlhbCI7JyB0ZXh0TGVuZ3RoPScxNS41NXB4JyBsZW5ndGhBZGp1c3Q9J3NwYWNpbmdBbmRHbHlwaHMnPjUuMDwvdGV4dD4KPHRleHQgeD0nMzEuNzQnIHk9JzcyLjc1JyB0ZXh0LWFuY2hvcj0nZW5kJyBzdHlsZT0nZm9udC1zaXplOiAxMS4yMHB4O2ZpbGw6ICMxNTNCNDY7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nMTUuNTVweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz43LjU8L3RleHQ+Cjx0ZXh0IHg9JzMxLjc0JyB5PScxNy41MicgdGV4dC1hbmNob3I9J2VuZCcgc3R5bGU9J2ZvbnQtc2l6ZTogMTEuMjBweDtmaWxsOiAjMTUzQjQ2OyBmb250LWZhbWlseTogIkFyaWFsIjsnIHRleHRMZW5ndGg9JzIxLjc3cHgnIGxlbmd0aEFkanVzdD0nc3BhY2luZ0FuZEdseXBocyc+MTAuMDwvdGV4dD4KPHRleHQgeD0nMTQxLjM5JyB5PScyNDguNzUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIHN0eWxlPSdmb250LXNpemU6IDExLjIwcHg7ZmlsbDogIzE1M0I0NjsgZm9udC1mYW1pbHk6ICJBcmlhbCI7JyB0ZXh0TGVuZ3RoPSc2My40NHB4JyBsZW5ndGhBZGp1c3Q9J3NwYWNpbmdBbmRHbHlwaHMnPjE0IE5vdiAyMDI1PC90ZXh0Pgo8dGV4dCB4PSczMTMuNjgnIHk9JzI0OC43NScgdGV4dC1hbmNob3I9J21pZGRsZScgc3R5bGU9J2ZvbnQtc2l6ZTogMTEuMjBweDtmaWxsOiAjMTUzQjQ2OyBmb250LWZhbWlseTogIkFyaWFsIjsnIHRleHRMZW5ndGg9JzYwLjk1cHgnIGxlbmd0aEFkanVzdD0nc3BhY2luZ0FuZEdseXBocyc+MjEgQXByIDIwMjY8L3RleHQ+CjwvZz4KPC9zdmc+" alt="Mapped coral area">
+</button>
+</article>
 </div>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 7%">
-<col style="width: 13%">
-<col style="width: 13%">
-<col style="width: 15%">
-<col style="width: 17%">
-<col style="width: 16%">
-<col style="width: 17%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Plot</th>
-<th style="text-align: left;">Survey date</th>
-<th style="text-align: right;">Annotations</th>
-<th style="text-align: right;">Coral classes</th>
-<th style="text-align: right;">Coral area (m2)</th>
-<th style="text-align: right;">Plot area (m2)</th>
-<th style="text-align: right;">Coral cover (%)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2025-11-14</td>
-<td style="text-align: right;">1439</td>
-<td style="text-align: right;">19</td>
-<td style="text-align: right;">7.114</td>
-<td style="text-align: right;">425.561</td>
-<td style="text-align: right;">1.67</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: right;">1789</td>
-<td style="text-align: right;">19</td>
-<td style="text-align: right;">8.610</td>
-<td style="text-align: right;">425.561</td>
-<td style="text-align: right;">2.02</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-<section id="cover-by-species" class="level2">
-<h2 class="anchored" data-anchor-id="cover-by-species">Cover by Species</h2>
-<p>Horizontal bars compare measured cover by species at each survey date. Colors identify dates, so each species can be compared directly across surveys. The eight largest classes across the configured surveys are shown separately and the remaining classes are grouped as <code>Other coral classes</code>.</p>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="all_coral_cover_files/figure-html/all-coral-species-cover-plot-1.svg" class="img-fluid figure-img" alt="Horizontal bars grouped by coral species, comparing measured percent plot cover at each survey date for each configured plot."></p>
-</figure>
-</div>
-</div>
-</div>
-<p>The table below lists the ten coral classes with the most annotated area in each plot’s latest survey.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 6%">
-<col style="width: 11%">
-<col style="width: 20%">
-<col style="width: 11%">
-<col style="width: 9%">
-<col style="width: 14%">
-<col style="width: 24%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Plot</th>
-<th style="text-align: left;">Survey date</th>
-<th style="text-align: left;">Coral class</th>
-<th style="text-align: right;">Annotations</th>
-<th style="text-align: right;">Area (m2)</th>
-<th style="text-align: right;">Plot cover (%)</th>
-<th style="text-align: right;">Share of coral cover (%)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">Porites astreoides</td>
-<td style="text-align: right;">551</td>
-<td style="text-align: right;">1.679</td>
-<td style="text-align: right;">0.39</td>
-<td style="text-align: right;">19.5</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">Orbicella sp.</td>
-<td style="text-align: right;">304</td>
-<td style="text-align: right;">1.659</td>
-<td style="text-align: right;">0.39</td>
-<td style="text-align: right;">19.3</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">Orbicella franksi</td>
-<td style="text-align: right;">97</td>
-<td style="text-align: right;">1.611</td>
-<td style="text-align: right;">0.38</td>
-<td style="text-align: right;">18.7</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">Siderastrea siderea</td>
-<td style="text-align: right;">228</td>
-<td style="text-align: right;">1.082</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">12.6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">Montastrea cavernosa</td>
-<td style="text-align: right;">63</td>
-<td style="text-align: right;">0.900</td>
-<td style="text-align: right;">0.21</td>
-<td style="text-align: right;">10.5</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">Agaricia agaricites</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">0.343</td>
-<td style="text-align: right;">0.08</td>
-<td style="text-align: right;">4.0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">Orbicella faveolata</td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">0.281</td>
-<td style="text-align: right;">0.07</td>
-<td style="text-align: right;">3.3</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">Madracis decactis</td>
-<td style="text-align: right;">124</td>
-<td style="text-align: right;">0.266</td>
-<td style="text-align: right;">0.06</td>
-<td style="text-align: right;">3.1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">Orbicella annularis</td>
-<td style="text-align: right;">72</td>
-<td style="text-align: right;">0.192</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">2.2</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">Unidentified coral</td>
-<td style="text-align: right;">71</td>
-<td style="text-align: right;">0.190</td>
-<td style="text-align: right;">0.04</td>
-<td style="text-align: right;">2.2</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-<section id="qaqc" class="level2">
-<h2 class="anchored" data-anchor-id="qaqc">QA/QC</h2>
-<p>Check this section before interpreting or publishing new surveys. Date mismatches indicate that an export’s TagLab date does not match the survey date recorded in the config. Missing sections indicate that an expected photomosaic section was not found.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 8%">
-<col style="width: 14%">
-<col style="width: 54%">
-<col style="width: 7%">
-<col style="width: 14%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Plot</th>
-<th style="text-align: left;">Survey date</th>
-<th style="text-align: left;">Source file</th>
-<th style="text-align: left;">Sheet</th>
-<th style="text-align: left;">File exists</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2025-11-14</td>
-<td style="text-align: left;">Coki_PlotA_20251114_0-0.csv</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">TRUE</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2025-11-14</td>
-<td style="text-align: left;">Coki_PlotA_20251114_0-1.csv</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">TRUE</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2025-11-14</td>
-<td style="text-align: left;">Coki_PlotA_20251114_1-0.csv</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">TRUE</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">CoralCoverExport_Coki_PlotA_20260421_0-0.csv</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">TRUE</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">CoralCoverExport_Coki_PlotA_20260421_0-1.csv</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">TRUE</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">CoralCoverExport_Coki_PlotA_20260421_1-0.csv</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">TRUE</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 5%">
-<col style="width: 8%">
-<col style="width: 13%">
-<col style="width: 12%">
-<col style="width: 9%">
-<col style="width: 11%">
-<col style="width: 10%">
-<col style="width: 9%">
-<col style="width: 18%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Plot</th>
-<th style="text-align: left;">Survey date</th>
-<th style="text-align: left;">Observed sections</th>
-<th style="text-align: left;">Missing sections</th>
-<th style="text-align: left;">TagLab dates</th>
-<th style="text-align: right;">Date mismatches</th>
-<th style="text-align: right;">Missing class</th>
-<th style="text-align: right;">Missing area</th>
-<th style="text-align: right;">Duplicate annotation IDs</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2025-11-14</td>
-<td style="text-align: left;">0-0; 0-1; 1-0</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">2025-11-14</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plot A</td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: left;">0-0; 0-1; 1-0</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">2026-04-21</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-<section id="downloads" class="level2">
-<h2 class="anchored" data-anchor-id="downloads">Downloads</h2>
-<ul>
-<li>Detailed observations: <code>data_processed/all_corals/all_coral_observations.csv.gz</code></li>
-<li>Cover summary: <code>outputs/Tables/all_corals/all_coral_cover_summary.csv</code></li>
-<li>Species cover summary: <code>outputs/Tables/all_corals/all_coral_species_cover_summary.csv</code></li>
-<li>Survey QA: <code>outputs/Tables/all_corals/all_coral_survey_qa.csv</code></li>
-<li>Section QA: <code>outputs/Tables/all_corals/all_coral_section_qa.csv</code></li>
-<li>File audit: <code>outputs/Tables/all_corals/all_coral_file_audit.csv</code></li>
-</ul>
-</section>
-<section id="adding-another-plot" class="level2">
-<h2 class="anchored" data-anchor-id="adding-another-plot">Adding Another Plot</h2>
-<ol type="1">
-<li>Put the reviewed section CSVs or combined Excel workbooks under <code>data_raw/All_Coral/Plot_&lt;letter&gt;/&lt;year&gt;/</code>.</li>
-<li>Add one row per source file to <code>config/all_coral_survey_files/Plot_&lt;letter&gt;.csv</code>.</li>
-<li>Use either the section CSVs or their combined workbook for each survey, never both. Confirm area units, plot area, and expected sections.</li>
-<li>Render the Quarto website.</li>
-<li>Check the file audit and QA/QC tables before publishing.</li>
-</ol>
-<p>No new Quarto page or navigation item is needed for later plots; they will join this section automatically.</p>
+<article class="reef-card">
+<h3 class="anchored">
+Cover by species
+</h3>
+<p>
+Compare the share of the reef covered by each coral class. The 8 largest classes by total mapped area across surveys appear individually. The remaining classes are grouped together.
+</p>
+<button type="button" class="reef-zoom" aria-label="Enlarge Cover by species">
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnID8+CjxzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB4bWxuczp4bGluaz0naHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluaycgY2xhc3M9J3N2Z2xpdGUnIHdpZHRoPSc2NDguMDBwdCcgaGVpZ2h0PSc0NDYuNDBwdCcgdmlld0JveD0nMCAwIDY0OC4wMCA0NDYuNDAnPgo8ZGVmcz4KICA8c3R5bGUgdHlwZT0ndGV4dC9jc3MnPjwhW0NEQVRBWwogICAgLnN2Z2xpdGUgbGluZSwgLnN2Z2xpdGUgcG9seWxpbmUsIC5zdmdsaXRlIHBvbHlnb24sIC5zdmdsaXRlIHBhdGgsIC5zdmdsaXRlIHJlY3QsIC5zdmdsaXRlIGNpcmNsZSB7CiAgICAgIGZpbGw6IG5vbmU7CiAgICAgIHN0cm9rZTogIzAwMDAwMDsKICAgICAgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kOwogICAgICBzdHJva2UtbGluZWpvaW46IHJvdW5kOwogICAgICBzdHJva2UtbWl0ZXJsaW1pdDogMTAuMDA7CiAgICB9CiAgICAuc3ZnbGl0ZSB0ZXh0IHsKICAgICAgd2hpdGUtc3BhY2U6IHByZTsKICAgIH0KICBdXT48L3N0eWxlPgo8L2RlZnM+CjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIHN0eWxlPSdzdHJva2U6IG5vbmU7IGZpbGw6ICNGRkZGRkY7Jy8+CjxkZWZzPgogIDxjbGlwUGF0aCBpZD0nY3BNQzR3TUh3Mk5EZ3VNREI4TUM0d01IdzBORFl1TkRBPSc+CiAgICA8cmVjdCB4PScwLjAwJyB5PScwLjAwJyB3aWR0aD0nNjQ4LjAwJyBoZWlnaHQ9JzQ0Ni40MCcgLz4KICA8L2NsaXBQYXRoPgo8L2RlZnM+CjxnIGNsaXAtcGF0aD0ndXJsKCNjcE1DNHdNSHcyTkRndU1EQjhNQzR3TUh3ME5EWXVOREE9KSc+CjxyZWN0IHg9JzAuMDAnIHk9JzAuMDAnIHdpZHRoPSc2NDguMDAnIGhlaWdodD0nNDQ2LjQwJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6IG5vbmU7IGZpbGw6ICNGRkZGRkY7JyAvPgo8L2c+CjxkZWZzPgogIDxjbGlwUGF0aCBpZD0nY3BNVEkyTGpreWZEWXpNeTR3Tm53NUxqazJmRE0yTVM0M013PT0nPgogICAgPHJlY3QgeD0nMTI2LjkyJyB5PSc5Ljk2JyB3aWR0aD0nNTA2LjE0JyBoZWlnaHQ9JzM1MS43NicgLz4KICA8L2NsaXBQYXRoPgo8L2RlZnM+CjxnIGNsaXAtcGF0aD0ndXJsKCNjcE1USTJMamt5ZkRZek15NHdObnc1TGprMmZETTJNUzQzTXc9PSknPgo8cG9seWxpbmUgcG9pbnRzPScxMjYuOTIsMzM4Ljc4IDYzMy4wNiwzMzguNzggJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6ICNFMUVCRUI7IHN0cm9rZS1saW5lY2FwOiBidXR0OycgLz4KPHBvbHlsaW5lIHBvaW50cz0nMTI2LjkyLDMwMC41NSA2MzMuMDYsMzAwLjU1ICcgc3R5bGU9J3N0cm9rZS13aWR0aDogMS4zNjsgc3Ryb2tlOiAjRTFFQkVCOyBzdHJva2UtbGluZWNhcDogYnV0dDsnIC8+Cjxwb2x5bGluZSBwb2ludHM9JzEyNi45MiwyNjIuMzEgNjMzLjA2LDI2Mi4zMSAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogI0UxRUJFQjsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7JyAvPgo8cG9seWxpbmUgcG9pbnRzPScxMjYuOTIsMjI0LjA4IDYzMy4wNiwyMjQuMDggJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6ICNFMUVCRUI7IHN0cm9rZS1saW5lY2FwOiBidXR0OycgLz4KPHBvbHlsaW5lIHBvaW50cz0nMTI2LjkyLDE4NS44NCA2MzMuMDYsMTg1Ljg0ICcgc3R5bGU9J3N0cm9rZS13aWR0aDogMS4zNjsgc3Ryb2tlOiAjRTFFQkVCOyBzdHJva2UtbGluZWNhcDogYnV0dDsnIC8+Cjxwb2x5bGluZSBwb2ludHM9JzEyNi45MiwxNDcuNjEgNjMzLjA2LDE0Ny42MSAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogI0UxRUJFQjsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7JyAvPgo8cG9seWxpbmUgcG9pbnRzPScxMjYuOTIsMTA5LjM3IDYzMy4wNiwxMDkuMzcgJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6ICNFMUVCRUI7IHN0cm9rZS1saW5lY2FwOiBidXR0OycgLz4KPHBvbHlsaW5lIHBvaW50cz0nMTI2LjkyLDcxLjE0IDYzMy4wNiw3MS4xNCAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogI0UxRUJFQjsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7JyAvPgo8cG9seWxpbmUgcG9pbnRzPScxMjYuOTIsMzIuOTAgNjMzLjA2LDMyLjkwICcgc3R5bGU9J3N0cm9rZS13aWR0aDogMS4zNjsgc3Ryb2tlOiAjRTFFQkVCOyBzdHJva2UtbGluZWNhcDogYnV0dDsnIC8+CjxyZWN0IHg9JzE0OS45MicgeT0nMzM5LjkzJyB3aWR0aD0nMzAuMjAnIGhlaWdodD0nMTMuMDAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogbm9uZTsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IGZpbGw6ICMyNDQ2NUM7JyAvPgo8cmVjdCB4PScxNDkuOTInIHk9JzMwMS43MCcgd2lkdGg9JzUzLjcxJyBoZWlnaHQ9JzEzLjAwJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6IG5vbmU7IHN0cm9rZS1saW5lY2FwOiBidXR0OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBmaWxsOiAjMjQ0NjVDOycgLz4KPHJlY3QgeD0nMTQ5LjkyJyB5PScxODYuOTknIHdpZHRoPScyMTMuOTInIGhlaWdodD0nMTMuMDAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogbm9uZTsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IGZpbGw6ICMyNDQ2NUM7JyAvPgo8cmVjdCB4PScxNDkuOTInIHk9JzI2My40Nicgd2lkdGg9Jzg1Ljk1JyBoZWlnaHQ9JzEzLjAwJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6IG5vbmU7IHN0cm9rZS1saW5lY2FwOiBidXR0OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBmaWxsOiAjMjQ0NjVDOycgLz4KPHJlY3QgeD0nMTQ5LjkyJyB5PSczNC4wNScgd2lkdGg9JzM3Ni41NScgaGVpZ2h0PScxMy4wMCcgc3R5bGU9J3N0cm9rZS13aWR0aDogMS4zNjsgc3Ryb2tlOiBub25lOyBzdHJva2UtbGluZWNhcDogYnV0dDsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlcjsgZmlsbDogIzI0NDY1QzsnIC8+CjxyZWN0IHg9JzE0OS45MicgeT0nMTEwLjUyJyB3aWR0aD0nMzQ4LjM3JyBoZWlnaHQ9JzEzLjAwJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6IG5vbmU7IHN0cm9rZS1saW5lY2FwOiBidXR0OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBmaWxsOiAjMjQ0NjVDOycgLz4KPHJlY3QgeD0nMTQ5LjkyJyB5PScyMjUuMjMnIHdpZHRoPScyMTUuNDcnIGhlaWdodD0nMTMuMDAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogbm9uZTsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IGZpbGw6ICMyNDQ2NUM7JyAvPgo8cmVjdCB4PScxNDkuOTInIHk9JzcyLjI5JyB3aWR0aD0nMzQ2Ljc3JyBoZWlnaHQ9JzEzLjAwJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6IG5vbmU7IHN0cm9rZS1saW5lY2FwOiBidXR0OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBmaWxsOiAjMjQ0NjVDOycgLz4KPHJlY3QgeD0nMTQ5LjkyJyB5PScxNDguNzYnIHdpZHRoPScyNzguMzcnIGhlaWdodD0nMTMuMDAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogbm9uZTsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IGZpbGw6ICMyNDQ2NUM7JyAvPgo8cmVjdCB4PScxNDkuOTInIHk9JzMyNC42NCcgd2lkdGg9Jzk0LjA0JyBoZWlnaHQ9JzEzLjAwJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6IG5vbmU7IHN0cm9rZS1saW5lY2FwOiBidXR0OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBmaWxsOiAjMjE4QzgzOycgLz4KPHJlY3QgeD0nMTQ5LjkyJyB5PScyODYuNDAnIHdpZHRoPSc3Mi44MicgaGVpZ2h0PScxMy4wMCcgc3R5bGU9J3N0cm9rZS13aWR0aDogMS4zNjsgc3Ryb2tlOiBub25lOyBzdHJva2UtbGluZWNhcDogYnV0dDsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlcjsgZmlsbDogIzIxOEM4MzsnIC8+CjxyZWN0IHg9JzE0OS45MicgeT0nMTcxLjcwJyB3aWR0aD0nMjQ2LjY1JyBoZWlnaHQ9JzEzLjAwJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6IG5vbmU7IHN0cm9rZS1saW5lY2FwOiBidXR0OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBmaWxsOiAjMjE4QzgzOycgLz4KPHJlY3QgeD0nMTQ5LjkyJyB5PScyNDguMTcnIHdpZHRoPSc3Ny4wNScgaGVpZ2h0PScxMy4wMCcgc3R5bGU9J3N0cm9rZS13aWR0aDogMS4zNjsgc3Ryb2tlOiBub25lOyBzdHJva2UtbGluZWNhcDogYnV0dDsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlcjsgZmlsbDogIzIxOEM4MzsnIC8+CjxyZWN0IHg9JzE0OS45MicgeT0nMTguNzYnIHdpZHRoPSc0NDEuNDInIGhlaWdodD0nMTMuMDAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogbm9uZTsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IGZpbGw6ICMyMThDODM7JyAvPgo8cmVjdCB4PScxNDkuOTInIHk9Jzk1LjIzJyB3aWR0aD0nNDU0LjY4JyBoZWlnaHQ9JzEzLjAwJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6IG5vbmU7IHN0cm9rZS1saW5lY2FwOiBidXR0OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBmaWxsOiAjMjE4QzgzOycgLz4KPHJlY3QgeD0nMTQ5LjkyJyB5PScyMDkuOTMnIHdpZHRoPScyMTYuMDcnIGhlaWdodD0nMTMuMDAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogbm9uZTsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IGZpbGw6ICMyMThDODM7JyAvPgo8cmVjdCB4PScxNDkuOTInIHk9JzU2Ljk5JyB3aWR0aD0nNDYwLjEzJyBoZWlnaHQ9JzEzLjAwJyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6IG5vbmU7IHN0cm9rZS1saW5lY2FwOiBidXR0OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBmaWxsOiAjMjE4QzgzOycgLz4KPHJlY3QgeD0nMTQ5LjkyJyB5PScxMzMuNDYnIHdpZHRoPScyOTYuMzQnIGhlaWdodD0nMTMuMDAnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogbm9uZTsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IGZpbGw6ICMyMThDODM7JyAvPgo8L2c+CjxnIGNsaXAtcGF0aD0ndXJsKCNjcE1DNHdNSHcyTkRndU1EQjhNQzR3TUh3ME5EWXVOREE9KSc+Cjx0ZXh0IHg9JzEyMC42NCcgeT0nMzQyLjgwJyB0ZXh0LWFuY2hvcj0nZW5kJyBzdHlsZT0nZm9udC1zaXplOiAxMS4yMHB4O2ZpbGw6ICMxNTNCNDY7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nOTEuMzlweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz5BZ2FyaWNpYSBhZ2FyaWNpdGVzPC90ZXh0Pgo8dGV4dCB4PScxMjAuNjQnIHk9JzMwNC41NicgdGV4dC1hbmNob3I9J2VuZCcgc3R5bGU9J2ZvbnQtc2l6ZTogMTEuMjBweDtmaWxsOiAjMTUzQjQ2OyBmb250LWZhbWlseTogIkFyaWFsIjsnIHRleHRMZW5ndGg9Jzg5LjUycHgnIGxlbmd0aEFkanVzdD0nc3BhY2luZ0FuZEdseXBocyc+TWFkcmFjaXMgZGVjYWN0aXM8L3RleHQ+Cjx0ZXh0IHg9JzEyMC42NCcgeT0nMjY2LjMzJyB0ZXh0LWFuY2hvcj0nZW5kJyBzdHlsZT0nZm9udC1zaXplOiAxMS4yMHB4O2ZpbGw6ICMxNTNCNDY7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nOTIuNjVweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz5PcmJpY2VsbGEgZmF2ZW9sYXRhPC90ZXh0Pgo8dGV4dCB4PScxMjAuNjQnIHk9JzIyOC4wOScgdGV4dC1hbmNob3I9J2VuZCcgc3R5bGU9J2ZvbnQtc2l6ZTogMTEuMjBweDtmaWxsOiAjMTUzQjQ2OyBmb250LWZhbWlseTogIkFyaWFsIjsnIHRleHRMZW5ndGg9Jzk1Ljc1cHgnIGxlbmd0aEFkanVzdD0nc3BhY2luZ0FuZEdseXBocyc+T3RoZXIgY29yYWwgY2xhc3NlczwvdGV4dD4KPHRleHQgeD0nMTIwLjY0JyB5PScxODkuODYnIHRleHQtYW5jaG9yPSdlbmQnIHN0eWxlPSdmb250LXNpemU6IDExLjIwcHg7ZmlsbDogIzE1M0I0NjsgZm9udC1mYW1pbHk6ICJBcmlhbCI7JyB0ZXh0TGVuZ3RoPScxMTAuNjhweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz5Nb250YXN0cmVhIGNhdmVybm9zYTwvdGV4dD4KPHRleHQgeD0nMTIwLjY0JyB5PScxNTEuNjInIHRleHQtYW5jaG9yPSdlbmQnIHN0eWxlPSdmb250LXNpemU6IDExLjIwcHg7ZmlsbDogIzE1M0I0NjsgZm9udC1mYW1pbHk6ICJBcmlhbCI7JyB0ZXh0TGVuZ3RoPSc5Ni45OXB4JyBsZW5ndGhBZGp1c3Q9J3NwYWNpbmdBbmRHbHlwaHMnPlNpZGVyYXN0cmVhIHNpZGVyZWE8L3RleHQ+Cjx0ZXh0IHg9JzEyMC42NCcgeT0nMTEzLjM5JyB0ZXh0LWFuY2hvcj0nZW5kJyBzdHlsZT0nZm9udC1zaXplOiAxMS4yMHB4O2ZpbGw6ICMxNTNCNDY7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nNjIuMTdweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz5PcmJpY2VsbGEgc3AuPC90ZXh0Pgo8dGV4dCB4PScxMjAuNjQnIHk9Jzc1LjE1JyB0ZXh0LWFuY2hvcj0nZW5kJyBzdHlsZT0nZm9udC1zaXplOiAxMS4yMHB4O2ZpbGw6ICMxNTNCNDY7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nODkuNTNweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz5Qb3JpdGVzIGFzdHJlb2lkZXM8L3RleHQ+Cjx0ZXh0IHg9JzEyMC42NCcgeT0nMzYuOTInIHRleHQtYW5jaG9yPSdlbmQnIHN0eWxlPSdmb250LXNpemU6IDExLjIwcHg7ZmlsbDogIzE1M0I0NjsgZm9udC1mYW1pbHk6ICJBcmlhbCI7JyB0ZXh0TGVuZ3RoPSc4MC4xOXB4JyBsZW5ndGhBZGp1c3Q9J3NwYWNpbmdBbmRHbHlwaHMnPk9yYmljZWxsYSBmcmFua3NpPC90ZXh0Pgo8dGV4dCB4PScxNDkuOTInIHk9JzM3Ni4wMycgdGV4dC1hbmNob3I9J21pZGRsZScgc3R5bGU9J2ZvbnQtc2l6ZTogMTEuMjBweDtmaWxsOiAjMTUzQjQ2OyBmb250LWZhbWlseTogIkFyaWFsIjsnIHRleHRMZW5ndGg9JzMxLjcycHgnIGxlbmd0aEFkanVzdD0nc3BhY2luZ0FuZEdseXBocyc+MC4wMCU8L3RleHQ+Cjx0ZXh0IHg9JzI2Ni41MicgeT0nMzc2LjAzJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBzdHlsZT0nZm9udC1zaXplOiAxMS4yMHB4O2ZpbGw6ICMxNTNCNDY7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nMzEuNzJweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz4wLjEwJTwvdGV4dD4KPHRleHQgeD0nMzgzLjEzJyB5PSczNzYuMDMnIHRleHQtYW5jaG9yPSdtaWRkbGUnIHN0eWxlPSdmb250LXNpemU6IDExLjIwcHg7ZmlsbDogIzE1M0I0NjsgZm9udC1mYW1pbHk6ICJBcmlhbCI7JyB0ZXh0TGVuZ3RoPSczMS43MnB4JyBsZW5ndGhBZGp1c3Q9J3NwYWNpbmdBbmRHbHlwaHMnPjAuMjAlPC90ZXh0Pgo8dGV4dCB4PSc0OTkuNzMnIHk9JzM3Ni4wMycgdGV4dC1hbmNob3I9J21pZGRsZScgc3R5bGU9J2ZvbnQtc2l6ZTogMTEuMjBweDtmaWxsOiAjMTUzQjQ2OyBmb250LWZhbWlseTogIkFyaWFsIjsnIHRleHRMZW5ndGg9JzMxLjcycHgnIGxlbmd0aEFkanVzdD0nc3BhY2luZ0FuZEdseXBocyc+MC4zMCU8L3RleHQ+Cjx0ZXh0IHg9JzYxNi4zMycgeT0nMzc2LjAzJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBzdHlsZT0nZm9udC1zaXplOiAxMS4yMHB4O2ZpbGw6ICMxNTNCNDY7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nMzEuNzJweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz4wLjQwJTwvdGV4dD4KPHRleHQgeD0nMzc5Ljk5JyB5PSczOTAuNjAnIHRleHQtYW5jaG9yPSdtaWRkbGUnIHN0eWxlPSdmb250LXNpemU6IDEyLjAwcHg7ZmlsbDogIzE1M0I0NjsgZm9udC1mYW1pbHk6ICJBcmlhbCI7JyB0ZXh0TGVuZ3RoPScxNjYuMTBweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz5TaGFyZSBvZiB0aGUgd2hvbGUgc3VydmV5IGFyZWE8L3RleHQ+CjxyZWN0IHg9JzI5MS45OCcgeT0nNDE1LjA4JyB3aWR0aD0nMTUuNDgnIGhlaWdodD0nMTUuNDgnIHN0eWxlPSdzdHJva2Utd2lkdGg6IDEuMzY7IHN0cm9rZTogbm9uZTsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHQ7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IGZpbGw6ICMyNDQ2NUM7JyAvPgo8cmVjdCB4PSczODUuNjAnIHk9JzQxNS4wOCcgd2lkdGg9JzE1LjQ4JyBoZWlnaHQ9JzE1LjQ4JyBzdHlsZT0nc3Ryb2tlLXdpZHRoOiAxLjM2OyBzdHJva2U6IG5vbmU7IHN0cm9rZS1saW5lY2FwOiBidXR0OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBmaWxsOiAjMjE4QzgzOycgLz4KPHRleHQgeD0nMzE1LjMzJyB5PSc0MjYuNzYnIHN0eWxlPSdmb250LXNpemU6IDExLjAwcHg7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nNjIuMzlweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz4xNCBOb3YgMjAyNTwvdGV4dD4KPHRleHQgeD0nNDA4Ljk1JyB5PSc0MjYuNzYnIHN0eWxlPSdmb250LXNpemU6IDExLjAwcHg7IGZvbnQtZmFtaWx5OiAiQXJpYWwiOycgdGV4dExlbmd0aD0nNTkuOTVweCcgbGVuZ3RoQWRqdXN0PSdzcGFjaW5nQW5kR2x5cGhzJz4yMSBBcHIgMjAyNjwvdGV4dD4KPC9nPgo8L3N2Zz4=" alt="Cover by species">
+</button>
+</article>
+<dialog id="reef-viewer" aria-label="Enlarged chart"> <button type="button" aria-label="Close enlarged chart">Close ×</button> <img alt=""> </dialog>
+<script>
+const viewer = document.getElementById("reef-viewer");
+document.querySelectorAll(".reef-zoom").forEach(button => {
+  button.addEventListener("click", () => {
+    const source = button.querySelector("img");
+    const target = viewer.querySelector("img");
+    target.src = source.src;
+    target.alt = source.alt;
+    viewer.showModal();
+  });
+});
+viewer.querySelector("button").onclick = () => viewer.close();
+viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+</script>
 
 
-</section>
 
 </main> <!-- /main -->
 <script>

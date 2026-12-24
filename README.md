@@ -107,7 +107,7 @@ contributions. It measures occupied bottom, not colony counts. Missing species
 rows remain unrecorded rather than proof of reef-wide absence. Source coordinates
 are geographic degrees; WGS84 is a display assumption because the export does
 not specify a datum. All data and controls are embedded in the HTML, while
-CartoDB/OpenStreetMap or Esri basemap tiles require internet access. Survey-era
+OpenStreetMap or Esri basemap tiles require internet access. Survey-era
 administration labels do not establish current access or collection permission.
 
 To refresh the website snapshot, first rebuild and validate the separate NCRMP
@@ -208,6 +208,11 @@ survivorship result. The source coordinates and
 their limitations are documented in `data_raw/metadata/README.md`.
 
 ## All-coral cover workflow
+
+The website shows cover and area by date alongside a species comparison.
+The tables and quality checks remain in the exported files. Both analysis pages
+use `R/report_figures.R` and `_figure_viewer.qmd` for scalable figures and zoom.
+The map defaults to OpenStreetMap with Esri satellite imagery as an alternative.
 
 `R/04_all_coral_cover_workflow.R` runs as seven numbered steps: read survey
 configs, check source-file paths, clean annotations, check survey quality, calculate
