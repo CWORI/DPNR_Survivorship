@@ -86,7 +86,7 @@ for (i in seq_len(nrow(home_sites))) {
   site <- home_sites[i, ]
   site_id <- tolower(gsub(" ", "-", site$display_name, fixed = TRUE))
   survey_summary <- if (is.na(site$survey_date)) {
-    "<p>No complete-section survivorship result is available.</p>"
+    "<p>No complete survivorship result is available.</p>"
   } else {
     sprintf(
       paste0(
@@ -118,7 +118,7 @@ for (i in seq_len(nrow(home_sites))) {
 cat('</div>')
 ```
 
-<p class="overview-note">Each card uses that site’s latest survey with complete section coverage. Researchers follow original coral annotations through documented splits and fusions. “Unresolved” means the survey record leaves the coral’s fate uncertain.</p>
+<p class="overview-note">Each card uses that site’s latest complete survey. Researchers follow original coral annotations through documented splits and fusions. “Unresolved” means the survey record leaves the coral’s fate uncertain.</p>
 </section>
 
 <section class="home-band" aria-labelledby="feature-heading">
@@ -164,6 +164,6 @@ cat('</ul>')
 <li><a href="coral_survivorship_report.html#analysis-methods">Outplant analysis and methods</a></li>
 <li><a href="all_coral_cover.html">Whole-reef coral cover</a></li>
 <li><a href="ncrmp_coral_sites.html">Regional coral survey map</a></li>
-<li><a href="coral_survivorship_report.html#update-workflow">Site update instructions</a></li>
+<li><a href="coral_survivorship_report.html#coverage-notes">Survey coverage notes</a></li>
 </ul>
 </section>

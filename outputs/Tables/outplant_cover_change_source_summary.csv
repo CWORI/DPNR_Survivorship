@@ -12,12 +12,16 @@ Plot B,2026-06-09,Area gained from coral growth,0.004812250000000002
 Plot B,2026-06-09,Area lost,-0.0015974999999999989
 Plot B,2026-08-07,Area gained from coral growth,0.0130345
 Plot B,2026-08-07,Area lost,-7.555000000000002e-4
-Plot C,2026-04-03,Area added by outplanting,0.36296299999999965
+Plot B,2026-11-02,Area gained from coral growth,0.009541750000000002
+Plot B,2026-11-02,Area lost,-0.005766750000000001
+Plot C,2026-04-03,Area added by outplanting,0.3629629999999997
 Plot C,2026-06-06,Area added by outplanting,3.8025e-4
-Plot C,2026-06-06,Area gained from coral growth,0.018185999999999994
-Plot C,2026-06-06,Area lost,-0.04737024999999997
+Plot C,2026-06-06,Area gained from coral growth,0.018139749999999996
+Plot C,2026-06-06,Area lost,-0.04732399999999997
 Plot C,2026-08-05,Area gained from coral growth,0.028105249999999995
 Plot C,2026-08-05,Area lost,-0.030726749999999997
+Plot C,2026-11-03,Area gained from coral growth,0.02086450000000002
+Plot C,2026-11-03,Area lost,-0.03657749999999999
 Plot D,2026-04-16,Area added by outplanting,0.22224750000000007
 Plot D,2026-06-08,Area added by outplanting,3.7925000000000003e-4
 Plot D,2026-06-08,Area gained from coral growth,0.014956500000000006
@@ -70,18 +74,24 @@ Plot E,2026-08-06,Area gained from coral growth,0.047657499999999985
 Plot E,2026-08-06,Area lost,-0.128823
 Plot E,2026-09-01,Area gained from coral growth,0.06746225000000003
 Plot E,2026-09-01,Area lost,-0.05181350000000003
-Plot F,2026-05-01,Area added by outplanting,0.048343
-Plot F,2026-05-27,Area gained from coral growth,0.0016367500000000004
-Plot F,2026-05-27,Area lost,-0.004758999999999999
-Plot F,2026-08-20,Area gained from coral growth,0.010078249999999999
-Plot F,2026-08-20,Area lost,-0.0033510000000000007
+Plot F,2026-05-01,Area added by outplanting,0.05711174999999999
+Plot F,2026-05-27,Area gained from coral growth,0.004272500000000002
+Plot F,2026-05-27,Area lost,-0.0013912500000000006
+Plot F,2026-08-20,Area gained from coral growth,0.00540175
+Plot F,2026-08-20,Area lost,-0.00494275
+Plot F,2026-11-04,Area gained from coral growth,0.00268175
+Plot F,2026-11-04,Area lost,-4.8625000000000014e-4
 Plot G,2026-04-24,Area added by outplanting,0.05900500000000001
 Plot G,2026-05-26,Area gained from coral growth,0.0025645000000000012
 Plot G,2026-05-26,Area lost,-0.00231625
 Plot G,2026-08-13,Area gained from coral growth,0.0063700000000000015
 Plot G,2026-08-13,Area lost,-0.00122225
+Plot G,2026-11-05,Area gained from coral growth,0.006688
+Plot G,2026-11-05,Area lost,-0.00442875
 Plot H,2026-04-24,Area added by outplanting,0.04926449999999998
 Plot H,2026-05-25,Area gained from coral growth,0.0036460000000000004
 Plot H,2026-05-25,Area lost,-8.164999999999998e-4
 Plot H,2026-08-13,Area gained from coral growth,0.002949749999999999
 Plot H,2026-08-13,Area lost,-0.0068095000000000004
+Plot H,2026-11-05,Area gained from coral growth,0.0017482499999999996
+Plot H,2026-11-05,Area lost,-0.005777249999999999

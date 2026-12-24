@@ -21,11 +21,23 @@ A fusion illustrates why survival and area use different records. Two original
 corals can share one living descendant. Both histories continue, while the
 Coki E cohort cover calculation counts the mapped descendant only once.
 
-The [analysis report](coral_survivorship_report.qmd) defines shared tables in
-its setup chunk. Search for a plot label such as `plot-a-cover-table` to see
-which table it uses. The [homepage](index.qmd) draws its site summaries from
+The [analysis report](coral_survivorship_report.qmd) builds an overview and
+eight figure tabs. The setup chunk runs the analysis and writes QA tables.
+The `show_site()` function renders each site from the same summaries.
+Charts use complete visits, with newer partial observations explained separately.
+The embedded SVGs use svglite and base64enc. Select a figure to enlarge it.
+The [homepage](index.qmd) draws its site summaries from
 the [Coki map workflow](R/05_interactive_coki_map.R) and object tracking.
 The [all-coral page](all_coral_cover.qmd) runs workflow 04 independently.
+
+## December 24, 2026 survey update
+
+All 67 supplied files were checked against the active inputs. The [manifest](logs/2026-12-24_matches_intake.csv)
+records paths and checksums. See [raw data notes](data_raw/taglab/README.md) for coverage.
+The November Coki F map shows observations from two sections. Its survival
+card and report comparisons use the August complete survey. When working
+with exported interval, cover and species tables, check survey coverage
+before comparing dates. These exports retain partial observations.
 
 ## Current website method
 
@@ -59,7 +71,7 @@ was written to `docs/index.html`.
 
 - `ncrmp_coral_sites.qmd`: separate NCRMP Coral Sites navigation tab, embedding the August 2023 St. Thomas–St. John target-species scouting map.
 - `assets/ncrmp/ncrmp_2023_st_thomas_st_john_target_coral_sites.html`: self-contained map snapshot copied into `docs/assets/ncrmp/` by Quarto as a declared resource.
-- `coral_survivorship_report.qmd`: Quarto report with tabs, figures, tables, and code dropdowns.
+- `coral_survivorship_report.qmd`: Figure tabs with survey dates and coverage notes.
 - `index.qmd`: homepage with the interactive GPS map of Coki A-H and monitoring summaries.
 - `R/03_outplant_interval_workflow.R`: main analysis workflow.
 - `R/05_interactive_coki_map.R`: builds the Coki polygons, popup summaries, and map outputs.
@@ -116,7 +128,7 @@ requires both the new rendered page and its map resource.
 7. Check the file audit and QA/QC tables before committing and pushing the update.
 8. Run `Rscript scripts/pre_push_check.R` before pushing to confirm the rendered website and main outputs are present.
 
-See the detailed **SOP** tab in the website for the full Teams-to-GitHub steps.
+The previous SOP is preserved in the archived report under `archive/2026-12-24_before_report_redesign/`. Review `outputs/Tables/outplant_file_audit.csv` and the continuity checks locally.
 
 ## Before Pushing to GitHub
 

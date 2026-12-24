@@ -480,3 +480,58 @@ button:focus,
   margin: 0.2rem 0 0.65rem;
   padding-left: 1.1rem;
 }
+
+/* Monitoring report */
+body:has(.reef-hero) {
+  background: linear-gradient(165deg, #dcefeb, #f1f6f5 70rem);
+}
+body:has(.reef-hero) #title-block-header { display: none; }
+body:has(.reef-hero) main.content { width: 95%; max-width: 1180px; margin: auto; }
+.reef-hero {
+  background: radial-gradient(ellipse at 95% 125%, #168582 0%, transparent 58%),
+    linear-gradient(112deg, #102f3c, #07575e);
+  color: white;
+  border-radius: 1.4rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  margin-bottom: 1.3rem;
+}
+.reef-hero h1 { color: white; font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: -.04em; margin: .6rem 0; }
+.reef-hero p { max-width: 58ch; margin: 0; color: #e4f6f5; }
+.reef-hero span, .reef-intro span { font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .77rem; color: #92e6d4; }
+.reef-tabs > .nav-tabs { padding: .45rem; background: white; border-radius: 1rem; flex-wrap: wrap; }
+.reef-tabs > .nav-tabs .nav-item { flex: 1 0 auto; text-align: center; }
+.reef-tabs > .nav-tabs .nav-link { border-radius: .7rem; padding: .68rem .75rem; }
+.reef-tabs > .nav-tabs .nav-link:hover { background: #e6f5f2; }
+.reef-tabs > .nav-tabs .nav-link.active { background: #076769; color: white; }
+.reef-tabs > .tab-content { background: transparent; border: none; padding: 0; }
+.reef-intro { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 2rem .55rem; scroll-margin-top: 9rem; }
+.reef-intro h2 { margin: .25rem 0 0; border: none; font-size: 2rem; padding: 0; }
+.reef-intro span { color: #086461; }
+.reef-intro p { max-width: 49ch; margin: 0; }
+.reef-intro strong { font-size: 1.4rem; color: #086461; }
+.reef-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; }
+.reef-card, .reef-note {
+  background: white;
+  padding: clamp(1rem, 2vw, 1.65rem);
+  border: 1px solid #d6e6e4;
+  border-radius: 1.15rem;
+  margin: 0 0 1.25rem;
+  box-shadow: 0 6px 26px #093d4708;
+}
+.reef-card { display: flex; flex-direction: column; }
+.reef-card h3 { margin: 0 0 .4rem; font-size: 1.3rem; color: #123a46; }
+.reef-card p { color: #435f64; line-height: 1.5; max-width: 76ch; }
+.reef-note { background: #fff9ec; border-color: #eddfbd; }
+.reef-note p:last-child { margin-bottom: 0; }
+.reef-zoom { display: block; width: 100%; margin-top: auto; border: 0; padding: 0; background: white; cursor: zoom-in; }
+.reef-zoom img, #reef-viewer img { width: 100%; height: auto; }
+#reef-viewer { width: min(96vw,1200px); max-height: 94vh; border: 0; border-radius: 1rem; }
+#reef-viewer::backdrop { background: #082635cf; }
+#reef-viewer button { position: sticky; top: 0; float: right; border: 0; background: #07575e; color: white; padding: .45rem 1rem; border-radius: 2rem; }
+@media(max-width: 850px) {
+  .reef-grid { display: block; }
+  .reef-intro { display: block; padding: 1.35rem .2rem; }
+  .reef-intro p { margin-top: .7rem; }
+  .reef-tabs > .nav-tabs .nav-item { flex-basis: 30%; }
+  #reef-viewer img { min-width: 640px; }
+}

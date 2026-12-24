@@ -6,11 +6,15 @@ Plot A,2026-11-02,2,Plot A 0-0; Plot A 1-0,2026-04-21,43,0,0,43,0,2,all,Plot A,4
 Plot B,2026-04-22,2,Plot B 0-0; Plot B 1-0,2026-04-22,43,0,0,43,0,2,all,Plot B,1,April,April,100,NA,NA,NA,Original-object lineage persistence
 Plot B,2026-06-09,2,Plot B 0-0; Plot B 1-0,2026-04-22,43,0,0,43,0,2,all,Plot B,2,June,April,100,NA,NA,NA,Original-object lineage persistence
 Plot B,2026-08-07,2,Plot B 0-0; Plot B 1-0,2026-04-22,43,0,0,43,0,2,all,Plot B,3,August,April,100,NA,NA,NA,Original-object lineage persistence
+Plot B,2026-11-02,2,Plot B 0-0; Plot B 1-0,2026-04-22,43,0,0,43,0,2,all,Plot B,4,November,April,100,NA,NA,NA,Original-object lineage persistence
 Plot C,2026-04-03,2,Plot C 0-0; Plot C 1-0,2026-04-03,579,0,0,579,0,2,all,Plot C,1,April,April,100,NA,NA,NA,Original-object lineage persistence
 Plot C,2026-06-06,2,Plot C 0-0; Plot C 1-0,2026-04-03,579,6,6,573,0,2,all,Plot C,2,June,April,98.96373056994818,NA,NA,NA,Original-object lineage persistence
 Plot C,2026-08-05,2,Plot C 0-0; Plot C 1-0,2026-04-03,579,28,34,537,8,2,all,Plot C,3,August,April,92.74611398963731,NA,NA,NA,Original-object lineage persistence
+Plot C,2026-11-03,2,Plot C 0-0; Plot C 1-0,2026-04-03,579,30,64,499,16,2,all,Plot C,4,November,April,86.18307426597582,NA,NA,NA,Original-object lineage persistence
 Plot D,2026-04-16,3,Plot D 0-0; Plot D 0-1; Plot D 1-0,2026-04-16,336,0,0,336,0,3,all,Plot D,1,April,April,100,NA,NA,NA,Original-object lineage persistence
 Plot D,2026-06-08,3,Plot D 0-0; Plot D 0-1; Plot D 1-0,2026-04-16,336,30,30,306,0,3,all,Plot D,2,June,April,91.07142857142857,NA,NA,NA,Original-object lineage persistence
+Plot D,2026-08-06,3,Plot D 0-0; Plot D 0-1; Plot D 1-0,2026-04-16,336,20,50,285,1,3,all,Plot D,3,August,April,84.82142857142857,NA,NA,NA,Original-object lineage persistence
+Plot D,2026-11-03,3,Plot D 0-0; Plot D 0-1; Plot D 1-0,2026-04-16,336,34,84,251,1,3,all,Plot D,4,November,April,74.70238095238095,NA,NA,NA,Original-object lineage persistence
 Plot E,2025-05-07,4,Plot E 0-0; Plot E 0-1; Plot E 1-0; Plot E 1-1,2025-05-07,796,0,0,796,0,4,all,Plot E,1,May,May,100,NA,NA,NA,Original-object lineage persistence
 Plot E,2025-06-09,4,Plot E 0-0; Plot E 0-1; Plot E 1-0; Plot E 1-1,2025-05-07,796,39,39,757,0,4,all,Plot E,2,June,May,95.10050251256281,NA,NA,NA,Original-object lineage persistence
 Plot E,2025-07-11,4,Plot E 0-0; Plot E 0-1; Plot E 1-0; Plot E 1-1,2025-05-07,796,31,70,726,0,4,all,Plot E,3,July,May,91.20603015075378,NA,NA,NA,Original-object lineage persistence
@@ -28,12 +32,14 @@ Plot E,2026-06-04,4,Plot E 0-0; Plot E 0-1; Plot E 1-0; Plot E 1-1,2025-05-07,79
 Plot E,2026-07-15,4,Plot E 0-0; Plot E 0-1; Plot E 1-0; Plot E 1-1,2025-05-07,796,32,355,441,0,4,all,Plot E,15,July,May,55.402010050251256,NA,NA,NA,Original-object lineage persistence
 Plot E,2026-08-06,4,Plot E 0-0; Plot E 0-1; Plot E 1-0; Plot E 1-1,2025-05-07,796,45,400,396,0,4,all,Plot E,16,August,May,49.74874371859296,NA,NA,NA,Original-object lineage persistence
 Plot E,2026-09-01,4,Plot E 0-0; Plot E 0-1; Plot E 1-0; Plot E 1-1,2025-05-07,796,0,400,396,0,4,all,Plot E,17,September,May,49.74874371859296,NA,NA,NA,Original-object lineage persistence
-Plot F,2026-05-01,3,Plot F 0-0; Plot F 0-1; Plot F 1-0,2026-05-01,41,0,0,41,0,3,all,Plot F,1,May,May,100,NA,NA,NA,Original-object lineage persistence
-Plot F,2026-05-27,3,Plot F 0-0; Plot F 0-1; Plot F 1-0,2026-05-01,41,0,0,41,0,3,all,Plot F,2,May,May,100,NA,NA,NA,Original-object lineage persistence
-Plot F,2026-08-20,3,Plot F 0-0; Plot F 0-1; Plot F 1-0,2026-05-01,41,3,3,38,0,3,all,Plot F,3,August,May,92.6829268292683,NA,NA,NA,Original-object lineage persistence
+Plot F,2026-05-01,3,Plot F 0-0; Plot F 0-1; Plot F 1-0,2026-05-01,48,0,0,48,0,3,all,Plot F,1,May,May,100,NA,NA,NA,Original-object lineage persistence
+Plot F,2026-05-27,3,Plot F 0-0; Plot F 0-1; Plot F 1-0,2026-05-01,48,0,0,48,0,3,all,Plot F,2,May,May,100,NA,NA,NA,Original-object lineage persistence
+Plot F,2026-08-20,3,Plot F 0-0; Plot F 0-1; Plot F 1-0,2026-05-01,48,1,1,47,0,3,all,Plot F,3,August,May,97.91666666666667,NA,NA,NA,Original-object lineage persistence
 Plot G,2026-04-24,3,Plot G 0-0; Plot G 0-1; Plot G 1-0,2026-04-24,45,0,0,45,0,3,all,Plot G,1,April,April,100,NA,NA,NA,Original-object lineage persistence
 Plot G,2026-05-26,3,Plot G 0-0; Plot G 0-1; Plot G 1-0,2026-04-24,45,0,0,45,0,3,all,Plot G,2,May,April,100,NA,NA,NA,Original-object lineage persistence
 Plot G,2026-08-13,3,Plot G 0-0; Plot G 0-1; Plot G 1-0,2026-04-24,45,0,0,44,1,3,all,Plot G,3,August,April,97.77777777777777,NA,NA,NA,Original-object lineage persistence
+Plot G,2026-11-05,3,Plot G 0-0; Plot G 0-1; Plot G 1-0,2026-04-24,45,0,0,44,1,3,all,Plot G,4,November,April,97.77777777777777,NA,NA,NA,Original-object lineage persistence
 Plot H,2026-04-24,3,Plot H 0-0; Plot H 0-1; Plot H 1-0,2026-04-24,42,0,0,42,0,3,all,Plot H,1,April,April,100,NA,NA,NA,Original-object lineage persistence
 Plot H,2026-05-25,3,Plot H 0-0; Plot H 0-1; Plot H 1-0,2026-04-24,42,0,0,42,0,3,all,Plot H,2,May,April,100,NA,NA,NA,Original-object lineage persistence
 Plot H,2026-08-13,3,Plot H 0-0; Plot H 0-1; Plot H 1-0,2026-04-24,42,2,2,40,0,3,all,Plot H,3,August,April,95.23809523809524,NA,NA,NA,Original-object lineage persistence
+Plot H,2026-11-05,3,Plot H 0-0; Plot H 0-1; Plot H 1-0,2026-04-24,42,0,2,40,0,3,all,Plot H,4,November,April,95.23809523809524,NA,NA,NA,Original-object lineage persistence

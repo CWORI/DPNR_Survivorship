@@ -12,7 +12,7 @@ When a new TagLab match file is ready:
 2. Open the matching plot config in this folder.
 3. Add one row for each month-to-month interval.
 4. Keep intervals grouped by `plot_section` and ordered by `month_start_date`.
-5. Render `coral_survivorship_report.qmd` and review the file-audit table.
+5. Render `coral_survivorship_report.qmd` and review `outputs/Tables/outplant_file_audit.csv`.
 
 Do not delete or rename the header row. Empty plot config files should contain
 the header only until data are available.
@@ -20,6 +20,10 @@ the header only until data are available.
 The workflow automatically combines all eight plot config files. A file is not
 included in the analysis until its row has been added to the appropriate plot
 config.
+
+The December 24 refresh uses paths relative to the plot folder, including
+`2026-12-24/` for revised exports. Keep one active file per section and date pair.
+See [coverage notes](../../data_raw/taglab/README.md) for D and F.
 
 ## Teams intake copy
 

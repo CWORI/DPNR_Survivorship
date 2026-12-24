@@ -40,21 +40,29 @@ species_month,Plot A,all,Plot A,November,5,November,NA,NA,NA,Porites porites,spe
 plot_interval,Plot B,all,Plot B,03 Nov 2025 to 22 Apr 2026,NA,NA,1,November,April,NA,interval_survivorship,NA,percent,0,0,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 43
 plot_interval,Plot B,all,Plot B,22 Apr 2026 to 09 Jun 2026,NA,NA,2,April,June,NA,interval_survivorship,100,percent,43,43,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 32
 plot_interval,Plot B,all,Plot B,09 Jun 2026 to 07 Aug 2026,NA,NA,3,June,August,NA,interval_survivorship,100,percent,75,75,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 0
+plot_interval,Plot B,all,Plot B,07 Aug 2026 to 02 Nov 2026,NA,NA,4,August,November,NA,interval_survivorship,98.66666666666667,percent,74,75,NA,NA,Source-object retention; recorded deaths: 1; unresolved: 0; new destination objects: 0
 plot_month,Plot B,all,Plot B,April,1,April,NA,NA,NA,NA,cumulative_deaths,0,count,0,43,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot B,all,Plot B,June,2,June,NA,NA,NA,NA,cumulative_deaths,0,count,0,43,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot B,all,Plot B,August,3,August,NA,NA,NA,NA,cumulative_deaths,0,count,0,43,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
+plot_month,Plot B,all,Plot B,November,4,November,NA,NA,NA,NA,cumulative_deaths,0,count,0,43,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot B,all,Plot B,April,1,April,NA,NA,NA,NA,cumulative_survivorship,100,percent,43,43,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot B,all,Plot B,June,2,June,NA,NA,NA,NA,cumulative_survivorship,100,percent,43,43,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot B,all,Plot B,August,3,August,NA,NA,NA,NA,cumulative_survivorship,100,percent,43,43,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
+plot_month,Plot B,all,Plot B,November,4,November,NA,NA,NA,NA,cumulative_survivorship,100,percent,43,43,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot B,all,Plot B,April,2,April,NA,NA,NA,NA,outplant_cover,0.011713593750000003,percent_of_plot,43,NA,NA,NA,Total area m2: 0.056225
 plot_month,Plot B,all,Plot B,June,3,June,NA,NA,NA,NA,outplant_cover,0.016757031250000005,percent_of_plot,75,NA,NA,NA,Total area m2: 0.080434
 plot_month,Plot B,all,Plot B,August,4,August,NA,NA,NA,NA,outplant_cover,0.019315156250000007,percent_of_plot,75,NA,NA,NA,Total area m2: 0.092713
+plot_month,Plot B,all,Plot B,November,5,November,NA,NA,NA,NA,outplant_cover,0.020101614583333333,percent_of_plot,74,NA,NA,NA,Total area m2: 0.096488
 species_interval,Plot B,all,Plot B,22 Apr 2026 to 09 Jun 2026,NA,NA,2,April,June,Orbicella annularis,species_interval_survivorship,100,percent,19,19,NA,NA,Deaths: 0
 species_interval,Plot B,all,Plot B,22 Apr 2026 to 09 Jun 2026,NA,NA,2,April,June,Porites porites,species_interval_survivorship,100,percent,24,24,NA,NA,Deaths: 0
 species_interval,Plot B,all,Plot B,09 Jun 2026 to 07 Aug 2026,NA,NA,3,June,August,Montastraea cavernosa,species_interval_survivorship,100,percent,23,23,NA,NA,Deaths: 0
 species_interval,Plot B,all,Plot B,09 Jun 2026 to 07 Aug 2026,NA,NA,3,June,August,Orbicella annularis,species_interval_survivorship,100,percent,24,24,NA,NA,Deaths: 0
 species_interval,Plot B,all,Plot B,09 Jun 2026 to 07 Aug 2026,NA,NA,3,June,August,Porites porites,species_interval_survivorship,100,percent,27,27,NA,NA,Deaths: 0
 species_interval,Plot B,all,Plot B,09 Jun 2026 to 07 Aug 2026,NA,NA,3,June,August,Pseudodiploria strigosa,species_interval_survivorship,100,percent,1,1,NA,NA,Deaths: 0
+species_interval,Plot B,all,Plot B,07 Aug 2026 to 02 Nov 2026,NA,NA,4,August,November,Montastraea cavernosa,species_interval_survivorship,100,percent,23,23,NA,NA,Deaths: 0
+species_interval,Plot B,all,Plot B,07 Aug 2026 to 02 Nov 2026,NA,NA,4,August,November,Orbicella annularis,species_interval_survivorship,100,percent,24,24,NA,NA,Deaths: 0
+species_interval,Plot B,all,Plot B,07 Aug 2026 to 02 Nov 2026,NA,NA,4,August,November,Porites porites,species_interval_survivorship,96.29629629629629,percent,26,27,NA,NA,Deaths: 1
+species_interval,Plot B,all,Plot B,07 Aug 2026 to 02 Nov 2026,NA,NA,4,August,November,Pseudodiploria strigosa,species_interval_survivorship,100,percent,1,1,NA,NA,Deaths: 0
 species_month,Plot B,all,Plot B,April,2,April,NA,NA,NA,Orbicella annularis,species_cover_share,63.57108238736154,percent_of_outplant_cover,19,43,NA,NA,Species area m2: 0.035743
 species_month,Plot B,all,Plot B,April,2,April,NA,NA,NA,Porites porites,species_cover_share,36.42891761263845,percent_of_outplant_cover,24,43,NA,NA,Species area m2: 0.020482
 species_month,Plot B,all,Plot B,June,3,June,NA,NA,NA,Montastraea cavernosa,species_cover_share,15.833216777782956,percent_of_outplant_cover,23,75,NA,NA,Species area m2: 0.012735
@@ -65,6 +73,10 @@ species_month,Plot B,all,Plot B,August,4,August,NA,NA,NA,Montastraea cavernosa,s
 species_month,Plot B,all,Plot B,August,4,August,NA,NA,NA,Orbicella annularis,species_cover_share,52.84925751851823,percent_of_outplant_cover,24,75,NA,NA,Species area m2: 0.048998
 species_month,Plot B,all,Plot B,August,4,August,NA,NA,NA,Porites porites,species_cover_share,31.423941151567618,percent_of_outplant_cover,27,75,NA,NA,Species area m2: 0.029134
 species_month,Plot B,all,Plot B,August,4,August,NA,NA,NA,Pseudodiploria strigosa,species_cover_share,0.7784797668066152,percent_of_outplant_cover,1,75,NA,NA,Species area m2: 0.000722
+species_month,Plot B,all,Plot B,November,5,November,NA,NA,NA,Montastraea cavernosa,species_cover_share,16.802132913245458,percent_of_outplant_cover,23,74,NA,NA,Species area m2: 0.016212
+species_month,Plot B,all,Plot B,November,5,November,NA,NA,NA,Orbicella annularis,species_cover_share,57.35184000041456,percent_of_outplant_cover,24,74,NA,NA,Species area m2: 0.055338
+species_month,Plot B,all,Plot B,November,5,November,NA,NA,NA,Porites porites,species_cover_share,25.261237825527065,percent_of_outplant_cover,26,74,NA,NA,Species area m2: 0.024374
+species_month,Plot B,all,Plot B,November,5,November,NA,NA,NA,Pseudodiploria strigosa,species_cover_share,0.584789260812901,percent_of_outplant_cover,1,74,NA,NA,Species area m2: 0.000564
 species_month,Plot B,all,Plot B,April,2,April,NA,NA,NA,Orbicella annularis,species_prevalence,44.18604651162791,percent_of_present_outplants,19,43,NA,NA,Species area m2: 0.035743
 species_month,Plot B,all,Plot B,April,2,April,NA,NA,NA,Porites porites,species_prevalence,55.81395348837209,percent_of_present_outplants,24,43,NA,NA,Species area m2: 0.020482
 species_month,Plot B,all,Plot B,June,3,June,NA,NA,NA,Montastraea cavernosa,species_prevalence,30.666666666666668,percent_of_present_outplants,23,75,NA,NA,Species area m2: 0.012735
@@ -75,18 +87,26 @@ species_month,Plot B,all,Plot B,August,4,August,NA,NA,NA,Montastraea cavernosa,s
 species_month,Plot B,all,Plot B,August,4,August,NA,NA,NA,Orbicella annularis,species_prevalence,32,percent_of_present_outplants,24,75,NA,NA,Species area m2: 0.048998
 species_month,Plot B,all,Plot B,August,4,August,NA,NA,NA,Porites porites,species_prevalence,36,percent_of_present_outplants,27,75,NA,NA,Species area m2: 0.029134
 species_month,Plot B,all,Plot B,August,4,August,NA,NA,NA,Pseudodiploria strigosa,species_prevalence,1.3333333333333333,percent_of_present_outplants,1,75,NA,NA,Species area m2: 0.000722
+species_month,Plot B,all,Plot B,November,5,November,NA,NA,NA,Montastraea cavernosa,species_prevalence,31.08108108108108,percent_of_present_outplants,23,74,NA,NA,Species area m2: 0.016212
+species_month,Plot B,all,Plot B,November,5,November,NA,NA,NA,Orbicella annularis,species_prevalence,32.432432432432435,percent_of_present_outplants,24,74,NA,NA,Species area m2: 0.055338
+species_month,Plot B,all,Plot B,November,5,November,NA,NA,NA,Porites porites,species_prevalence,35.13513513513514,percent_of_present_outplants,26,74,NA,NA,Species area m2: 0.024374
+species_month,Plot B,all,Plot B,November,5,November,NA,NA,NA,Pseudodiploria strigosa,species_prevalence,1.3513513513513513,percent_of_present_outplants,1,74,NA,NA,Species area m2: 0.000564
 plot_interval,Plot C,all,Plot C,03 Nov 2025 to 03 Apr 2026,NA,NA,1,November,April,NA,interval_survivorship,NA,percent,0,0,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 597
 plot_interval,Plot C,all,Plot C,03 Apr 2026 to 06 Jun 2026,NA,NA,2,April,June,NA,interval_survivorship,98.96373056994818,percent,573,579,NA,NA,Source-object retention; recorded deaths: 6; unresolved: 0; new destination objects: 1
 plot_interval,Plot C,all,Plot C,06 Jun 2026 to 05 Aug 2026,NA,NA,3,June,August,NA,interval_survivorship,94.8339483394834,percent,514,542,NA,NA,Source-object retention; recorded deaths: 28; unresolved: 0; new destination objects: 0
+plot_interval,Plot C,all,Plot C,05 Aug 2026 to 03 Nov 2026,NA,NA,4,August,November,NA,interval_survivorship,94.2,percent,471,500,NA,NA,Source-object retention; recorded deaths: 29; unresolved: 0; new destination objects: 0
 plot_month,Plot C,all,Plot C,April,1,April,NA,NA,NA,NA,cumulative_deaths,0,count,0,579,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot C,all,Plot C,June,2,June,NA,NA,NA,NA,cumulative_deaths,6,count,6,579,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot C,all,Plot C,August,3,August,NA,NA,NA,NA,cumulative_deaths,34,count,34,579,NA,NA,Original-object lineage; baseline month: April; unresolved: 8
+plot_month,Plot C,all,Plot C,November,4,November,NA,NA,NA,NA,cumulative_deaths,64,count,64,579,NA,NA,Original-object lineage; baseline month: April; unresolved: 16
 plot_month,Plot C,all,Plot C,April,1,April,NA,NA,NA,NA,cumulative_survivorship,100,percent,579,579,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot C,all,Plot C,June,2,June,NA,NA,NA,NA,cumulative_survivorship,98.96373056994818,percent,573,579,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot C,all,Plot C,August,3,August,NA,NA,NA,NA,cumulative_survivorship,92.74611398963731,percent,537,579,NA,NA,Original-object lineage; baseline month: April; unresolved: 8
-plot_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,NA,outplant_cover,0.0756172916666666,percent_of_plot,539,NA,NA,NA,Total area m2: 0.362963
-plot_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,NA,outplant_cover,0.06534854166666669,percent_of_plot,515,NA,NA,NA,Total area m2: 0.313673
-plot_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,NA,outplant_cover,0.06828322916666664,percent_of_plot,498,NA,NA,NA,Total area m2: 0.327759
+plot_month,Plot C,all,Plot C,November,4,November,NA,NA,NA,NA,cumulative_survivorship,86.18307426597582,percent,499,579,NA,NA,Original-object lineage; baseline month: April; unresolved: 16
+plot_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,NA,outplant_cover,0.07561729166666661,percent_of_plot,537,NA,NA,NA,Total area m2: 0.362963
+plot_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,NA,outplant_cover,0.06534854166666669,percent_of_plot,513,NA,NA,NA,Total area m2: 0.313673
+plot_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,NA,outplant_cover,0.06828322916666664,percent_of_plot,496,NA,NA,NA,Total area m2: 0.327759
+plot_month,Plot C,all,Plot C,November,5,November,NA,NA,NA,NA,outplant_cover,0.0645416666666667,percent_of_plot,462,NA,NA,NA,Total area m2: 0.3098
 species_interval,Plot C,all,Plot C,03 Apr 2026 to 06 Jun 2026,NA,NA,2,April,June,Montastraea cavernosa,species_interval_survivorship,99.4047619047619,percent,167,168,NA,NA,Deaths: 1
 species_interval,Plot C,all,Plot C,03 Apr 2026 to 06 Jun 2026,NA,NA,2,April,June,Orbicella annularis,species_interval_survivorship,98.36065573770492,percent,60,61,NA,NA,Deaths: 1
 species_interval,Plot C,all,Plot C,03 Apr 2026 to 06 Jun 2026,NA,NA,2,April,June,Orbicella faveolata,species_interval_survivorship,100,percent,48,48,NA,NA,Deaths: 0
@@ -98,46 +118,65 @@ species_interval,Plot C,all,Plot C,06 Jun 2026 to 05 Aug 2026,NA,NA,3,June,Augus
 species_interval,Plot C,all,Plot C,06 Jun 2026 to 05 Aug 2026,NA,NA,3,June,August,Orbicella faveolata,species_interval_survivorship,100,percent,25,25,NA,NA,Deaths: 0
 species_interval,Plot C,all,Plot C,06 Jun 2026 to 05 Aug 2026,NA,NA,3,June,August,Orbicella franksi,species_interval_survivorship,99.19354838709677,percent,123,124,NA,NA,Deaths: 1
 species_interval,Plot C,all,Plot C,06 Jun 2026 to 05 Aug 2026,NA,NA,3,June,August,Porites porites,species_interval_survivorship,87.63440860215054,percent,163,186,NA,NA,Deaths: 23
-species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Montastraea cavernosa,species_cover_share,21.224408548529738,percent_of_outplant_cover,169,539,NA,NA,Species area m2: 0.077037
-species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Orbicella annularis,species_cover_share,13.001669591666374,percent_of_outplant_cover,43,539,NA,NA,Species area m2: 0.047191
-species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Orbicella faveolata,species_cover_share,11.39076159277943,percent_of_outplant_cover,16,539,NA,NA,Species area m2: 0.041344
-species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Orbicella franksi,species_cover_share,23.609569019431735,percent_of_outplant_cover,121,539,NA,NA,Species area m2: 0.085694
-species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Porites porites,species_cover_share,30.767185636001464,percent_of_outplant_cover,189,539,NA,NA,Species area m2: 0.111674
-species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Unidentified coral,species_cover_share,0.006405611591264125,percent_of_outplant_cover,1,539,NA,NA,Species area m2: 2.3e-05
-species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Montastraea cavernosa,species_cover_share,20.605614764420256,percent_of_outplant_cover,167,515,NA,NA,Species area m2: 0.064634
-species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Orbicella annularis,species_cover_share,16.19465175517178,percent_of_outplant_cover,42,515,NA,NA,Species area m2: 0.050798
-species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Orbicella faveolata,species_cover_share,14.727996990496475,percent_of_outplant_cover,14,515,NA,NA,Species area m2: 0.046198
-species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Orbicella franksi,species_cover_share,21.852295224644774,percent_of_outplant_cover,115,515,NA,NA,Species area m2: 0.068545
-species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Porites porites,species_cover_share,26.619441265266698,percent_of_outplant_cover,177,515,NA,NA,Species area m2: 0.083498
-species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Montastraea cavernosa,species_cover_share,19.50431642713636,percent_of_outplant_cover,165,498,NA,NA,Species area m2: 0.063927
-species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Orbicella annularis,species_cover_share,15.156845186790925,percent_of_outplant_cover,38,498,NA,NA,Species area m2: 0.049678
-species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Orbicella faveolata,species_cover_share,15.244867044280946,percent_of_outplant_cover,15,498,NA,NA,Species area m2: 0.049966
-species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Orbicella franksi,species_cover_share,25.595139118774586,percent_of_outplant_cover,120,498,NA,NA,Species area m2: 0.08389
-species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Porites porites,species_cover_share,24.49883222301719,percent_of_outplant_cover,160,498,NA,NA,Species area m2: 0.080297
-species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Montastraea cavernosa,species_prevalence,31.354359925788497,percent_of_present_outplants,169,539,NA,NA,Species area m2: 0.077037
-species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Orbicella annularis,species_prevalence,7.977736549165121,percent_of_present_outplants,43,539,NA,NA,Species area m2: 0.047191
-species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Orbicella faveolata,species_prevalence,2.968460111317254,percent_of_present_outplants,16,539,NA,NA,Species area m2: 0.041344
-species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Orbicella franksi,species_prevalence,22.448979591836736,percent_of_present_outplants,121,539,NA,NA,Species area m2: 0.085694
-species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Porites porites,species_prevalence,35.064935064935064,percent_of_present_outplants,189,539,NA,NA,Species area m2: 0.111674
-species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Unidentified coral,species_prevalence,0.18552875695732837,percent_of_present_outplants,1,539,NA,NA,Species area m2: 2.3e-05
-species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Montastraea cavernosa,species_prevalence,32.42718446601942,percent_of_present_outplants,167,515,NA,NA,Species area m2: 0.064634
-species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Orbicella annularis,species_prevalence,8.155339805825243,percent_of_present_outplants,42,515,NA,NA,Species area m2: 0.050798
-species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Orbicella faveolata,species_prevalence,2.7184466019417477,percent_of_present_outplants,14,515,NA,NA,Species area m2: 0.046198
-species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Orbicella franksi,species_prevalence,22.33009708737864,percent_of_present_outplants,115,515,NA,NA,Species area m2: 0.068545
-species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Porites porites,species_prevalence,34.36893203883495,percent_of_present_outplants,177,515,NA,NA,Species area m2: 0.083498
-species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Montastraea cavernosa,species_prevalence,33.13253012048193,percent_of_present_outplants,165,498,NA,NA,Species area m2: 0.063927
-species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Orbicella annularis,species_prevalence,7.6305220883534135,percent_of_present_outplants,38,498,NA,NA,Species area m2: 0.049678
-species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Orbicella faveolata,species_prevalence,3.0120481927710845,percent_of_present_outplants,15,498,NA,NA,Species area m2: 0.049966
-species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Orbicella franksi,species_prevalence,24.096385542168676,percent_of_present_outplants,120,498,NA,NA,Species area m2: 0.08389
-species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Porites porites,species_prevalence,32.1285140562249,percent_of_present_outplants,160,498,NA,NA,Species area m2: 0.080297
+species_interval,Plot C,all,Plot C,05 Aug 2026 to 03 Nov 2026,NA,NA,4,August,November,Montastraea cavernosa,species_interval_survivorship,97.60479041916167,percent,163,167,NA,NA,Deaths: 4
+species_interval,Plot C,all,Plot C,05 Aug 2026 to 03 Nov 2026,NA,NA,4,August,November,Orbicella annularis,species_interval_survivorship,97.29729729729729,percent,36,37,NA,NA,Deaths: 1
+species_interval,Plot C,all,Plot C,05 Aug 2026 to 03 Nov 2026,NA,NA,4,August,November,Orbicella faveolata,species_interval_survivorship,100,percent,15,15,NA,NA,Deaths: 0
+species_interval,Plot C,all,Plot C,05 Aug 2026 to 03 Nov 2026,NA,NA,4,August,November,Orbicella franksi,species_interval_survivorship,84.87394957983193,percent,101,119,NA,NA,Deaths: 18
+species_interval,Plot C,all,Plot C,05 Aug 2026 to 03 Nov 2026,NA,NA,4,August,November,Porites porites,species_interval_survivorship,96.29629629629629,percent,156,162,NA,NA,Deaths: 6
+species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Montastraea cavernosa,species_cover_share,21.224408548529738,percent_of_outplant_cover,169,537,NA,NA,Species area m2: 0.077037
+species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Orbicella annularis,species_cover_share,13.001669591666374,percent_of_outplant_cover,43,537,NA,NA,Species area m2: 0.047191
+species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Orbicella faveolata,species_cover_share,11.390761592779429,percent_of_outplant_cover,15,537,NA,NA,Species area m2: 0.041344
+species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Orbicella franksi,species_cover_share,23.609569019431735,percent_of_outplant_cover,120,537,NA,NA,Species area m2: 0.085694
+species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Porites porites,species_cover_share,30.767185636001464,percent_of_outplant_cover,189,537,NA,NA,Species area m2: 0.111674
+species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Unidentified coral,species_cover_share,0.006405611591264125,percent_of_outplant_cover,1,537,NA,NA,Species area m2: 2.3e-05
+species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Montastraea cavernosa,species_cover_share,20.605614764420256,percent_of_outplant_cover,167,513,NA,NA,Species area m2: 0.064634
+species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Orbicella annularis,species_cover_share,16.19465175517178,percent_of_outplant_cover,42,513,NA,NA,Species area m2: 0.050798
+species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Orbicella faveolata,species_cover_share,14.727996990496475,percent_of_outplant_cover,13,513,NA,NA,Species area m2: 0.046198
+species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Orbicella franksi,species_cover_share,21.852295224644774,percent_of_outplant_cover,114,513,NA,NA,Species area m2: 0.068545
+species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Porites porites,species_cover_share,26.619441265266698,percent_of_outplant_cover,177,513,NA,NA,Species area m2: 0.083498
+species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Montastraea cavernosa,species_cover_share,19.50431642713636,percent_of_outplant_cover,165,496,NA,NA,Species area m2: 0.063927
+species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Orbicella annularis,species_cover_share,15.156845186790925,percent_of_outplant_cover,38,496,NA,NA,Species area m2: 0.049678
+species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Orbicella faveolata,species_cover_share,15.244867044280946,percent_of_outplant_cover,14,496,NA,NA,Species area m2: 0.049966
+species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Orbicella franksi,species_cover_share,25.595139118774586,percent_of_outplant_cover,119,496,NA,NA,Species area m2: 0.08389
+species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Porites porites,species_cover_share,24.49883222301719,percent_of_outplant_cover,160,496,NA,NA,Species area m2: 0.080297
+species_month,Plot C,all,Plot C,November,5,November,NA,NA,NA,Montastraea cavernosa,species_cover_share,21.01218528082634,percent_of_outplant_cover,162,462,NA,NA,Species area m2: 0.065096
+species_month,Plot C,all,Plot C,November,5,November,NA,NA,NA,Orbicella annularis,species_cover_share,17.54131697869593,percent_of_outplant_cover,36,462,NA,NA,Species area m2: 0.054343
+species_month,Plot C,all,Plot C,November,5,November,NA,NA,NA,Orbicella faveolata,species_cover_share,13.512346675274369,percent_of_outplant_cover,14,462,NA,NA,Species area m2: 0.041861
+species_month,Plot C,all,Plot C,November,5,November,NA,NA,NA,Orbicella franksi,species_cover_share,24.304147837314392,percent_of_outplant_cover,100,462,NA,NA,Species area m2: 0.075294
+species_month,Plot C,all,Plot C,November,5,November,NA,NA,NA,Porites porites,species_cover_share,23.63000322788896,percent_of_outplant_cover,150,462,NA,NA,Species area m2: 0.073206
+species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Montastraea cavernosa,species_prevalence,31.471135940409685,percent_of_present_outplants,169,537,NA,NA,Species area m2: 0.077037
+species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Orbicella annularis,species_prevalence,8.007448789571695,percent_of_present_outplants,43,537,NA,NA,Species area m2: 0.047191
+species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Orbicella faveolata,species_prevalence,2.793296089385475,percent_of_present_outplants,15,537,NA,NA,Species area m2: 0.041344
+species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Orbicella franksi,species_prevalence,22.3463687150838,percent_of_present_outplants,120,537,NA,NA,Species area m2: 0.085694
+species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Porites porites,species_prevalence,35.19553072625698,percent_of_present_outplants,189,537,NA,NA,Species area m2: 0.111674
+species_month,Plot C,all,Plot C,April,2,April,NA,NA,NA,Unidentified coral,species_prevalence,0.186219739292365,percent_of_present_outplants,1,537,NA,NA,Species area m2: 2.3e-05
+species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Montastraea cavernosa,species_prevalence,32.553606237816766,percent_of_present_outplants,167,513,NA,NA,Species area m2: 0.064634
+species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Orbicella annularis,species_prevalence,8.187134502923977,percent_of_present_outplants,42,513,NA,NA,Species area m2: 0.050798
+species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Orbicella faveolata,species_prevalence,2.53411306042885,percent_of_present_outplants,13,513,NA,NA,Species area m2: 0.046198
+species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Orbicella franksi,species_prevalence,22.22222222222222,percent_of_present_outplants,114,513,NA,NA,Species area m2: 0.068545
+species_month,Plot C,all,Plot C,June,3,June,NA,NA,NA,Porites porites,species_prevalence,34.50292397660819,percent_of_present_outplants,177,513,NA,NA,Species area m2: 0.083498
+species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Montastraea cavernosa,species_prevalence,33.266129032258064,percent_of_present_outplants,165,496,NA,NA,Species area m2: 0.063927
+species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Orbicella annularis,species_prevalence,7.661290322580645,percent_of_present_outplants,38,496,NA,NA,Species area m2: 0.049678
+species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Orbicella faveolata,species_prevalence,2.8225806451612905,percent_of_present_outplants,14,496,NA,NA,Species area m2: 0.049966
+species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Orbicella franksi,species_prevalence,23.991935483870968,percent_of_present_outplants,119,496,NA,NA,Species area m2: 0.08389
+species_month,Plot C,all,Plot C,August,4,August,NA,NA,NA,Porites porites,species_prevalence,32.25806451612903,percent_of_present_outplants,160,496,NA,NA,Species area m2: 0.080297
+species_month,Plot C,all,Plot C,November,5,November,NA,NA,NA,Montastraea cavernosa,species_prevalence,35.064935064935064,percent_of_present_outplants,162,462,NA,NA,Species area m2: 0.065096
+species_month,Plot C,all,Plot C,November,5,November,NA,NA,NA,Orbicella annularis,species_prevalence,7.792207792207792,percent_of_present_outplants,36,462,NA,NA,Species area m2: 0.054343
+species_month,Plot C,all,Plot C,November,5,November,NA,NA,NA,Orbicella faveolata,species_prevalence,3.0303030303030303,percent_of_present_outplants,14,462,NA,NA,Species area m2: 0.041861
+species_month,Plot C,all,Plot C,November,5,November,NA,NA,NA,Orbicella franksi,species_prevalence,21.645021645021647,percent_of_present_outplants,100,462,NA,NA,Species area m2: 0.075294
+species_month,Plot C,all,Plot C,November,5,November,NA,NA,NA,Porites porites,species_prevalence,32.467532467532465,percent_of_present_outplants,150,462,NA,NA,Species area m2: 0.073206
 plot_interval,Plot D,all,Plot D,05 Nov 2025 to 16 Apr 2026,NA,NA,1,November,April,NA,interval_survivorship,NA,percent,0,0,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 336
 plot_interval,Plot D,all,Plot D,16 Apr 2026 to 08 Jun 2026,NA,NA,2,April,June,NA,interval_survivorship,91.07142857142857,percent,306,336,NA,NA,Source-object retention; recorded deaths: 30; unresolved: 0; new destination objects: 2
 plot_interval,Plot D,all,Plot D,08 Jun 2026 to 06 Aug 2026,NA,NA,3,June,August,NA,interval_survivorship,93.00699300699301,percent,266,286,NA,NA,Source-object retention; recorded deaths: 20; unresolved: 0; new destination objects: 0
 plot_interval,Plot D,all,Plot D,06 Aug 2026 to 03 Nov 2026,NA,NA,4,August,November,NA,interval_survivorship,86.87258687258688,percent,225,259,NA,NA,Source-object retention; recorded deaths: 34; unresolved: 0; new destination objects: 3
 plot_month,Plot D,all,Plot D,April,1,April,NA,NA,NA,NA,cumulative_deaths,0,count,0,336,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot D,all,Plot D,June,2,June,NA,NA,NA,NA,cumulative_deaths,30,count,30,336,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
+plot_month,Plot D,all,Plot D,August,3,August,NA,NA,NA,NA,cumulative_deaths,50,count,50,336,NA,NA,Original-object lineage; baseline month: April; unresolved: 1
+plot_month,Plot D,all,Plot D,November,4,November,NA,NA,NA,NA,cumulative_deaths,84,count,84,336,NA,NA,Original-object lineage; baseline month: April; unresolved: 1
 plot_month,Plot D,all,Plot D,April,1,April,NA,NA,NA,NA,cumulative_survivorship,100,percent,336,336,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot D,all,Plot D,June,2,June,NA,NA,NA,NA,cumulative_survivorship,91.07142857142857,percent,306,336,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
+plot_month,Plot D,all,Plot D,August,3,August,NA,NA,NA,NA,cumulative_survivorship,84.82142857142857,percent,285,336,NA,NA,Original-object lineage; baseline month: April; unresolved: 1
+plot_month,Plot D,all,Plot D,November,4,November,NA,NA,NA,NA,cumulative_survivorship,74.70238095238095,percent,251,336,NA,NA,Original-object lineage; baseline month: April; unresolved: 1
 plot_month,Plot D,all,Plot D,April,2,April,NA,NA,NA,NA,outplant_cover,0.04630156250000002,percent_of_plot,280,NA,NA,NA,Total area m2: 0.222248
 plot_month,Plot D,all,Plot D,June,3,June,NA,NA,NA,NA,outplant_cover,0.044760885416666674,percent_of_plot,252,NA,NA,NA,Total area m2: 0.214852
 plot_month,Plot D,all,Plot D,August,4,August,NA,NA,NA,NA,outplant_cover,0.04102760416666668,percent_of_plot,231,NA,NA,NA,Total area m2: 0.196933
@@ -559,87 +598,115 @@ species_month,Plot E,all,Plot E,September,17,September,NA,NA,NA,Orbicella annula
 species_month,Plot E,all,Plot E,September,17,September,NA,NA,NA,Orbicella faveolata,species_prevalence,6.844106463878327,percent_of_present_outplants,72,1052,NA,NA,Species area m2: 0.123038
 species_month,Plot E,all,Plot E,September,17,September,NA,NA,NA,Orbicella franksi,species_prevalence,12.167300380228136,percent_of_present_outplants,128,1052,NA,NA,Species area m2: 0.152651
 species_month,Plot E,all,Plot E,September,17,September,NA,NA,NA,Pseudodiploria strigosa,species_prevalence,21.482889733840302,percent_of_present_outplants,226,1052,NA,NA,Species area m2: 0.158906
-plot_interval,Plot F,all,Plot F,06 Nov 2025 to 01 May 2026,NA,NA,1,November,May,NA,interval_survivorship,NA,percent,0,0,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 41
-plot_interval,Plot F,all,Plot F,01 May 2026 to 27 May 2026,NA,NA,2,May,May,NA,interval_survivorship,100,percent,41,41,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 0
-plot_interval,Plot F,all,Plot F,27 May 2026 to 20 Aug 2026,NA,NA,3,May,August,NA,interval_survivorship,92.6829268292683,percent,38,41,NA,NA,Source-object retention; recorded deaths: 3; unresolved: 0; new destination objects: 0
-plot_month,Plot F,all,Plot F,May,1,May,NA,NA,NA,NA,cumulative_deaths,0,count,0,41,NA,NA,Original-object lineage; baseline month: May; unresolved: 0
-plot_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,NA,cumulative_deaths,0,count,0,41,NA,NA,Original-object lineage; baseline month: May; unresolved: 0
-plot_month,Plot F,all,Plot F,August,3,August,NA,NA,NA,NA,cumulative_deaths,3,count,3,41,NA,NA,Original-object lineage; baseline month: May; unresolved: 0
-plot_month,Plot F,all,Plot F,May,1,May,NA,NA,NA,NA,cumulative_survivorship,100,percent,41,41,NA,NA,Original-object lineage; baseline month: May; unresolved: 0
-plot_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,NA,cumulative_survivorship,100,percent,41,41,NA,NA,Original-object lineage; baseline month: May; unresolved: 0
-plot_month,Plot F,all,Plot F,August,3,August,NA,NA,NA,NA,cumulative_survivorship,92.6829268292683,percent,38,41,NA,NA,Original-object lineage; baseline month: May; unresolved: 0
-plot_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,NA,outplant_cover,0.010071458333333333,percent_of_plot,41,NA,NA,NA,Total area m2: 0.048343
-plot_month,Plot F,all,Plot F,May,3,May,NA,NA,NA,NA,outplant_cover,0.009433177083333332,percent_of_plot,41,NA,NA,NA,Total area m2: 0.045279
-plot_month,Plot F,all,Plot F,August,4,August,NA,NA,NA,NA,outplant_cover,0.010834687499999995,percent_of_plot,38,NA,NA,NA,Total area m2: 0.052006
-species_interval,Plot F,all,Plot F,01 May 2026 to 27 May 2026,NA,NA,2,May,May,Orbicella annularis,species_interval_survivorship,100,percent,19,19,NA,NA,Deaths: 0
-species_interval,Plot F,all,Plot F,01 May 2026 to 27 May 2026,NA,NA,2,May,May,Porites porites,species_interval_survivorship,100,percent,22,22,NA,NA,Deaths: 0
-species_interval,Plot F,all,Plot F,27 May 2026 to 20 Aug 2026,NA,NA,3,May,August,Orbicella annularis,species_interval_survivorship,100,percent,19,19,NA,NA,Deaths: 0
-species_interval,Plot F,all,Plot F,27 May 2026 to 20 Aug 2026,NA,NA,3,May,August,Porites porites,species_interval_survivorship,86.36363636363636,percent,19,22,NA,NA,Deaths: 3
-species_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,Orbicella annularis,species_cover_share,66.69011025381131,percent_of_outplant_cover,19,41,NA,NA,Species area m2: 0.03224
-species_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,Porites porites,species_cover_share,33.30988974618869,percent_of_outplant_cover,22,41,NA,NA,Species area m2: 0.016103
-species_month,Plot F,all,Plot F,May,3,May,NA,NA,NA,Orbicella annularis,species_cover_share,63.63345240921614,percent_of_outplant_cover,19,41,NA,NA,Species area m2: 0.028813
-species_month,Plot F,all,Plot F,May,3,May,NA,NA,NA,Porites porites,species_cover_share,36.36654759078386,percent_of_outplant_cover,22,41,NA,NA,Species area m2: 0.016466
-species_month,Plot F,all,Plot F,August,4,August,NA,NA,NA,Orbicella annularis,species_cover_share,69.76868276080874,percent_of_outplant_cover,19,38,NA,NA,Species area m2: 0.036284
-species_month,Plot F,all,Plot F,August,4,August,NA,NA,NA,Porites porites,species_cover_share,30.23131723919126,percent_of_outplant_cover,19,38,NA,NA,Species area m2: 0.015722
-species_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,Orbicella annularis,species_prevalence,46.34146341463415,percent_of_present_outplants,19,41,NA,NA,Species area m2: 0.03224
-species_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,Porites porites,species_prevalence,53.65853658536585,percent_of_present_outplants,22,41,NA,NA,Species area m2: 0.016103
-species_month,Plot F,all,Plot F,May,3,May,NA,NA,NA,Orbicella annularis,species_prevalence,46.34146341463415,percent_of_present_outplants,19,41,NA,NA,Species area m2: 0.028813
-species_month,Plot F,all,Plot F,May,3,May,NA,NA,NA,Porites porites,species_prevalence,53.65853658536585,percent_of_present_outplants,22,41,NA,NA,Species area m2: 0.016466
-species_month,Plot F,all,Plot F,August,4,August,NA,NA,NA,Orbicella annularis,species_prevalence,50,percent_of_present_outplants,19,38,NA,NA,Species area m2: 0.036284
-species_month,Plot F,all,Plot F,August,4,August,NA,NA,NA,Porites porites,species_prevalence,50,percent_of_present_outplants,19,38,NA,NA,Species area m2: 0.015722
+plot_interval,Plot F,all,Plot F,06 Nov 2025 to 01 May 2026,NA,NA,1,November,May,NA,interval_survivorship,NA,percent,0,0,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 47
+plot_interval,Plot F,all,Plot F,01 May 2026 to 27 May 2026,NA,NA,2,May,May,NA,interval_survivorship,100,percent,48,48,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 0
+plot_interval,Plot F,all,Plot F,27 May 2026 to 20 Aug 2026,NA,NA,3,May,August,NA,interval_survivorship,97.91666666666667,percent,47,48,NA,NA,Source-object retention; recorded deaths: 1; unresolved: 0; new destination objects: 0
+plot_interval,Plot F,all,Plot F,20 Aug 2026 to 04 Nov 2026,NA,NA,4,August,November,NA,interval_survivorship,100,percent,12,12,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 0
+plot_month,Plot F,all,Plot F,May,1,May,NA,NA,NA,NA,cumulative_deaths,0,count,0,48,NA,NA,Original-object lineage; baseline month: May; unresolved: 0
+plot_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,NA,cumulative_deaths,0,count,0,48,NA,NA,Original-object lineage; baseline month: May; unresolved: 0
+plot_month,Plot F,all,Plot F,August,3,August,NA,NA,NA,NA,cumulative_deaths,1,count,1,48,NA,NA,Original-object lineage; baseline month: May; unresolved: 0
+plot_month,Plot F,all,Plot F,May,1,May,NA,NA,NA,NA,cumulative_survivorship,100,percent,48,48,NA,NA,Original-object lineage; baseline month: May; unresolved: 0
+plot_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,NA,cumulative_survivorship,100,percent,48,48,NA,NA,Original-object lineage; baseline month: May; unresolved: 0
+plot_month,Plot F,all,Plot F,August,3,August,NA,NA,NA,NA,cumulative_survivorship,97.91666666666667,percent,47,48,NA,NA,Original-object lineage; baseline month: May; unresolved: 0
+plot_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,NA,outplant_cover,0.011898281249999998,percent_of_plot,47,NA,NA,NA,Total area m2: 0.057112
+plot_month,Plot F,all,Plot F,May,3,May,NA,NA,NA,NA,outplant_cover,0.012834322916666667,percent_of_plot,48,NA,NA,NA,Total area m2: 0.061605
+plot_month,Plot F,all,Plot F,August,4,August,NA,NA,NA,NA,outplant_cover,0.01292994791666666,percent_of_plot,47,NA,NA,NA,Total area m2: 0.062064
+plot_month,Plot F,all,Plot F,November,5,November,NA,NA,NA,NA,outplant_cover,0.004899687500000001,percent_of_plot,11,NA,NA,NA,Total area m2: 0.023519
+species_interval,Plot F,all,Plot F,01 May 2026 to 27 May 2026,NA,NA,2,May,May,Orbicella annularis,species_interval_survivorship,100,percent,22,22,NA,NA,Deaths: 0
+species_interval,Plot F,all,Plot F,01 May 2026 to 27 May 2026,NA,NA,2,May,May,Porites porites,species_interval_survivorship,100,percent,26,26,NA,NA,Deaths: 0
+species_interval,Plot F,all,Plot F,27 May 2026 to 20 Aug 2026,NA,NA,3,May,August,Orbicella annularis,species_interval_survivorship,100,percent,22,22,NA,NA,Deaths: 0
+species_interval,Plot F,all,Plot F,27 May 2026 to 20 Aug 2026,NA,NA,3,May,August,Porites porites,species_interval_survivorship,96.15384615384616,percent,25,26,NA,NA,Deaths: 1
+species_interval,Plot F,all,Plot F,20 Aug 2026 to 04 Nov 2026,NA,NA,4,August,November,Orbicella annularis,species_interval_survivorship,100,percent,12,12,NA,NA,Deaths: 0
+species_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,Orbicella annularis,species_cover_share,63.41689757361664,percent_of_outplant_cover,21,47,NA,NA,Species area m2: 0.036218
+species_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,Porites porites,species_cover_share,36.583102426383356,percent_of_outplant_cover,26,47,NA,NA,Species area m2: 0.020893
+species_month,Plot F,all,Plot F,May,3,May,NA,NA,NA,Orbicella annularis,species_cover_share,64.47027217868751,percent_of_outplant_cover,22,48,NA,NA,Species area m2: 0.039717
+species_month,Plot F,all,Plot F,May,3,May,NA,NA,NA,Porites porites,species_cover_share,35.529727821312484,percent_of_outplant_cover,26,48,NA,NA,Species area m2: 0.021888
+species_month,Plot F,all,Plot F,August,4,August,NA,NA,NA,Orbicella annularis,species_cover_share,69.31743570119434,percent_of_outplant_cover,22,47,NA,NA,Species area m2: 0.043021
+species_month,Plot F,all,Plot F,August,4,August,NA,NA,NA,Porites porites,species_cover_share,30.682564298805666,percent_of_outplant_cover,25,47,NA,NA,Species area m2: 0.019043
+species_month,Plot F,all,Plot F,November,5,November,NA,NA,NA,Orbicella annularis,species_cover_share,100.00000000000001,percent_of_outplant_cover,11,11,NA,NA,Species area m2: 0.023519
+species_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,Orbicella annularis,species_prevalence,44.680851063829785,percent_of_present_outplants,21,47,NA,NA,Species area m2: 0.036218
+species_month,Plot F,all,Plot F,May,2,May,NA,NA,NA,Porites porites,species_prevalence,55.319148936170215,percent_of_present_outplants,26,47,NA,NA,Species area m2: 0.020893
+species_month,Plot F,all,Plot F,May,3,May,NA,NA,NA,Orbicella annularis,species_prevalence,45.833333333333336,percent_of_present_outplants,22,48,NA,NA,Species area m2: 0.039717
+species_month,Plot F,all,Plot F,May,3,May,NA,NA,NA,Porites porites,species_prevalence,54.166666666666664,percent_of_present_outplants,26,48,NA,NA,Species area m2: 0.021888
+species_month,Plot F,all,Plot F,August,4,August,NA,NA,NA,Orbicella annularis,species_prevalence,46.808510638297875,percent_of_present_outplants,22,47,NA,NA,Species area m2: 0.043021
+species_month,Plot F,all,Plot F,August,4,August,NA,NA,NA,Porites porites,species_prevalence,53.191489361702125,percent_of_present_outplants,25,47,NA,NA,Species area m2: 0.019043
+species_month,Plot F,all,Plot F,November,5,November,NA,NA,NA,Orbicella annularis,species_prevalence,100,percent_of_present_outplants,11,11,NA,NA,Species area m2: 0.023519
 plot_interval,Plot G,all,Plot G,07 Nov 2025 to 24 Apr 2026,NA,NA,1,November,April,NA,interval_survivorship,NA,percent,0,0,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 45
 plot_interval,Plot G,all,Plot G,24 Apr 2026 to 26 May 2026,NA,NA,2,April,May,NA,interval_survivorship,100,percent,45,45,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 0
 plot_interval,Plot G,all,Plot G,26 May 2026 to 13 Aug 2026,NA,NA,3,May,August,NA,interval_survivorship,100,percent,44,44,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 0
+plot_interval,Plot G,all,Plot G,13 Aug 2026 to 05 Nov 2026,NA,NA,4,August,November,NA,interval_survivorship,100,percent,45,45,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 0
 plot_month,Plot G,all,Plot G,April,1,April,NA,NA,NA,NA,cumulative_deaths,0,count,0,45,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot G,all,Plot G,May,2,May,NA,NA,NA,NA,cumulative_deaths,0,count,0,45,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot G,all,Plot G,August,3,August,NA,NA,NA,NA,cumulative_deaths,0,count,0,45,NA,NA,Original-object lineage; baseline month: April; unresolved: 1
+plot_month,Plot G,all,Plot G,November,4,November,NA,NA,NA,NA,cumulative_deaths,0,count,0,45,NA,NA,Original-object lineage; baseline month: April; unresolved: 1
 plot_month,Plot G,all,Plot G,April,1,April,NA,NA,NA,NA,cumulative_survivorship,100,percent,45,45,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot G,all,Plot G,May,2,May,NA,NA,NA,NA,cumulative_survivorship,100,percent,45,45,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot G,all,Plot G,August,3,August,NA,NA,NA,NA,cumulative_survivorship,97.77777777777777,percent,44,45,NA,NA,Original-object lineage; baseline month: April; unresolved: 1
+plot_month,Plot G,all,Plot G,November,4,November,NA,NA,NA,NA,cumulative_survivorship,97.77777777777777,percent,44,45,NA,NA,Original-object lineage; baseline month: April; unresolved: 1
 plot_month,Plot G,all,Plot G,April,2,April,NA,NA,NA,NA,outplant_cover,0.012292708333333336,percent_of_plot,45,NA,NA,NA,Total area m2: 0.059005
 plot_month,Plot G,all,Plot G,May,3,May,NA,NA,NA,NA,outplant_cover,0.012344427083333331,percent_of_plot,45,NA,NA,NA,Total area m2: 0.059253
 plot_month,Plot G,all,Plot G,August,4,August,NA,NA,NA,NA,outplant_cover,0.013044270833333331,percent_of_plot,44,NA,NA,NA,Total area m2: 0.062612
+plot_month,Plot G,all,Plot G,November,5,November,NA,NA,NA,NA,outplant_cover,0.0138503125,percent_of_plot,45,NA,NA,NA,Total area m2: 0.066482
 species_interval,Plot G,all,Plot G,24 Apr 2026 to 26 May 2026,NA,NA,2,April,May,Orbicella annularis,species_interval_survivorship,100,percent,18,18,NA,NA,Deaths: 0
 species_interval,Plot G,all,Plot G,24 Apr 2026 to 26 May 2026,NA,NA,2,April,May,Porites porites,species_interval_survivorship,100,percent,27,27,NA,NA,Deaths: 0
 species_interval,Plot G,all,Plot G,26 May 2026 to 13 Aug 2026,NA,NA,3,May,August,Orbicella annularis,species_interval_survivorship,100,percent,17,17,NA,NA,Deaths: 0
 species_interval,Plot G,all,Plot G,26 May 2026 to 13 Aug 2026,NA,NA,3,May,August,Porites porites,species_interval_survivorship,100,percent,27,27,NA,NA,Deaths: 0
+species_interval,Plot G,all,Plot G,13 Aug 2026 to 05 Nov 2026,NA,NA,4,August,November,Orbicella annularis,species_interval_survivorship,100,percent,18,18,NA,NA,Deaths: 0
+species_interval,Plot G,all,Plot G,13 Aug 2026 to 05 Nov 2026,NA,NA,4,August,November,Porites porites,species_interval_survivorship,100,percent,27,27,NA,NA,Deaths: 0
 species_month,Plot G,all,Plot G,April,2,April,NA,NA,NA,Orbicella annularis,species_cover_share,52.160410134734335,percent_of_outplant_cover,18,45,NA,NA,Species area m2: 0.030777
 species_month,Plot G,all,Plot G,April,2,April,NA,NA,NA,Porites porites,species_cover_share,47.83958986526567,percent_of_outplant_cover,27,45,NA,NA,Species area m2: 0.028228
 species_month,Plot G,all,Plot G,May,3,May,NA,NA,NA,Orbicella annularis,species_cover_share,52.85364093952653,percent_of_outplant_cover,18,45,NA,NA,Species area m2: 0.031318
 species_month,Plot G,all,Plot G,May,3,May,NA,NA,NA,Porites porites,species_cover_share,47.14635906047347,percent_of_outplant_cover,27,45,NA,NA,Species area m2: 0.027936
 species_month,Plot G,all,Plot G,August,4,August,NA,NA,NA,Orbicella annularis,species_cover_share,51.34078658414853,percent_of_outplant_cover,17,44,NA,NA,Species area m2: 0.032146
 species_month,Plot G,all,Plot G,August,4,August,NA,NA,NA,Porites porites,species_cover_share,48.65921341585146,percent_of_outplant_cover,27,44,NA,NA,Species area m2: 0.030467
+species_month,Plot G,all,Plot G,November,5,November,NA,NA,NA,Orbicella annularis,species_cover_share,56.91771395049751,percent_of_outplant_cover,18,45,NA,NA,Species area m2: 0.03784
+species_month,Plot G,all,Plot G,November,5,November,NA,NA,NA,Porites porites,species_cover_share,43.08228604950249,percent_of_outplant_cover,27,45,NA,NA,Species area m2: 0.028642
 species_month,Plot G,all,Plot G,April,2,April,NA,NA,NA,Orbicella annularis,species_prevalence,40,percent_of_present_outplants,18,45,NA,NA,Species area m2: 0.030777
 species_month,Plot G,all,Plot G,April,2,April,NA,NA,NA,Porites porites,species_prevalence,60,percent_of_present_outplants,27,45,NA,NA,Species area m2: 0.028228
 species_month,Plot G,all,Plot G,May,3,May,NA,NA,NA,Orbicella annularis,species_prevalence,40,percent_of_present_outplants,18,45,NA,NA,Species area m2: 0.031318
 species_month,Plot G,all,Plot G,May,3,May,NA,NA,NA,Porites porites,species_prevalence,60,percent_of_present_outplants,27,45,NA,NA,Species area m2: 0.027936
 species_month,Plot G,all,Plot G,August,4,August,NA,NA,NA,Orbicella annularis,species_prevalence,38.63636363636363,percent_of_present_outplants,17,44,NA,NA,Species area m2: 0.032146
 species_month,Plot G,all,Plot G,August,4,August,NA,NA,NA,Porites porites,species_prevalence,61.36363636363637,percent_of_present_outplants,27,44,NA,NA,Species area m2: 0.030467
+species_month,Plot G,all,Plot G,November,5,November,NA,NA,NA,Orbicella annularis,species_prevalence,40,percent_of_present_outplants,18,45,NA,NA,Species area m2: 0.03784
+species_month,Plot G,all,Plot G,November,5,November,NA,NA,NA,Porites porites,species_prevalence,60,percent_of_present_outplants,27,45,NA,NA,Species area m2: 0.028642
 plot_interval,Plot H,all,Plot H,07 Nov 2025 to 24 Apr 2026,NA,NA,1,November,April,NA,interval_survivorship,NA,percent,0,0,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 39
 plot_interval,Plot H,all,Plot H,24 Apr 2026 to 25 May 2026,NA,NA,2,April,May,NA,interval_survivorship,100,percent,42,42,NA,NA,Source-object retention; recorded deaths: 0; unresolved: 0; new destination objects: 0
 plot_interval,Plot H,all,Plot H,25 May 2026 to 13 Aug 2026,NA,NA,3,May,August,NA,interval_survivorship,95.23809523809524,percent,40,42,NA,NA,Source-object retention; recorded deaths: 2; unresolved: 0; new destination objects: 0
+plot_interval,Plot H,all,Plot H,13 Aug 2026 to 05 Nov 2026,NA,NA,4,August,November,NA,interval_survivorship,97.72727272727273,percent,43,44,NA,NA,Source-object retention; recorded deaths: 1; unresolved: 0; new destination objects: 0
 plot_month,Plot H,all,Plot H,April,1,April,NA,NA,NA,NA,cumulative_deaths,0,count,0,42,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot H,all,Plot H,May,2,May,NA,NA,NA,NA,cumulative_deaths,0,count,0,42,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot H,all,Plot H,August,3,August,NA,NA,NA,NA,cumulative_deaths,2,count,2,42,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
+plot_month,Plot H,all,Plot H,November,4,November,NA,NA,NA,NA,cumulative_deaths,2,count,2,42,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot H,all,Plot H,April,1,April,NA,NA,NA,NA,cumulative_survivorship,100,percent,42,42,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot H,all,Plot H,May,2,May,NA,NA,NA,NA,cumulative_survivorship,100,percent,42,42,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot H,all,Plot H,August,3,August,NA,NA,NA,NA,cumulative_survivorship,95.23809523809524,percent,40,42,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
+plot_month,Plot H,all,Plot H,November,4,November,NA,NA,NA,NA,cumulative_survivorship,95.23809523809524,percent,40,42,NA,NA,Original-object lineage; baseline month: April; unresolved: 0
 plot_month,Plot H,all,Plot H,April,2,April,NA,NA,NA,NA,outplant_cover,0.010263437499999997,percent_of_plot,38,NA,NA,NA,Total area m2: 0.049264
 plot_month,Plot H,all,Plot H,May,3,May,NA,NA,NA,NA,outplant_cover,0.011871041666666665,percent_of_plot,41,NA,NA,NA,Total area m2: 0.056981
 plot_month,Plot H,all,Plot H,August,4,August,NA,NA,NA,NA,outplant_cover,0.011380208333333332,percent_of_plot,40,NA,NA,NA,Total area m2: 0.054625
+plot_month,Plot H,all,Plot H,November,5,November,NA,NA,NA,NA,outplant_cover,0.011382447916666667,percent_of_plot,42,NA,NA,NA,Total area m2: 0.054636
 species_interval,Plot H,all,Plot H,24 Apr 2026 to 25 May 2026,NA,NA,2,April,May,Orbicella annularis,species_interval_survivorship,100,percent,19,19,NA,NA,Deaths: 0
 species_interval,Plot H,all,Plot H,24 Apr 2026 to 25 May 2026,NA,NA,2,April,May,Porites porites,species_interval_survivorship,100,percent,23,23,NA,NA,Deaths: 0
 species_interval,Plot H,all,Plot H,25 May 2026 to 13 Aug 2026,NA,NA,3,May,August,Orbicella annularis,species_interval_survivorship,90,percent,18,20,NA,NA,Deaths: 2
 species_interval,Plot H,all,Plot H,25 May 2026 to 13 Aug 2026,NA,NA,3,May,August,Porites porites,species_interval_survivorship,100,percent,22,22,NA,NA,Deaths: 0
+species_interval,Plot H,all,Plot H,13 Aug 2026 to 05 Nov 2026,NA,NA,4,August,November,Orbicella annularis,species_interval_survivorship,100,percent,17,17,NA,NA,Deaths: 0
+species_interval,Plot H,all,Plot H,13 Aug 2026 to 05 Nov 2026,NA,NA,4,August,November,Porites porites,species_interval_survivorship,100,percent,22,22,NA,NA,Deaths: 0
+species_interval,Plot H,all,Plot H,13 Aug 2026 to 05 Nov 2026,NA,NA,4,August,November,Unidentified coral,species_interval_survivorship,80,percent,4,5,NA,NA,Deaths: 1
 species_month,Plot H,all,Plot H,April,2,April,NA,NA,NA,Orbicella annularis,species_cover_share,65.38937774665327,percent_of_outplant_cover,18,38,NA,NA,Species area m2: 0.032214
 species_month,Plot H,all,Plot H,April,2,April,NA,NA,NA,Porites porites,species_cover_share,34.61062225334673,percent_of_outplant_cover,20,38,NA,NA,Species area m2: 0.017051
 species_month,Plot H,all,Plot H,May,3,May,NA,NA,NA,Orbicella annularis,species_cover_share,64.8391569119531,percent_of_outplant_cover,19,41,NA,NA,Species area m2: 0.036946
 species_month,Plot H,all,Plot H,May,3,May,NA,NA,NA,Porites porites,species_cover_share,35.160843088046896,percent_of_outplant_cover,22,41,NA,NA,Species area m2: 0.020035
 species_month,Plot H,all,Plot H,August,4,August,NA,NA,NA,Orbicella annularis,species_cover_share,68.7304347826087,percent_of_outplant_cover,18,40,NA,NA,Species area m2: 0.037544
 species_month,Plot H,all,Plot H,August,4,August,NA,NA,NA,Porites porites,species_cover_share,31.269565217391303,percent_of_outplant_cover,22,40,NA,NA,Species area m2: 0.017081
+species_month,Plot H,all,Plot H,November,5,November,NA,NA,NA,Orbicella annularis,species_cover_share,63.13540127114573,percent_of_outplant_cover,17,42,NA,NA,Species area m2: 0.034495
+species_month,Plot H,all,Plot H,November,5,November,NA,NA,NA,Porites porites,species_cover_share,27.774396800629628,percent_of_outplant_cover,21,42,NA,NA,Species area m2: 0.015175
+species_month,Plot H,all,Plot H,November,5,November,NA,NA,NA,Unidentified coral,species_cover_share,9.090201928224651,percent_of_outplant_cover,4,42,NA,NA,Species area m2: 0.004966
 species_month,Plot H,all,Plot H,April,2,April,NA,NA,NA,Orbicella annularis,species_prevalence,47.36842105263158,percent_of_present_outplants,18,38,NA,NA,Species area m2: 0.032214
 species_month,Plot H,all,Plot H,April,2,April,NA,NA,NA,Porites porites,species_prevalence,52.63157894736842,percent_of_present_outplants,20,38,NA,NA,Species area m2: 0.017051
 species_month,Plot H,all,Plot H,May,3,May,NA,NA,NA,Orbicella annularis,species_prevalence,46.34146341463415,percent_of_present_outplants,19,41,NA,NA,Species area m2: 0.036946
 species_month,Plot H,all,Plot H,May,3,May,NA,NA,NA,Porites porites,species_prevalence,53.65853658536585,percent_of_present_outplants,22,41,NA,NA,Species area m2: 0.020035
 species_month,Plot H,all,Plot H,August,4,August,NA,NA,NA,Orbicella annularis,species_prevalence,45,percent_of_present_outplants,18,40,NA,NA,Species area m2: 0.037544
 species_month,Plot H,all,Plot H,August,4,August,NA,NA,NA,Porites porites,species_prevalence,55,percent_of_present_outplants,22,40,NA,NA,Species area m2: 0.017081
+species_month,Plot H,all,Plot H,November,5,November,NA,NA,NA,Orbicella annularis,species_prevalence,40.476190476190474,percent_of_present_outplants,17,42,NA,NA,Species area m2: 0.034495
+species_month,Plot H,all,Plot H,November,5,November,NA,NA,NA,Porites porites,species_prevalence,50,percent_of_present_outplants,21,42,NA,NA,Species area m2: 0.015175
+species_month,Plot H,all,Plot H,November,5,November,NA,NA,NA,Unidentified coral,species_prevalence,9.523809523809524,percent_of_present_outplants,4,42,NA,NA,Species area m2: 0.004966

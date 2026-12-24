@@ -1,0 +1,11 @@
+Genet,Blob1,Blob2,Area1,Area2,Class,Action,Split\Fuse
+1,1,1,17.205,19.845,Orbicella_annularis,grow,n/s
+7,7,8,5.0075,6.1075,Porites_porites,grow,n/s
+4,4,4,9.195,3.6775,Porites_porites,n/s,split
+4,4,6,9.195,1.115,Porites_porites,n/s,split
+3,2,3,14.47,14.5125,Orbicella_annularis,same,n/s
+2,3,2,22.81,22.5325,Orbicella_annularis,same,n/s
+8,8,9,25.6825,24.625,Unidentified_coral,same,n/s
+0,0,0,20.7975,18.0875,Orbicella_annularis,shrink,n/s
+5,5,5,7.34,6.1275,Porites_porites,shrink,n/s
+6,6,7,9.14,7.2175,Porites_porites,shrink,n/s

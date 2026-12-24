@@ -10,6 +10,11 @@
 plot_e_baselines <- as.Date(c("2025-05-07", "2026-04-09"))
 plot_e_cohorts <- c("2025 original outplants", "April 2026 additions")
 
+# Field review confirmed that the only coral in D 0-1 moved to 1-1.
+# No cross-section match identifies it. Keep its baseline place and let
+# the missing link produce an unresolved history on these two site visits.
+d_transfer_dates <- as.Date(c("2026-08-06", "2026-11-03"))
+
 # File paths ----
 lineage_project_root <- outplant_find_project_root()
 lineage_output_dir <- file.path(lineage_project_root, "outputs", "Tables")
@@ -55,6 +60,11 @@ for (lineage_plot in sort(unique(lineage_rows$plot))) {
       stopifnot(!anyNA(roots), !any(roots == "-1"))
       interval_dates <- sort(unique(section_rows$month_end_date[
         section_rows$month_start_date >= baseline_date]))
+      if (lineage_plot == "Plot D" && lineage_section == "0-1") {
+        stopifnot(length(roots) == 1L)
+        site_visits <- lineage_rows$month_end_date[lineage_rows$plot == lineage_plot]
+        interval_dates <- sort(unique(c(interval_dates, d_transfer_dates[d_transfer_dates %in% site_visits])))
+      }
       interval_index <- lapply(split(section_rows, as.character(section_rows$month_end_date)),
         function(interval_rows) split(interval_rows[interval_rows$present_start, ],
                                       interval_rows$blob_start[interval_rows$present_start]))

@@ -1,0 +1,169 @@
+---
+title: "How are Coki’s restored corals doing?"
+page-layout: full
+toc: false
+---
+
+```{r}
+#| label: homepage-overview-data
+#| include: false
+
+# Rebuild from configured Matches so the homepage cannot use stale summaries
+# when Quarto renders it before the detailed report.
+source("R/03_outplant_interval_workflow.R")
+source("R/05_interactive_coki_map.R")
+
+# Keep the most recent complete and partial results separate for each site.
+latest_by_plot <- function(surveys) {
+  surveys |>
+    dplyr::group_by(plot) |>
+    dplyr::slice_max(survey_date, n = 1, with_ties = FALSE) |>
+    dplyr::ungroup()
+}
+
+home_latest <- latest_by_plot(outplant_cumulative_survival_summary) |>
+  dplyr::arrange(plot)
+home_sites <- coki_map_summary |>
+  dplyr::select(plot, display_name) |>
+  dplyr::left_join(home_latest, by = "plot") |>
+  dplyr::arrange(plot)
+home_partial <- latest_by_plot(outplant_partial_cumulative_survival_summary)
+
+# Include every site visited in the most recent monitoring month.
+home_latest_survey <- coki_map_summary |>
+  dplyr::filter(!is.na(latest_survey_date)) |>
+  dplyr::filter(format(latest_survey_date, "%Y-%m") == format(max(latest_survey_date), "%Y-%m")) |>
+  dplyr::arrange(dplyr::desc(latest_survey_date), display_name)
+home_e_april <- outplant_object_lineage_survival |>
+  dplyr::filter(plot == "Plot E", cohort == "April 2026 additions") |>
+  dplyr::slice_max(survey_date, n = 1, with_ties = FALSE)
+home_count <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
+```
+
+<style>
+#title-block-header {
+  display: none;
+}
+</style>
+
+<section class="site-hero" aria-labelledby="home-title">
+<div class="site-hero__content">
+<p class="site-kicker">Coral restoration · Coki, St. Thomas</p>
+<h1 id="home-title">How are Coki’s restored corals doing?</h1>
+<p class="site-hero__lede">DPNR monitors corals planted on the reef to see how many survive and how much reef area they cover over time.</p>
+<div class="site-hero__actions">
+<a class="site-button site-button--primary" href="#explore">Explore the plots <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</section>
+
+<section class="home-band home-band--map" id="explore" aria-labelledby="explore-heading">
+<div class="home-section-heading">
+<h2 id="explore-heading">Explore Coki’s monitoring sites</h2>
+<p>Select a boundary for a survey snapshot, or choose a site from the list below the map.</p>
+</div>
+
+```{r}
+#| label: homepage-coki-map
+#| echo: false
+#| fig-width: 13
+#| fig-height: 10
+
+coki_interactive_map
+```
+
+<p class="overview-note">The map shows GPS-based monitoring boundaries. Use the layer control to switch between satellite imagery and the street map.</p>
+
+<h3>Results by site</h3>
+
+```{r}
+#| label: homepage-plot-cards
+#| echo: false
+#| results: asis
+
+cat('<div class="plot-overview-grid">')
+for (i in seq_len(nrow(home_sites))) {
+  site <- home_sites[i, ]
+  site_id <- tolower(gsub(" ", "-", site$display_name, fixed = TRUE))
+  survey_summary <- if (is.na(site$survey_date)) {
+    "<p>No complete-section survivorship result is available.</p>"
+  } else {
+    sprintf(
+      paste0(
+        '<p class="plot-overview-value">%.1f%%</p>',
+        '<p>%s of %s original coral annotations had a documented living descendant. %s unresolved.</p>',
+        '<p class="plot-overview-date">Surveyed %s</p>'
+      ),
+      site$percent_cumulative_survival,
+      home_count(site$n_surviving_from_baseline),
+      home_count(site$n_baseline),
+      home_count(site$n_unresolved),
+      format(as.Date(site$survey_date), "%d %B %Y")
+    )
+  }
+  site_partial <- dplyr::filter(home_partial, plot == site$plot)
+  if (nrow(site_partial) > 0L &&
+      (is.na(site$survey_date) || site_partial$survey_date > site$survey_date)) {
+    survey_summary <- paste0(survey_summary, sprintf(
+      '<p class="plot-overview-date">Newer partial survey: %s (%s of %s sections).</p>',
+      format(site_partial$survey_date, "%d %B %Y"),
+      site_partial$n_observed_sections, site_partial$expected_plot_sections
+    ))
+  }
+  cat(sprintf(
+    '<article class="plot-overview-card"><h4>%s</h4>%s<a href="coral_survivorship_report.html#%s">View %s results</a></article>',
+    site$display_name, survey_summary, site_id, site$display_name
+  ))
+}
+cat('</div>')
+```
+
+<p class="overview-note">Each card uses that site’s latest survey with complete section coverage. Researchers follow original coral annotations through documented splits and fusions. “Unresolved” means the survey record leaves the coral’s fate uncertain.</p>
+</section>
+
+<section class="home-band" aria-labelledby="feature-heading">
+<div class="home-featured-story">
+<div>
+<p class="site-kicker">A closer look</p>
+<h2 id="feature-heading">Following Coki E’s April corals</h2>
+</div>
+<div>
+<p>New corals were planted at Coki E in April 2026. By the `r format(as.Date(home_e_april$survey_date), "%d %B %Y")` survey, <strong>`r home_count(home_e_april$n_surviving)` of `r home_count(home_e_april$n_baseline)`</strong> coral annotations from that group had a documented living descendant. The fate of `r home_count(home_e_april$n_unresolved)` remained unresolved.</p>
+<a href="coral_survivorship_report.html#april-2026-onward-both-outplant-cohorts">See how the April corals fared over time</a>
+</div>
+</div>
+</section>
+
+<section class="home-band home-band--news" aria-labelledby="news-heading">
+<h2 id="news-heading">What’s new</h2>
+<p>Outplant surveys from the most recent monitoring month.</p>
+
+```{r}
+#| label: homepage-latest-survey
+#| echo: false
+#| results: asis
+
+cat('<ul class="home-news-list">')
+for (i in seq_len(nrow(home_latest_survey))) {
+  latest <- home_latest_survey[i, ]
+  site_name <- latest$display_name
+  site_id <- tolower(gsub(" ", "-", site_name, fixed = TRUE))
+  survey_date <- latest$latest_survey_date
+  cat(sprintf(
+    '<li><time datetime="%s">%s</time><a href="coral_survivorship_report.html#%s">%s survey results</a><span>%s</span></li>',
+    format(survey_date, "%Y-%m-%d"), format(survey_date, "%d %B %Y"), site_id, site_name, latest$coverage_status
+  ))
+}
+cat('</ul>')
+```
+</section>
+
+<section class="home-band home-resources" aria-labelledby="resources-heading">
+<h2 id="resources-heading">Explore the data</h2>
+<ul>
+<li><a href="coral_survivorship_report.html#analysis-methods">Outplant analysis and methods</a></li>
+<li><a href="all_coral_cover.html">Whole-reef coral cover</a></li>
+<li><a href="ncrmp_coral_sites.html">Regional coral survey map</a></li>
+<li><a href="coral_survivorship_report.html#update-workflow">Site update instructions</a></li>
+</ul>
+</section>

@@ -1,9 +1,23 @@
 # Active TagLab match exports
 
-Each `Plot_<letter>/` directory contains only the current supplied exports.
+Each `Plot_<letter>/` directory can contain multiple versions of supplied exports.
 Use `config/outplant_interval_files/Plot_<letter>.csv` to select inputs; raw files
 are read-only and derived outputs go to `data_processed/` and `outputs/`.
 `R/03_outplant_interval_workflow.R` generates those outputs when the report renders.
+
+## December 24, 2026
+
+The [intake manifest](../../logs/2026-12-24_matches_intake.csv) maps all 67 files
+from OneDrive_1_12-24-2026 to the active exports. We reused 43 identical files
+and stored 24 new or revised exports under dated subfolders. Previous files remain unchanged.
+A, B, C, D, G and H have complete November visits. E ends September 1.
+F is missing 1-0 on November 4. Its complete series ends August 20.
+
+Field review confirmed the only coral in D 0-1 moved to 1-1. No matching
+object ID was provided. Workflow 06 keeps that original unresolved on August 6
+and November 3. These visits count as complete for the site. The section
+lineage summary includes the unresolved history, while the map counts two
+actual section exports. No 1-1 area or survival observation was inferred.
 
 ## Provenance and coverage
 

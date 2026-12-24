@@ -110,13 +110,14 @@ latest_section_coverage <- read_csv(map_section_monthly_path, show_col_types = F
   distinct(plot, plot_section, survey_date) |>
   inner_join(latest_dates, by = "plot") |>
   filter(survey_date == latest_survey_date) |>
-  count(plot, name = "observed_sections") |>
+  count(plot, latest_survey_date, name = "observed_sections") |>
   left_join(expected_sections, by = "plot") |>
   mutate(
-    coverage_status = if_else(
-      observed_sections == expected_sections,
-      "All configured sections",
-      str_c("Partial coverage: ", observed_sections, " of ", expected_sections, " sections")
+    coverage_status = case_when(
+      plot == "Plot D" & latest_survey_date %in% d_transfer_dates &
+        observed_sections == 2L ~ "Complete · one transfer unresolved",
+      observed_sections == expected_sections ~ "Complete",
+      TRUE ~ str_c("Partial coverage: ", observed_sections, " of ", expected_sections, " sections")
     )
   )
 
@@ -147,7 +148,7 @@ coki_map_summary <- coki_polygons |>
   st_drop_geometry() |>
   left_join(latest_totals, by = "plot") |>
   left_join(latest_species, by = "plot") |>
-  left_join(latest_section_coverage, by = "plot") |>
+  left_join(latest_section_coverage, by = c("plot", "latest_survey_date")) |>
   left_join(latest_survival, by = "plot") |>
   left_join(partial_survival, by = c("plot", "latest_survey_date")) |>
   arrange(plot)
@@ -184,7 +185,7 @@ coki_map_summary <- coki_map_summary |>
         "<p><strong>Species annotation-group counts</strong></p><ul>", species_breakdown_html, "</ul>",
         "<p><strong>Initial-cohort lineage persistence:</strong> ", sprintf("%.1f%%", cumulative_survivorship_percent),
         " (", surviving_outplants, " of ", baseline_outplants, "; ", unresolved_outplants, " unresolved)<br>",
-        "<small>Latest complete-section survivorship survey: ", format(survival_survey_date, "%d %b %Y"), "</small></p>",
+        "<small>Latest complete survivorship survey: ", format(survival_survey_date, "%d %b %Y"), "</small></p>",
         coalesce(partial_lineage_html, ""), april_cohort_html, report_link,
         "</div>"
       )

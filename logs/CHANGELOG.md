@@ -1,5 +1,15 @@
 # Change record
 
+## 2026-12-24 Report redesign and November surveys
+
+Replaced the public report tables with an overview and eight figure tabs.
+Kept the prior report, homepage, styling and configs under
+`archive/2026-12-24_before_report_redesign/`. Moved the obsolete
+`docs/coral_survivorship_report_files/` into the archive under the same path.
+The new charts are embedded in the report. QA exports remain available.
+See `2026-12-24_matches_intake.csv` for the 67 source checks and the taglab
+README for the D transfer and partial F coverage. No source data was overwritten.
+
 ## 2026-12-22 Website analysis readability
 
 Reorganized the outplant calculations, clarified object tracking, shared the
