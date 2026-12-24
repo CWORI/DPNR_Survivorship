@@ -1,1 +1,7 @@
-plot,plot_folder,year,file,sheet,survey_date,plot_length_m,plot_width_m,taglab_area_units,expected_sections
+plot,plot_folder,year,file,sheet,survey_date,plot_length_m,plot_width_m,plot_area_m2,taglab_area_units,expected_sections
+Plot A,Plot_A,2025,Coki_PlotA_20251114_0-0.csv,,2025-11-14,,,425.561,cm2,0-0;0-1;1-0
+Plot A,Plot_A,2025,Coki_PlotA_20251114_0-1.csv,,2025-11-14,,,425.561,cm2,0-0;0-1;1-0
+Plot A,Plot_A,2025,Coki_PlotA_20251114_1-0.csv,,2025-11-14,,,425.561,cm2,0-0;0-1;1-0
+Plot A,Plot_A,2026,CoralCoverExport_Coki_PlotA_20260421_0-0.csv,,2026-04-21,,,425.561,cm2,0-0;0-1;1-0
+Plot A,Plot_A,2026,CoralCoverExport_Coki_PlotA_20260421_0-1.csv,,2026-04-21,,,425.561,cm2,0-0;0-1;1-0
+Plot A,Plot_A,2026,CoralCoverExport_Coki_PlotA_20260421_1-0.csv,,2026-04-21,,,425.561,cm2,0-0;0-1;1-0

@@ -2,6 +2,31 @@
 
 This project analyzes coral outplant survivorship, cover, and species composition from TagLab match CSV files.
 
+## Reading the website analysis
+
+Start at **Run the analysis** near the end of [workflow 03](R/03_outplant_interval_workflow.R).
+It shows the order of the calculations. The functions above it give the details.
+For each question, follow the same survey records from input to figure.
+
+| Question | Where to look | What gets counted |
+| --- | --- | --- |
+| How many original corals still have a living descendant? | [Object tracking](R/06_outplant_object_lineage.R), steps 2–6 | Each original object counts once, even if it splits. |
+| What survived between two surveys? | [Object tracking](R/06_outplant_object_lineage.R), steps 7–8 | Each object present at the start of that interval. Unresolved histories stay in the denominator. |
+| How much area did outplants cover? | Workflow 03, `outplant_summarize_cover` | Sum of present outplant area in m² divided by plot area in m², expressed as a percentage. |
+| What contributed to area change? | Workflow 03, `outplant_summarize_cover_change_source` | Differences in mapped area between surveys. New appearances are separate from growth. Loss includes shrinkage and disappearance. |
+| How much cover belongs to each Coki E cohort? | [Cohort cover](R/07_plot_e_cohort_cover.R) | Each current object contributes area once. Mixed and unassigned objects remain in the audit. |
+| How much of the plot is covered by all coral? | [Whole-plot cover](R/04_all_coral_cover_workflow.R), step 5 | Eligible annotations with measured area, including corals outside the outplant records. |
+
+A fusion illustrates why survival and area use different records. Two original
+corals can share one living descendant. Both histories continue, while the
+Coki E cohort cover calculation counts the mapped descendant only once.
+
+The [analysis report](coral_survivorship_report.qmd) defines shared tables in
+its setup chunk. Search for a plot label such as `plot-a-cover-table` to see
+which table it uses. The [homepage](index.qmd) draws its site summaries from
+the [Coki map workflow](R/05_interactive_coki_map.R) and object tracking.
+The [all-coral page](all_coral_cover.qmd) runs workflow 04 independently.
+
 ## Current website method
 
 All A-H website survivorship follows original objects through documented splits and fusions. Stage 03 sources `R/06_outplant_object_lineage.R`. Living descendants, recorded deaths and unresolved connections are separate outcomes. See the October 27 change record below for definitions, outputs, validation and the source rename.

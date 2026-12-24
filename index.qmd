@@ -12,19 +12,24 @@ toc: false
 # when Quarto renders it before the detailed report.
 source("R/03_outplant_interval_workflow.R")
 source("R/05_interactive_coki_map.R")
-home_latest <- outplant_cumulative_survival_summary |>
-  dplyr::group_by(plot) |>
-  dplyr::slice_max(survey_date, n = 1, with_ties = FALSE) |>
-  dplyr::ungroup() |>
+
+# Keep the most recent complete and partial results separate for each site.
+latest_by_plot <- function(surveys) {
+  surveys |>
+    dplyr::group_by(plot) |>
+    dplyr::slice_max(survey_date, n = 1, with_ties = FALSE) |>
+    dplyr::ungroup()
+}
+
+home_latest <- latest_by_plot(outplant_cumulative_survival_summary) |>
   dplyr::arrange(plot)
 home_sites <- coki_map_summary |>
   dplyr::select(plot, display_name) |>
   dplyr::left_join(home_latest, by = "plot") |>
   dplyr::arrange(plot)
-home_partial <- outplant_partial_cumulative_survival_summary |>
-  dplyr::group_by(plot) |>
-  dplyr::slice_max(survey_date, n = 1, with_ties = FALSE) |>
-  dplyr::ungroup()
+home_partial <- latest_by_plot(outplant_partial_cumulative_survival_summary)
+
+# Include every site visited in the most recent monitoring month.
 home_latest_survey <- coki_map_summary |>
   dplyr::filter(!is.na(latest_survey_date)) |>
   dplyr::filter(format(latest_survey_date, "%Y-%m") == format(max(latest_survey_date), "%Y-%m")) |>

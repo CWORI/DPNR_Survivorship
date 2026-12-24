@@ -1,1 +1,1 @@
-plot,plot_folder,year,file,sheet,survey_date,plot_length_m,plot_width_m,taglab_area_units,expected_sections
+plot,plot_folder,year,file,sheet,survey_date,plot_length_m,plot_width_m,plot_area_m2,taglab_area_units,expected_sections

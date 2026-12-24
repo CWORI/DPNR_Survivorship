@@ -62,14 +62,18 @@ coki_polygons <- coki_corners |>
 monthly_observations <- read_csv(map_monthly_path, show_col_types = FALSE) |>
   mutate(survey_date = as.Date(survey_date))
 
-latest_dates <- monthly_observations |>
-  filter(present) |>
+# Use the latest survey with a present outplant for the area snapshot.
+# Survival can have a different date when the latest survey is partial.
+present_outplants <- monthly_observations |>
+  filter(present)
+
+latest_dates <- present_outplants |>
   group_by(plot) |>
   summarise(latest_survey_date = max(survey_date), .groups = "drop")
 
-latest_observations <- monthly_observations |>
+latest_observations <- present_outplants |>
   inner_join(latest_dates, by = "plot") |>
-  filter(survey_date == latest_survey_date, present)
+  filter(survey_date == latest_survey_date)
 
 latest_totals <- latest_observations |>
   group_by(plot, latest_survey_date) |>

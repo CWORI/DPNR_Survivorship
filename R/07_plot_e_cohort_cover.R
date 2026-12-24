@@ -40,12 +40,16 @@ stopifnot(all(plot_e_cover_object_checks$n_distinct_measurements == 1L),
           all(plot_e_cover_snapshots$area_m2 > 0))
 
 # 2. Assign ancestry to current objects, not to duplicated original histories ----
-plot_e_cover_membership <- plot_e_object_lineage_tracking |>
+# Several original objects can lead to the same living object. Keep one
+# link per cohort before asking whether the object has mixed ancestry.
+object_cohorts <- plot_e_object_lineage_tracking |>
   filter(n_living_descendants > 0L) |>
   select(plot_section, survey_date, cohort, living_descendant_ids) |>
   tidyr::separate_rows(living_descendant_ids, sep = ";") |>
   rename(object_id = living_descendant_ids) |>
-  distinct(plot_section, survey_date, object_id, cohort) |>
+  distinct(plot_section, survey_date, object_id, cohort)
+
+plot_e_cover_membership <- object_cohorts |>
   group_by(plot_section, survey_date, object_id) |>
   summarise(n_cohorts = n(),
             cohort = if (n() == 1L) first(cohort) else "Mixed cohorts",
@@ -75,10 +79,11 @@ plot_e_cohort_species_area <- plot_e_cohort_cover_objects |>
 
 # Requested display: the two documented cohorts only. Other measured objects
 # remain in the audit tables and reconciliation, but not in these figures.
+display_cohorts <- plot_e_cover_cohort_order[1:2]
 plot_e_cohort_cover_display <- plot_e_cohort_cover_summary |>
-  filter(cohort %in% plot_e_cover_cohort_order[1:2])
+  filter(cohort %in% display_cohorts)
 plot_e_cohort_species_display <- plot_e_cohort_species_area |>
-  filter(cohort %in% plot_e_cover_cohort_order[1:2])
+  filter(cohort %in% display_cohorts)
 
 # 4. Reconcile every survey with the unchanged measured total ----
 plot_e_cohort_cover_checks <- plot_e_cohort_cover_summary |>

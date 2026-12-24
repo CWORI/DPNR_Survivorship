@@ -1,5 +1,18 @@
 # Change record
 
+## 2026-12-22 Website analysis readability
+
+Reorganized the outplant calculations, clarified object tracking, shared the
+plot tables and simplified the cover, map and homepage data preparation.
+Moved unused functions from R/03_outplant_interval_workflow.R into
+archive/2026-12-22_genet_helpers/unused_genet_helpers.R. Workflow 06 remains
+the website source for survival. No active files were renamed.
+
+Rendered the original and revised sources in separate project copies.
+All 55 generated analysis files and 121 website files matched after allowing
+for the audit root path and the generated Leaflet widget ID. The existing
+docs directory was left in place.
+
 ## 2026-10-30: NCRMP Coral Sites website tab
 
 Added `ncrmp_coral_sites.qmd` to the website render list and navbar. It embeds
