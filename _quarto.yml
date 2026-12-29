@@ -7,12 +7,15 @@ project:
     - all_coral_cover.qmd
     - ncrmp_coral_sites.qmd
   resources:
+    - assets/ncrmp/ncrmp_2023_2025_st_thomas_st_john_target_coral_sites.html
     - assets/ncrmp/ncrmp_2023_st_thomas_st_john_target_coral_sites.html
 
 website:
   title: "DPNR Outplant Analyses"
   favicon: assets/cwori-favicon.png
   navbar:
+    logo: assets/cwori-favicon.png
+    logo-alt: "Coral World Ocean and Reef Initiative (CWORI)"
     left:
       - href: index.qmd
         text: Home

@@ -78,6 +78,9 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/cwori-favicon.png" alt="Coral World Ocean and Reef Initiative (CWORI)" class="navbar-logo">
+    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">DPNR Outplant Analyses</span>
     </a>
@@ -138,13 +141,26 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Explore <strong>283 NOAA NCRMP survey stations around St.&nbsp;Thomas and St.&nbsp;John</strong>, sampled August 7–18, 2023. Choose a species to find stations with the highest recorded cover, or compare combined target cover and the number of target species recorded.</p>
-<p>Targets: <strong>PPOR, MCAV, OFAV, OFRA, OANN, DLAB, PSTR, APAL, ACER, and CNAT</strong>. Click a ranked site or map marker for coordinates, depth, habitat, and survey details. Subregion and depth filters are available within the map.</p>
-<p><a href="assets/ncrmp/ncrmp_2023_st_thomas_st_john_target_coral_sites.html?v=osm1" class="btn btn-primary" target="_blank" rel="noopener">Open full-screen map</a></p>
-<iframe src="assets/ncrmp/ncrmp_2023_st_thomas_st_john_target_coral_sites.html?v=osm1" title="Interactive NOAA NCRMP target coral cover map for St. Thomas and St. John, August 2023" style="display:block; width:100%; height:82vh; min-height:650px; margin:1rem 0; border:1px solid #d8e4e2; border-radius:12px;" allow="fullscreen">
-</iframe>
-<p><strong>Use these observations to guide scouting.</strong> Rankings describe 2023 benthic cover, not current colony numbers, health, or collection suitability. A species marked “not recorded” was not listed for that transect; it may still occur nearby. Use the layer control at the lower left to switch between OpenStreetMap and Esri satellite imagery. Both require internet access. The map’s <strong>How to read this map</strong> section explains cover calculations, missing records, species matching, and coordinate assumptions.</p>
-<p>Source: <a href="https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0294845">NOAA NCRMP, NCEI accession 0294845</a>. The map includes NOAA’s St.&nbsp;Thomas–St.&nbsp;John offshore subregions and excludes St.&nbsp;Croix.</p>
+<section class="scouting" aria-labelledby="scouting-title">
+  <header class="scouting-header">
+    <div>
+      <p>NOAA NCRMP · St. Thomas &amp; St. John</p>
+      <h1 id="scouting-title">NCRMP Coral Sites</h1>
+    </div>
+    <a href="assets/ncrmp/ncrmp_2023_2025_st_thomas_st_john_target_coral_sites.html" target="_blank" rel="noopener">Open full-screen map <span aria-hidden="true">↗</span></a>
+  </header>
+  <p>Choose a species to see where divers recorded the most coral. Compare cover across 2025 and 2023, or switch to colony counts for 2025. Select a marker or a ranked site for coordinates, depth and survey details.</p>
+  <iframe src="assets/ncrmp/ncrmp_2023_2025_st_thomas_st_john_target_coral_sites.html" title="NCRMP coral scouting map for St. Thomas and St. John, 2025 and 2023" allow="fullscreen"></iframe>
+  <details>
+    <summary>Survey coverage and sources</summary>
+    <p>From August 4–14, 2025, NOAA teams surveyed 276 stations for benthic cover and 277 for coral demographics. PSU 5901 has only a demographics survey. The August 7–18, 2023 comparison includes cover at 283 stations. The map includes offshore subregions and excludes St. Croix.</p>
+    <p>Use coordinates and dates when comparing surveys. A station number can refer to different locations across years. Counts depend on the length surveyed. Only measured colonies contribute to the counts. A missing species entry does not establish absence. Neither 2025 file includes <em>Acropora cervicornis</em> (ACER).</p>
+    <p>These observations can guide scouting. Check present conditions and access before visiting. Map tiles require an internet connection.</p>
+    <p><a href="https://coastalscience.noaa.gov/data_reports/2025-u-s-virgin-islands-benthic-data/">NOAA 2025 benthic surveys (0313687)</a> ·
+    <a href="https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0294845">NOAA 2023 benthic surveys (0294845)</a> ·
+    <a href="https://repository.library.noaa.gov/view/noaa/69990/noaa_69990_DS1.pdf">2025 coral demographics field protocol</a></p>
+  </details>
+</section>
 
 
 

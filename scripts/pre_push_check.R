@@ -75,6 +75,8 @@ required_files <- c(
   "docs/coral_survivorship_report.html",
   "docs/all_coral_cover.html",
   "docs/ncrmp_coral_sites.html",
+  "docs/assets/cwori-favicon.png",
+  "docs/assets/ncrmp/ncrmp_2023_2025_st_thomas_st_john_target_coral_sites.html",
   "docs/assets/ncrmp/ncrmp_2023_st_thomas_st_john_target_coral_sites.html",
   "outputs/Tables/outplant_master_summary_dataset.csv",
   "outputs/Tables/outplant_cumulative_survival_summary.csv",

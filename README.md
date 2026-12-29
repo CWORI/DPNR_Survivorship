@@ -69,9 +69,9 @@ was written to `docs/index.html`.
 
 ## Main Files
 
-- [`assets/cwori-favicon.png`](assets/cwori-favicon.png) is the original transparent `CWORI-trans.png` logo. The `website.favicon` setting in `_quarto.yml` uses it as the browser tab icon on all four pages.
-- `ncrmp_coral_sites.qmd`: separate NCRMP Coral Sites navigation tab, embedding the August 2023 St. Thomas–St. John target-species scouting map.
-- `assets/ncrmp/ncrmp_2023_st_thomas_st_john_target_coral_sites.html`: self-contained map snapshot copied into `docs/assets/ncrmp/` by Quarto as a declared resource.
+- [`assets/cwori-favicon.png`](assets/cwori-favicon.png) is the original transparent `CWORI-trans.png` logo. The `website.favicon` setting in `_quarto.yml` uses it as the browser tab icon. The shared navbar displays the same image to the left of the title on all four pages.
+- `ncrmp_coral_sites.qmd`: NCRMP scouting map with 2025 and 2023 survey views.
+- `assets/ncrmp/ncrmp_2023_2025_st_thomas_st_john_target_coral_sites.html`: self-contained map snapshot copied into `docs/assets/ncrmp/` by Quarto as a declared resource.
 - `coral_survivorship_report.qmd`: Figure tabs with survey dates and coverage notes.
 - `index.qmd`: homepage with the interactive GPS map of Coki A-H and monitoring summaries.
 - `R/03_outplant_interval_workflow.R`: main analysis workflow.
@@ -85,38 +85,35 @@ was written to `docs/index.html`.
 
 ## NCRMP Coral Sites map
 
-The **NCRMP Coral Sites** tab embeds 283 St. Thomas–St. John survey stations from
-August 7–18, 2023 and links to the full-screen map. Species, subregion and depth
-filters, station rankings, survey popups and filtered CSV export are available
-inside the map. The ten exact species targets are PPOR, MCAV, OFAV, OFRA, OANN,
-DLAB, PSTR, APAL, ACER and CNAT; PSTR means Pseudodiploria strigosa. Unresolved
-Orbicella species-complex records are not assigned to individual target species.
+The [scouting page](ncrmp_coral_sites.qmd) embeds a self-contained map. It
+opens with 2025 cover and lets visitors switch to 2025 measured colony counts
+or 2023 cover. The same filters work for the full-screen map. The ten target
+species use exact scientific names. The map includes St. Thomas, St. John and
+their offshore subregions and excludes St. Croix.
 
-This map is a website snapshot of the separate analysis at
-`../NCRMP_Benthic_Sites/`. Its `README.md` documents input provenance, fields,
-units, missingness, coordinate assumptions, validation, dependencies and reruns.
-The map HTML had been moved to
-`/Users/spencerparr/Desktop/Shearwater/ncrmp_2023_st_thomas_st_john_target_coral_sites.html`
-before this integration; that copy was verified against the analysis controls
-and its 283 embedded stations before copying it into the website.
-The original input remains unchanged in Downloads:
-`/Users/spencerparr/Downloads/CRCP_Benthic_Cover_USVI_5269_b446_2397.csv`.
-Source: NOAA NCRMP, [NCEI accession 0294845](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0294845).
+- [NOAA 2025 benthic surveys, 0313687](https://coastalscience.noaa.gov/data_reports/2025-u-s-virgin-islands-benthic-data/) span August 4–14 in this region. Cover was measured at 276 stations. The 277 demographics stations include one additional station, PSU 5901. No ACER rows occur in either 2025 file.
+- [NOAA 2023 benthic surveys, 0294845](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0294845) provide cover at 283 stations from August 7–18. The [original map](assets/ncrmp/ncrmp_2023_st_thomas_st_john_target_coral_sites.html) remains available at its original URL.
 
-Cover is the sum of hardbottom, softbottom and rubble percentage-point
-contributions. It measures occupied bottom, not colony counts. Missing species
-rows remain unrecorded rather than proof of reef-wide absence. Source coordinates
-are geographic degrees; WGS84 is a display assumption because the export does
-not specify a datum. All data and controls are embedded in the HTML, while
-OpenStreetMap or Esri basemap tiles require internet access. Survey-era
-administration labels do not establish current access or collection permission.
+Identify visits by year, sampling unit, station and date within the region.
+Repeated station numbers have different coordinates between these years.
+The original decimal degrees are displayed assuming WGS84. The exports do
+not explicitly identify the datum. The map uses online street or satellite tiles.
 
-To refresh the website snapshot, first rebuild and validate the separate NCRMP
-analysis, then copy its generated HTML to the exact `assets/ncrmp/` path above
-and render the website with `bash scripts/render_site.sh`. The website does not
-rerun the NCRMP analysis or read Downloads when rendering. The declared resource
-keeps the iframe portable under the GitHub Pages project URL. The pre-push check
-requires both the new rendered page and its map resource.
+Cover sums the hardbottom, softbottom and rubble contributions over a transect.
+Missing cover stays unknown. Counts use measured non-juveniles, with juvenile
+detections flagged separately. Compare transect lengths before comparing raw
+counts. The [2025 field protocol](https://repository.library.noaa.gov/view/noaa/69990/noaa_69990_DS1.pdf)
+explains the juvenile observations. The map filters by known depth bounds and
+includes a filter for incomplete depths. CSV exports retain unknown values as NA.
+
+The map is built separately from the Coki analyses. See
+`../NCRMP_Benthic_Sites/README.md` for inputs, validation, fields and reruns.
+After validating the separate build, copy
+`outputs/ncrmp_2023_2025_st_thomas_st_john_target_coral_sites.html`
+from that project into this project's `assets/ncrmp/`. Run
+`bash scripts/render_site.sh`, then `Rscript scripts/pre_push_check.R`.
+Quarto copies the two map resources into `docs/assets/ncrmp/`.
+The website render reads no raw NOAA files.
 
 ## Adding New Plot or Month Files
 

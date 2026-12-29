@@ -1,5 +1,15 @@
 # Change record
 
+## 2026-12-29 CWORI header and NOAA survey comparison
+
+Added the transparent CWORI logo beside the website title on all four pages.
+The scouting map opens on 2025 benthic cover. Its survey controls offer 2025
+measured colonies and 2023 cover separately. Both map links use the combined
+snapshot. Preserved the 2023 standalone URL. Checked 283 historic cover
+stations and 277 new stations, including one with demographics only.
+The website continues to publish the verified HTML snapshot from the
+separate NCRMP project. No raw NOAA files were added to the website.
+
 ## 2026-12-29 Coki Beach homepage
 
 Connected the interactive map to the existing complete-survey survival,

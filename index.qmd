@@ -262,7 +262,7 @@ if (!is.null(reef_pair)) {
     <a href="ncrmp_coral_sites.html">
       <img src="assets/coki/dan-mele-75-small.webp" alt="CWORI staff at a coral nursery workbench" loading="lazy">
       <h3>NCRMP Coral Sites <span aria-hidden="true">↗</span></h3>
-      <p>Explore NOAA’s 2023 species observations around St. Thomas and St. John.</p>
+      <p>Scout St. Thomas and St. John using 2025 colony counts and coral cover from 2025 and 2023.</p>
     </a>
   </div>
 </section>

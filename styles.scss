@@ -71,6 +71,35 @@ h2 {
   box-shadow: 0 12px 30px rgb(22 52 58 / 16%);
 }
 
+.navbar-brand.navbar-brand-logo {
+  flex: 0 0 auto;
+  padding: 0;
+  margin-right: .5rem;
+}
+.navbar-brand-logo .navbar-logo {
+  width: 58px;
+  max-height: none;
+  padding: 0;
+}
+@media (max-width: 1180px) {
+  .navbar .navbar-brand:not(.navbar-brand-logo) { font-size: 1rem; margin-right: .5rem; }
+  .navbar .nav-link { padding-inline: .45rem !important; }
+}
+@media (max-width: 700px) {
+  .navbar .navbar-container { padding-inline: .65rem; }
+  .navbar-brand-logo .navbar-logo { width: 48px; }
+  .navbar .navbar-brand:not(.navbar-brand-logo) {
+    font-size: clamp(.76rem, 3.55vw, 1.12rem);
+    margin: 0;
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.15;
+  }
+}
+@media (max-width: 360px) {
+  .navbar-brand-logo .navbar-logo { width: 42px; }
+}
+
 .navbar-title {
   letter-spacing: 0.02em;
   font-weight: 700;
@@ -677,13 +706,27 @@ body:has(.site-hero) {
   .research-links a { transition: none; }
   .research-links a:hover { transform: none; }
 }
-@media (max-width: 700px) {
-  body:has(.site-hero) .navbar-brand { font-size: clamp(.76rem, 4.1vw, 1.15rem); margin-right: 0; white-space: normal; line-height: 1.15; }
-}
-
 @media (max-width: 350px) {
-  body:has(.site-hero) .navbar-brand { font-size: .72rem; }
   .shore-button { padding: .68rem .7rem; font-size: .79rem; }
   .photo-nav { gap: .3rem; }
   .photo-nav button { width: 38px; height: 38px; }
+}
+
+/* NOAA scouting map */
+body:has(.scouting) #title-block-header { display: none; }
+.scouting {
+  width: min(94%, 1440px);
+  margin: 1.65rem auto;
+  color: #345860;
+  .scouting-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+  header p { color: #076769; font-weight: 700; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .35rem; }
+  h1 { letter-spacing: -.04em; color: #123a46; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 0; }
+  header a { background: #076769; border-radius: 2rem; color: white; text-decoration: none; padding: .7rem 1.15rem; font-weight: 650; font-size: .9rem; }
+  header a:hover { background: #0b373e; }
+  header span { margin-left: .4rem; }
+  > p { max-width: 100ch; margin: .9rem 0 1.2rem; }
+  iframe { width: 100%; height: clamp(670px, 82svh, 970px); display: block; border: 1px solid #cadedb; border-radius: 1rem; box-shadow: 0 10px 30px #06473e0c; }
+  details { max-width: 92ch; margin: 1rem 0 1.75rem; }
+  summary { cursor: pointer; font-weight: 700; color: #076769; }
+  details p { margin: .75rem 0; }
 }
