@@ -34,8 +34,8 @@ The [all-coral page](all_coral_cover.qmd) runs workflow 04 independently.
 
 All 67 supplied files were checked against the active inputs. The [manifest](logs/2026-12-24_matches_intake.csv)
 records paths and checksums. See [raw data notes](data_raw/taglab/README.md) for coverage.
-The November Coki F map shows observations from two sections. Its survival
-card and report comparisons use the August complete survey. When working
+The November Coki F field notes show observations from two sections. Its homepage
+graph and report comparisons end at the August complete survey. When working
 with exported interval, cover and species tables, check survey coverage
 before comparing dates. These exports retain partial observations.
 
@@ -170,13 +170,10 @@ silently corrected. Rerun with `bash scripts/render_site.sh`, then run
 
 ## Website presentation
 
-Each populated plot tab displays its own figures, including Plot E. Source-file
-lists and QA/QC tables are collapsed in expandable details. Each available plot
-also has a total **outplant** cover bar chart by exact survey date, calculated
-from the existing summed outplant areas divided by 480 m². These charts do not
-include non-outplanted colonies. Amber bars indicate partial section coverage;
-missing sections are not filled with zeros. The publishing workflow lives in the
-SOP tab, linked from the homepage.
+Each site tab displays figures and descriptions. Source lists and QA tables stay
+in the project files. **Outplant** cover uses the summed mapped area of planted
+corals divided by 480 m². The separate All Coral Cover page includes naturally
+occurring colonies and uses the survey area configured for that workflow.
 
 All time-based figure axes use exact survey dates in day-month-year format.
 This keeps multiple surveys from the same named month at separate x positions,
@@ -190,22 +187,57 @@ appearances, but the classification does not independently verify deployment log
 Genotype charts are not generated because the current TagLab exports contain no
 non-missing genotype values.
 
-The homepage rebuilds the existing Matches workflow and summarizes the latest
-complete-section cumulative-survival result per site. The page opens with the
-existing CWORI nursery photograph. Map popups and site cards link directly to
-the matching report tabs. Cards show survey dates, original annotation counts,
-living descendants, and unresolved records. The Coki E feature follows the
-April 2026 cohort separately. **What’s new** lists the sites with the most
-recent complete-section survivorship survey date.
+## Homepage and interactive Coki map
 
-## Interactive Coki map
+Run `bash scripts/render_site.sh` from the project folder and open
+[`docs/index.html`](docs/index.html). Edit [`index.qmd`](index.qmd),
+[`styles.scss`](styles.scss) and [`assets/home.js`](assets/home.js) to update
+the page. Quarto copies the script and web photographs to `docs/assets/`.
 
-The website homepage includes a zoomable map of Coki A-H built from the four GPS corner
-markers supplied for each Coki. Clicking a boundary shows the latest outplant
-count, species counts, observed outplant area, percent of the confirmed 480 m²
-Coki area, survey coverage, and the latest complete-section cumulative
-survivorship result. The source coordinates and
-their limitations are documented in `data_raw/metadata/README.md`.
+The homepage runs workflows 03 and 05. It counts each site's original coral
+annotations once and counts distinct named species across surveys, excluding
+missing names, `Empty` and `Unidentified coral`. The latest field visit uses the
+latest configured survey end date. Each site opens at its last complete survey.
+The map starts on Coki E because it has the longest series.
+
+Choose a boundary or a letter to see survival, mapped area in m² and outplant
+cover. The graph joins the cumulative survival and cover summaries by site and
+exact survey date. Each step is one complete visit, even when intervals vary.
+Survival follows the original group. Area and cover include later plantings.
+The fourth step of **From nursery to reef** follows the April 2026 Coki E
+planting separately. The full report link opens the selected site's tab.
+
+**Latest field notes & species** can include newer partial observations.
+Coki F's November visit covered two of three sections. Coki D's August and
+November visits count as complete with one unresolved transfer. See the
+[coverage notes](data_raw/taglab/README.md). Switch between satellite and
+street maps or show corner markers in the layers menu. Map tiles need an
+internet connection. The four GPS corners for each site and their limitations
+are documented in the [metadata notes](data_raw/metadata/README.md).
+
+### Homepage photographs
+
+The seven photographs come from Dan Mele's `CWORI_DanMele_*.jpg` files
+supplied on December 29, 2026. Keep the original JPEGs outside the website.
+The WebP copies in `assets/coki/` retain the original number. To reproduce
+them with cwebp 1.5.0, use `-metadata none -resize WIDTH 0 -q QUALITY`.
+
+| Photograph numbers | Width in pixels | Quality | Filename ending |
+| --- | ---: | ---: | --- |
+| 37, 38, 47, 67 | 1120 | 82 | `.webp` |
+| 53, 58 | 2100 | 82 | `.webp` |
+| 53, 58, 75 | 920 | 81 | `-small.webp` |
+
+Keep the photographer credit and the full DPNR/NOAA grant acknowledgement
+together in the photo caption. Dan Mele's supplied image policy requests
+notification for use outside the organization. Keep captions factual.
+
+The optional comparison stays hidden while `reef_pair` is `NULL`. For two
+dated views of the same reef patch, confirm alignment, matching framing,
+permission and attribution first. Put the web copies in `assets/coki/` and
+set `reef_pair` in `index.qmd` to an R list with `site` (one label), `files`
+(two project-relative paths) and `dates` (two R Date values in chronological
+order). Match file order to date order and credit the images before rendering.
 
 ## All-coral cover workflow
 

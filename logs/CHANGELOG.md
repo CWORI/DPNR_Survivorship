@@ -1,5 +1,19 @@
 # Change record
 
+## 2026-12-29 Coki Beach homepage
+
+Connected the interactive map to the existing complete-survey survival,
+area and cover summaries. The latest field notes preserve partial coverage.
+Added a nursery-to-reef photo story, direct report links, web copies of
+seven Dan Mele photographs and the supplied DPNR/NOAA acknowledgement.
+The optional comparison stays hidden until dated views of one patch are available.
+
+Moved the old generated banner from
+`docs/site_libs/bootstrap/assets/hero-cwori-nursery.jpg` to the same relative
+path under `archive/2026-12-29_before_homepage_redesign/`. The original in
+`assets/` is unchanged. Checked the homepage against 44 complete site surveys.
+The other three rendered HTML pages matched their previous versions.
+
 ## 2026-12-24 All Coral Cover and NCRMP
 
 Shared the analysis report figure cards and zoom controls with the cover page.

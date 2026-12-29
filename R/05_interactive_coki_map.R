@@ -158,7 +158,7 @@ april_latest <- read_csv("outputs/Tables/outplant_object_lineage_survival.csv", 
   slice_max(survey_date, n = 1, with_ties = FALSE)
 coki_map_summary <- coki_map_summary |>
   mutate(april_cohort_html = if_else(plot == "Plot E",
-    sprintf("<p><strong>April 2026 cohort lineage persistence:</strong> %.1f%% (%s unresolved)</p>",
+    sprintf("<p><strong>April 2026 group with living descendants:</strong> %.1f%% (%s unresolved)</p>",
             april_latest$percent_survival, april_latest$n_unresolved), ""))
 
 # 3. Create popup text and attach it to polygons ------------------------------
@@ -181,11 +181,11 @@ coki_map_summary <- coki_map_summary |>
         "<strong>Survey coverage:</strong> ", coverage_status, "</p>",
         "<p><strong>Current annotation groups:</strong> ", scales::comma(n_outplants), "<br>",
         "<strong>Observed outplant area:</strong> ", sprintf("%.4f m²", observed_outplant_area_m2), "<br>",
-        "<strong>Outplant cover:</strong> ", sprintf("%.4f%% of the 480 m² Coki", outplant_cover_percent), "</p>",
+        "<strong>Outplant cover:</strong> ", sprintf("%.4f%% of the %g m² site", outplant_cover_percent, map_plot_area_m2), "</p>",
         "<p><strong>Species annotation-group counts</strong></p><ul>", species_breakdown_html, "</ul>",
-        "<p><strong>Initial-cohort lineage persistence:</strong> ", sprintf("%.1f%%", cumulative_survivorship_percent),
+        "<p><strong>Original corals with living descendants:</strong> ", sprintf("%.1f%%", cumulative_survivorship_percent),
         " (", surviving_outplants, " of ", baseline_outplants, "; ", unresolved_outplants, " unresolved)<br>",
-        "<small>Latest complete survivorship survey: ", format(survival_survey_date, "%d %b %Y"), "</small></p>",
+        "<small>Latest complete survey: ", format(survival_survey_date, "%d %b %Y"), "</small></p>",
         coalesce(partial_lineage_html, ""), april_cohort_html, report_link,
         "</div>"
       )
@@ -205,7 +205,10 @@ coki_colors <- c(
 map_bounds <- st_bbox(coki_polygons)
 
 coki_interactive_map <- leaflet(
-  options = leafletOptions(minZoom = 15, maxZoom = 22, zoomControl = TRUE)
+  options = leafletOptions(
+    minZoom = 15, maxZoom = 22, zoomControl = TRUE,
+    scrollWheelZoom = FALSE, zoomSnap = 0.25
+  )
 ) |>
   addProviderTiles(
     providers$Esri.WorldImagery,
@@ -220,16 +223,17 @@ coki_interactive_map <- leaflet(
   addPolygons(
     data = coki_polygons,
     group = "Coki boundaries",
+    layerId = ~display_name,
     color = ~ unname(coki_colors[display_name]),
     fillColor = ~ unname(coki_colors[display_name]),
     fillOpacity = map_polygon_opacity,
     weight = map_polygon_weight,
     opacity = 1,
     popup = ~ popup_html,
-    label = ~ display_name,
-    highlightOptions = highlightOptions(weight = 5, fillOpacity = 0.55, bringToFront = TRUE),
+    label = ~ sub("Coki ", "", display_name),
     labelOptions = labelOptions(
       noHide = TRUE,
+      className = "coki-letter",
       direction = "center",
       textOnly = TRUE,
       style = list("font-weight" = "700", "font-size" = "13px", "color" = "#ffffff", "text-shadow" = "0 1px 3px #000")
@@ -252,8 +256,9 @@ coki_interactive_map <- leaflet(
   addLayersControl(
     baseGroups = c("Satellite imagery", "Street map"),
     overlayGroups = c("Coki boundaries", "Corner markers"),
-    options = layersControlOptions(collapsed = FALSE)
+    options = layersControlOptions(collapsed = TRUE)
   ) |>
+  hideGroup("Corner markers") |>
   addScaleBar(position = "bottomleft", options = scaleBarOptions(metric = TRUE, imperial = TRUE)) |>
   fitBounds(map_bounds[["xmin"]], map_bounds[["ymin"]], map_bounds[["xmax"]], map_bounds[["ymax"]])
 
