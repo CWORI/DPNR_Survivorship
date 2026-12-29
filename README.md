@@ -69,6 +69,7 @@ was written to `docs/index.html`.
 
 ## Main Files
 
+- [`assets/cwori-favicon.png`](assets/cwori-favicon.png) is the original transparent `CWORI-trans.png` logo. The `website.favicon` setting in `_quarto.yml` uses it as the browser tab icon on all four pages.
 - `ncrmp_coral_sites.qmd`: separate NCRMP Coral Sites navigation tab, embedding the August 2023 St. Thomas–St. John target-species scouting map.
 - `assets/ncrmp/ncrmp_2023_st_thomas_st_john_target_coral_sites.html`: self-contained map snapshot copied into `docs/assets/ncrmp/` by Quarto as a declared resource.
 - `coral_survivorship_report.qmd`: Figure tabs with survey dates and coverage notes.

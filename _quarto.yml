@@ -11,6 +11,7 @@ project:
 
 website:
   title: "DPNR Outplant Analyses"
+  favicon: assets/cwori-favicon.png
   navbar:
     left:
       - href: index.qmd
