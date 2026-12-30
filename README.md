@@ -106,6 +106,23 @@ counts. The [2025 field protocol](https://repository.library.noaa.gov/view/noaa/
 explains the juvenile observations. The map filters by known depth bounds and
 includes a filter for incomplete depths. CSV exports retain unknown values as NA.
 
+Open **Species** to select any combination of the ten corals. Use **Clear**
+to start a new selection and **Select all** to restore the overview.
+**Coral cover** adds recorded percentages and **Colony count** adds measured
+colonies for the chosen species at each station. A record for any chosen
+species can contribute. With no recorded value the score is NA. A measured
+zero stays zero. **Species recorded** counts selected species with positive
+cover, including a count of zero when none were recorded on a cover survey.
+Changing years retains the selection and switches colony count to cover
+when entering 2023.
+
+The first 15 positive sites appear on the map panel. Ties share a rank.
+The filtered CSV includes all visible stations, sorted by score, with
+`selected_species` (codes joined by +), `score_unit` (`cover_pct`,
+`measured_colonies` or `species_with_cover`), `selected_score` and
+`selected_rank` (NA for unranked stations). The original `target_*` fields
+still describe all ten species.
+
 The map is built separately from the Coki analyses. See
 `../NCRMP_Benthic_Sites/README.md` for inputs, validation, fields and reruns.
 After validating the separate build, copy
@@ -230,12 +247,41 @@ Keep the photographer credit and the full DPNR/NOAA grant acknowledgement
 together in the photo caption. Dan Mele's supplied image policy requests
 notification for use outside the organization. Keep captions factual.
 
-The optional comparison stays hidden while `reef_pair` is `NULL`. For two
-dated views of the same reef patch, confirm alignment, matching framing,
-permission and attribution first. Put the web copies in `assets/coki/` and
-set `reef_pair` in `index.qmd` to an R list with `site` (one label), `files`
-(two project-relative paths) and `dates` (two R Date values in chronological
-order). Match file order to date order and credit the images before rendering.
+### Coki B photomosaic comparison
+
+The homepage compares a shared portion of Coki B section 0-0 from
+`Coki_Plot_B_20260223-0-0` and `Coki_Plot_B_20260422-0-0`. Dates come from
+the filenames. The project supplied these mosaics separately from the seven
+Dan Mele photographs. They illustrate the same reef patch across two visits.
+They do not add a survey to the analytical time series.
+
+The supplied TIFF downloads ended early. The longer partial copies matched
+each attachment byte for byte through its cutoff. Both 32,767 × 32,767 pixel
+GeoTIFFs report WGS84 geographic coordinates and matching pixel spacing,
+with origins differing by less than a pixel. The shared window starts at
+column 2,048 and row 11,008 (zero-based) and spans 30,208 × 11,776 pixels.
+All rows were readable and the full-resolution alpha channel was opaque
+throughout that window on both dates. No missing imagery was filled in.
+Small differences in alignment and lighting can remain.
+
+To recreate the display files with GDAL 3.8.5, verify the source grid and
+window coverage first. Use the following R call once per date with the matching
+GeoTIFF path as `source_tif` and a new file path as `output_webp`.
+
+```r
+sf::gdal_utils(
+  "translate", source_tif, output_webp,
+  options = c("-of", "WEBP", "-co", "QUALITY=87", "-b", "1", "-b", "2", "-b", "3",
+              "-srcwin", "2048", "11008", "30208", "11776",
+              "-outsize", "2360", "920", "-r", "average"),
+  config_options = c(GDAL_PAM_ENABLED = "NO")
+)
+```
+
+Keep only the two WebP files in `assets/coki/`, named
+`plot-b-0-0-20260223.webp` and `plot-b-0-0-20260422.webp`. Quarto copies them
+to `docs/assets/coki/`. The slider in `index.qmd` supports dragging,
+arrow keys, a full view of either date and a centered split view.
 
 ## All-coral cover workflow
 

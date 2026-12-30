@@ -15,10 +15,6 @@ resources:
 source("R/03_outplant_interval_workflow.R")
 source("R/05_interactive_coki_map.R")
 
-# Optional matched photographs. Leave this off until two views of the same
-# location and their survey dates have been confirmed. See the project README.
-reef_pair <- NULL
-
 # Count each site's initial group once. Later plantings (including Coki E's
 # second group) contribute to measured area but have a separate survival history.
 home_baselines <- outplant_cumulative_survival_summary |>
@@ -175,6 +171,7 @@ home_map
 </div>
 
 ```{=html}
+<a class="compare-link" href="#plot-b-comparison">Compare Plot B photomosaics <span aria-hidden="true">↓</span></a>
 <details class="survey-key">
   <summary>How to read the survey results</summary>
   <p>We count each coral outlined in the first survey of a site once. If it splits, one living piece keeps its history going. Two corals that fuse can share a living descendant. An unresolved match means we cannot confirm the outcome.</p>
@@ -184,30 +181,26 @@ home_map
 </section>
 ```
 
-```{r}
-#| label: matched-survey-photos
-#| echo: false
-#| results: asis
-
-# Never present unrelated photographs as a repeat survey.
-if (!is.null(reef_pair)) {
-  stopifnot(length(reef_pair$files) == 2L, all(file.exists(reef_pair$files)),
-            length(reef_pair$site) == 1L, inherits(reef_pair$dates, "Date"),
-            length(reef_pair$dates) == 2L, reef_pair$dates[1] < reef_pair$dates[2],
-            reef_pair$files[1] != reef_pair$files[2], nzchar(reef_pair$site))
-  cat(sprintf(
-    '<section class="shore-width reef-comparison"><h2>%s through time</h2>
-     <div class="reef-pair"><img src="%s" alt="Earlier survey, %s"><img src="%s" alt="Later survey, %s">
-     <input type="range" aria-label="Reveal the earlier survey" value="50" min="0" max="100"></div>
-     <div class="visit-limits"><span>%s</span><span>%s</span></div></section>',
-    htmlEscape(reef_pair$site), htmlEscape(reef_pair$files[1], attribute = TRUE), format(reef_pair$dates[1]),
-    htmlEscape(reef_pair$files[2], attribute = TRUE), format(reef_pair$dates[2]),
-    format(reef_pair$dates[1], "%d %b %Y"), format(reef_pair$dates[2], "%d %b %Y")
-  ))
-}
-```
-
 ```{=html}
+<section id="plot-b-comparison" class="shore-width reef-comparison" aria-labelledby="pair-title">
+  <p class="shore-label">Coki Beach · Section 0-0</p>
+  <h2 id="pair-title">Plot B, two months apart</h2>
+  <p class="shore-deck" id="pair-help">Drag the divider to compare the same patch of reef in two photomosaics. Choose a date to see that view on its own.</p>
+  <div class="reef-pair">
+    <img src="assets/coki/plot-b-0-0-20260223.webp" alt="Overhead view of the reef and sand channels in Plot B on 23 Feb 2026" width="2360" height="920" loading="lazy">
+    <img src="assets/coki/plot-b-0-0-20260422.webp" alt="The same reef and sand channels in Plot B on 22 Apr 2026" width="2360" height="920" loading="lazy">
+    <input type="range" aria-label="Reveal more of the earlier photomosaic" aria-describedby="pair-help" value="50" min="0" max="100">
+    <span class="reef-divider" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path d="M12 10l-6 6 6 6M20 10l6 6-6 6"/></svg>
+    </span>
+  </div>
+  <div class="reef-dates" role="group" aria-label="Photomosaic views">
+    <button type="button" data-reveal="100">23 Feb 2026</button>
+    <button type="button" data-reveal="50">Split view</button>
+    <button type="button" data-reveal="0">22 Apr 2026</button>
+  </div>
+</section>
+
 <section class="shore-story" aria-labelledby="journey-title">
   <div class="shore-width story-grid">
     <div class="story-photos">
@@ -269,7 +262,7 @@ if (!is.null(reef_pair)) {
 
 <footer class="shore-credit" id="photo-credit">
   <div class="shore-width">
-    <strong>Photography by Dan Mele</strong>
+    <strong>Nursery and reef restoration photography by Dan Mele</strong>
     <p>Coral nursery and reef work at Coral World Ocean and Reef Initiative (CWORI), St. Thomas, U.S. Virgin Islands.</p>
     <p>This project is supported by the DPNR Division of Territorial Parks &amp; Protected Areas through the NOAA Climate Resilience Regional Challenge Grant. Visit <a href="https://dpnr.vi.gov/parks/crrc">dpnr.vi.gov/parks/crrc</a> to learn more about programs funded through this opportunity!</p>
   </div>

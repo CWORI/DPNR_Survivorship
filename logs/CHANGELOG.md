@@ -1,5 +1,17 @@
 # Change record
 
+## 2026-12-30 Plot B comparison and scouting selections
+
+Added matching February 23 and April 22, 2026 views of part of Coki B
+section 0-0. Only the valid window from each partial GeoTIFF is used.
+Checked the comparison with mouse, keyboard and touch. Added the two
+display images and homepage script to the pre-push file checks.
+
+The NCRMP map now combines selected species for ranking, highlighting
+and CSV export. Checked 75 combinations across both survey years and
+verified all OFAV and OFRA scores and ranks in three downloads. The
+underlying survey records and Coki analyses are unchanged.
+
 ## 2026-12-29 CWORI header and NOAA survey comparison
 
 Added the transparent CWORI logo beside the website title on all four pages.

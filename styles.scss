@@ -604,12 +604,75 @@ body:has(.site-hero) {
   p { margin: .6rem 0 0; }
 }
 .survey-key { margin-top: 1rem; max-width: 77ch; color: #426067; font-size: .9rem; }
+.compare-link { display: inline-block; margin-top: 1rem; color: var(--lagoon); font-weight: 650; }
+.reef-comparison {
+  border-top: 1px solid #c9dedb;
+  .shore-deck { margin-bottom: 1.3rem; }
+}
 .reef-pair {
+  --reveal: 50%;
   position: relative;
-  margin: 1.5rem 0 .5rem;
-  img { display: block; width: 100%; }
-  img + img { position: absolute; inset: 0; height: 100%; clip-path: inset(0 0 0 var(--reveal, 50%)); }
-  input { position: absolute; width: 100%; top: 50%; margin: 0; cursor: ew-resize; accent-color: var(--sand); }
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  background: var(--ocean);
+  img { display: block; width: 100%; height: auto; }
+  img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--reveal)); }
+  // Keep the native range control for touch, keyboard and screen readers.
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: ew-resize;
+    opacity: 0;
+    touch-action: pan-y;
+  }
+  &:has(input:focus-visible) { outline: 3px solid #b36b00; outline-offset: 4px; }
+}
+.reef-divider {
+  pointer-events: none;
+  position: absolute;
+  inset-block: 0;
+  left: var(--reveal);
+  width: 3px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 6px #03202b99;
+  svg {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    max-width: none;
+    width: clamp(36px, 5vw, 50px);
+    padding: 4px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 10px #031f2a66;
+    stroke: var(--lagoon);
+    stroke-width: 2.4;
+    fill: none;
+  }
+}
+.reef-dates {
+  display: flex;
+  gap: .2rem;
+  justify-content: space-between;
+  margin-top: .8rem;
+  button {
+    color: var(--lagoon);
+    background: #fff;
+    border: 1px solid #bcd8d5;
+    border-radius: 2rem;
+    padding: .5rem clamp(.35rem, 2vw, 1rem);
+    min-height: 42px;
+    font-size: clamp(.72rem, 2.9vw, .94rem) !important;
+    font-weight: 650 !important;
+    &:hover { background: #e2eeec; }
+    &[aria-pressed="true"] { background: var(--lagoon); color: white; border-color: var(--lagoon); }
+  }
 }
 .shore-story {
   background: #0b373e;

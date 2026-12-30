@@ -21,9 +21,24 @@
 
   const comparison = document.querySelector(".reef-pair input");
   if (comparison) {
-    comparison.oninput = () => {
-      comparison.parentElement.style.setProperty("--reveal", comparison.value + "%");
-    };
+    const views = document.querySelectorAll(".reef-dates button");
+    function showComparison() {
+      const earlier = Number(comparison.value);
+      comparison.parentElement.style.setProperty("--reveal", earlier + "%");
+      comparison.setAttribute("aria-valuetext",
+        earlier + "% " + views[0].textContent + ", " + (100 - earlier) + "% " + views[2].textContent);
+      views.forEach(button => {
+        button.setAttribute("aria-pressed", button.dataset.reveal === comparison.value);
+      });
+    }
+    comparison.oninput = showComparison;
+    views.forEach(button => {
+      button.onclick = () => {
+        comparison.value = button.dataset.reveal;
+        showComparison();
+      };
+    });
+    showComparison();
   }
 
   // Leave the rendered counts intact for readers who prefer less motion.
