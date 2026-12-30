@@ -278,10 +278,40 @@ sf::gdal_utils(
 )
 ```
 
-Keep only the two WebP files in `assets/coki/`, named
-`plot-b-0-0-20260223.webp` and `plot-b-0-0-20260422.webp`. Quarto copies them
-to `docs/assets/coki/`. The slider in `index.qmd` supports dragging,
-arrow keys, a full view of either date and a centered split view.
+The overview files in `assets/coki/` are `plot-b-0-0-20260223.webp` and
+`plot-b-0-0-20260422.webp`. The comparison loads close-ups of both dates
+only when needed. Drag the reef to pan, grab the divider to compare dates,
+or choose a date without changing position. Use the wheel, pinch or zoom
+buttons to move closer. Keyboard users can focus the image for +, −, arrow
+keys and Home, then tab to the divider to adjust the split. Reset restores
+the complete shared crop and centered divider. Full screen also works as
+an expanded view within the page on browsers that restrict fullscreen.
+
+#### Rebuilding the Plot B detail images
+
+A normal Quarto render uses the committed images. It needs no original TIFFs.
+To regenerate the close-ups from the same two source files, run the command
+below with the February and April paths in date order. This step uses R 4.4.1,
+sf 1.1.0, GDAL 3.8.5 and jsonlite 1.8.9. Allow about 3 GB for temporary storage.
+
+```sh
+Rscript scripts/01_prepare_plot_b_tiles.R "$FEBRUARY_TIFF" "$APRIL_TIFF"
+```
+
+The [preparation script](scripts/01_prepare_plot_b_tiles.R) checks the source
+grids and both cropped alpha bands. It writes WebP tiles into
+`assets/coki/plot-b-detail/<YYYYMMDD>/<step>/<x>-<y>.webp`. Each tile covers
+1,024 × 1,024 output pixels plus up to two pixels of overlap at the right
+and bottom. Indices start at the upper left at zero. Steps 8, 4, 2 and 1
+are source pixels per output pixel on each axis. Coarser views use averages.
+Step 1 retains the native pixel spacing. These are lossy display copies at
+WebP quality 84. Use the original survey data for quantitative measurements.
+
+Each date has 482 tiles. The script skips completed files on reruns with
+the same inputs and settings. Archive the previous set first if those
+change. Keep the dimensions, levels and overlap in sync with
+`assets/home.js` and the grid checks in `scripts/pre_push_check.R`.
+Quarto copies the entire image tree into `docs/assets/coki/`.
 
 ## All-coral cover workflow
 

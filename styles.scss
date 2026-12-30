@@ -609,32 +609,99 @@ body:has(.site-hero) {
   border-top: 1px solid #c9dedb;
   .shore-deck { margin-bottom: 1.3rem; }
 }
+.reef-tools {
+  display: flex;
+  align-items: center;
+  gap: clamp(.25rem, 1vw, .65rem);
+  margin-bottom: .75rem;
+  button {
+    min-height: 42px;
+    min-width: 42px;
+    color: var(--lagoon);
+    background: #fff;
+    border: 1px solid #bcd8d5;
+    border-radius: 2rem;
+    font-size: .89rem !important;
+    font-weight: 650 !important;
+    padding: .45rem .95rem;
+    &:hover:not(:disabled) { background: #d9eeeb; }
+    &:disabled { opacity: .56; }
+  }
+  #reef-in, #reef-out {
+    font-size: 1.4rem !important;
+    padding: 0;
+    line-height: 1;
+  }
+  #reef-scale {
+    font-size: .9rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    min-width: 3.2rem;
+    text-align: center;
+  }
+  #reef-expand {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    svg { width: 1rem; fill: none; stroke: currentColor; stroke-width: 2; }
+  }
+}
 .reef-pair {
   --reveal: 50%;
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  aspect-ratio: 2360 / 920;
   border-radius: 1.15rem;
   background: var(--ocean);
-  img { display: block; width: 100%; height: auto; }
-  img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--reveal)); }
-  // Keep the native range control for touch, keyboard and screen readers.
+  touch-action: none;
+  user-select: none;
+  cursor: ew-resize;
+  &.zoomed { cursor: grab; }
+  &.zoomed:active { cursor: grabbing; }
+  // Pointer gestures are shared with the divider. The range handles keyboard input.
   input {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     margin: 0;
-    cursor: ew-resize;
     opacity: 0;
-    touch-action: pan-y;
+    pointer-events: none;
   }
-  &:has(input:focus-visible) { outline: 3px solid #b36b00; outline-offset: 4px; }
+  &:focus-visible, &:has(input:focus-visible) { outline: 3px solid #b36b00; outline-offset: 4px; }
 }
-.reef-divider {
-  pointer-events: none;
+.reef-layer {
   position: absolute;
-  inset-block: 0;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  & + & { clip-path: inset(0 0 0 var(--reveal)); }
+}
+.reef-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  img { position: absolute; display: block; width: 100%; height: 100%; max-width: none; }
+}
+#reef-status {
+  position: absolute;
+  bottom: .5rem;
+  left: .5rem;
+  padding: .25rem .55rem;
+  border-radius: .45rem;
+  background: #063a42ed;
+  color: white;
+  font-size: .8rem;
+  pointer-events: none;
+}
+.reef-caption { margin: .9rem 0 0; color: #49676b; font-size: .86rem; }
+.reef-divider {
+  cursor: ew-resize;
+  &::before { content: ""; position: absolute; inset: 0 -22px; }
+  position: absolute;
+  inset-block: var(--reef-gap, 0);
   left: var(--reveal);
   width: 3px;
   transform: translateX(-50%);
@@ -673,6 +740,41 @@ body:has(.site-hero) {
     &:hover { background: #e2eeec; }
     &[aria-pressed="true"] { background: var(--lagoon); color: white; border-color: var(--lagoon); }
   }
+}
+// A modal provides the same controls when the browser lacks element fullscreen.
+#reef-lightbox {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  &::backdrop { background: #06252b; }
+}
+html:has(#reef-lightbox[open]) { overflow: hidden; }
+.reef-viewer:fullscreen, #reef-lightbox .reef-viewer {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: max(.6rem, env(safe-area-inset-top)) max(.65rem, env(safe-area-inset-right))
+           max(.6rem, env(safe-area-inset-bottom)) max(.65rem, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  color: white;
+  background: #06252b;
+  .reef-pair { flex: 1; min-height: 0; aspect-ratio: auto; border-radius: .55rem; }
+  .reef-dates button[aria-pressed="true"] { border-color: #84d9cd; }
+}
+@media (max-width: 480px) {
+  .reef-tools {
+    button { font-size: .8rem !important; padding-inline: .6rem; }
+    #reef-scale { min-width: 2.5rem; font-size: .8rem; }
+    #reef-expand svg { display: none; }
+  }
+}
+@media (max-width: 360px) {
+  .reef-tools button { padding-inline: .4rem; min-width: 38px; }
 }
 .shore-story {
   background: #0b373e;

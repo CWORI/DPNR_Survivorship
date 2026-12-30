@@ -3,7 +3,7 @@ title: "Restoring the reef at Coki Beach"
 page-layout: full
 toc: false
 resources:
-  - assets/coki/*
+  - assets/coki/**
   - assets/home.js
 ---
 
@@ -185,20 +185,43 @@ home_map
 <section id="plot-b-comparison" class="shore-width reef-comparison" aria-labelledby="pair-title">
   <p class="shore-label">Coki Beach · Section 0-0</p>
   <h2 id="pair-title">Plot B, two months apart</h2>
-  <p class="shore-deck" id="pair-help">Drag the divider to compare the same patch of reef in two photomosaics. Choose a date to see that view on its own.</p>
-  <div class="reef-pair">
-    <img src="assets/coki/plot-b-0-0-20260223.webp" alt="Overhead view of the reef and sand channels in Plot B on 23 Feb 2026" width="2360" height="920" loading="lazy">
-    <img src="assets/coki/plot-b-0-0-20260422.webp" alt="The same reef and sand channels in Plot B on 22 Apr 2026" width="2360" height="920" loading="lazy">
-    <input type="range" aria-label="Reveal more of the earlier photomosaic" aria-describedby="pair-help" value="50" min="0" max="100">
-    <span class="reef-divider" aria-hidden="true">
-      <svg viewBox="0 0 32 32"><path d="M12 10l-6 6 6 6M20 10l6 6-6 6"/></svg>
-    </span>
+  <p class="shore-deck" id="pair-help">Zoom in with the buttons, scroll wheel or a pinch. Drag the reef to move around and slide the divider to compare the same coral on both dates.</p>
+  <div class="reef-viewer">
+    <div class="reef-tools" role="group" aria-label="Photomosaic controls">
+      <button type="button" id="reef-out" aria-label="Zoom out" disabled>−</button>
+      <output id="reef-scale" aria-label="Zoom level">1×</output>
+      <button type="button" id="reef-in" aria-label="Zoom in">+</button>
+      <button type="button" id="reef-reset">Reset</button>
+      <button type="button" id="reef-expand" aria-pressed="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>
+        <span>Full screen</span>
+      </button>
+    </div>
+    <div class="reef-pair" tabindex="0" role="group" aria-label="Plot B photomosaics. Use plus and minus to zoom, arrow keys to pan and Home to reset." aria-describedby="pair-help">
+      <div class="reef-layer" data-date="20260223">
+        <div class="reef-image">
+          <img src="assets/coki/plot-b-0-0-20260223.webp" alt="Overhead view of the reef and sand channels in Plot B on 23 Feb 2026" width="2360" height="920" loading="lazy">
+        </div>
+      </div>
+      <div class="reef-layer" data-date="20260422">
+        <div class="reef-image">
+          <img src="assets/coki/plot-b-0-0-20260422.webp" alt="The same reef and sand channels in Plot B on 22 Apr 2026" width="2360" height="920" loading="lazy">
+        </div>
+      </div>
+      <input type="range" aria-label="Reveal more of the earlier photomosaic" aria-describedby="pair-help" value="50" min="0" max="100">
+      <span class="reef-divider" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M12 10l-6 6 6 6M20 10l6 6-6 6"/></svg>
+      </span>
+      <span id="reef-status" role="status" hidden></span>
+    </div>
+    <div class="reef-dates" role="group" aria-label="Photomosaic views">
+      <button type="button" data-reveal="100">23 Feb 2026</button>
+      <button type="button" data-reveal="50">Split view</button>
+      <button type="button" data-reveal="0">22 Apr 2026</button>
+    </div>
   </div>
-  <div class="reef-dates" role="group" aria-label="Photomosaic views">
-    <button type="button" data-reveal="100">23 Feb 2026</button>
-    <button type="button" data-reveal="50">Split view</button>
-    <button type="button" data-reveal="0">22 Apr 2026</button>
-  </div>
+  <dialog id="reef-lightbox" aria-label="Full screen Plot B comparison"></dialog>
+  <p class="reef-caption">The two surveys differ slightly in lighting and alignment. Use nearby reef features to check that you’re looking at the same colony.</p>
 </section>
 
 <section class="shore-story" aria-labelledby="journey-title">

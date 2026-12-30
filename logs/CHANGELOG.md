@@ -1,5 +1,14 @@
 # Change record
 
+## 2026-12-30 Detailed Plot B comparison
+
+Kept the same matched window for February 23 and April 22, 2026.
+Added synchronized zoom and pan, a full-screen view, keyboard navigation
+and reset. The site requests matching portions of both dates when zoomed.
+The 964 detail images come from the verified source windows at four
+resolutions. The pre-push check now verifies both complete grids.
+Original survey files, analytical results and the NCRMP map are unchanged.
+
 ## 2026-12-30 Plot B comparison and scouting selections
 
 Added matching February 23 and April 22, 2026 views of part of Coki B

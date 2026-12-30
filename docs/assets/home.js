@@ -19,27 +19,8 @@
     });
   });
 
-  const comparison = document.querySelector(".reef-pair input");
-  if (comparison) {
-    const views = document.querySelectorAll(".reef-dates button");
-    function showComparison() {
-      const earlier = Number(comparison.value);
-      comparison.parentElement.style.setProperty("--reveal", earlier + "%");
-      comparison.setAttribute("aria-valuetext",
-        earlier + "% " + views[0].textContent + ", " + (100 - earlier) + "% " + views[2].textContent);
-      views.forEach(button => {
-        button.setAttribute("aria-pressed", button.dataset.reveal === comparison.value);
-      });
-    }
-    comparison.oninput = showComparison;
-    views.forEach(button => {
-      button.onclick = () => {
-        comparison.value = button.dataset.reveal;
-        showComparison();
-      };
-    });
-    showComparison();
-  }
+  const viewer = document.querySelector(".reef-viewer");
+  if (viewer) setupReefViewer(viewer);
 
   // Leave the rendered counts intact for readers who prefer less motion.
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -62,6 +43,282 @@
     watch.observe(stats);
   }
 })();
+
+// Both dates use the same camera in source pixels. The divider clips the
+// second view in screen space, so moving it never shifts either photograph.
+function setupReefViewer(viewer) {
+  const frame = viewer.querySelector(".reef-pair");
+  const layers = [...frame.querySelectorAll(".reef-layer")];
+  const slider = frame.querySelector("input");
+  const views = viewer.querySelectorAll(".reef-dates button");
+  const zoomIn = viewer.querySelector("#reef-in");
+  const zoomOut = viewer.querySelector("#reef-out");
+  const scaleLabel = viewer.querySelector("#reef-scale");
+  const status = viewer.querySelector("#reef-status");
+  const expand = viewer.querySelector("#reef-expand");
+  const dialog = document.getElementById("reef-lightbox");
+
+  // The tile grid comes from scripts/01_prepare_plot_b_tiles.R.
+  const width = 30208, height = 11776;
+  const tileSize = 1024;
+  const overlap = 2;
+  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+  let centerX = width / 2, centerY = height / 2;
+  let zoom = 1;
+  let scale, fit, frameWidth, frameHeight;
+  let tileTimer;
+  let fillOnOpen = false;
+
+  function showComparison() {
+    const earlier = Number(slider.value);
+    frame.style.setProperty("--reveal", earlier + "%");
+    slider.setAttribute("aria-valuetext",
+      earlier + "% " + views[0].textContent + ", " + (100 - earlier) + "% " + views[2].textContent);
+    views.forEach(button => {
+      button.setAttribute("aria-pressed", button.dataset.reveal === slider.value);
+    });
+  }
+  slider.oninput = showComparison;
+  views.forEach(button => {
+    button.onclick = () => {
+      slider.value = button.dataset.reveal;
+      showComparison();
+    };
+  });
+  showComparison();
+
+  // Keep the overview beneath the tiles. Load both dates for the visible
+  // rectangle so the user can move the divider without waiting for a download.
+  const tiles = new Map();
+  let loadingTimer;
+  const isLoading = () => [...tiles.values()].some(image => image.style.visibility === "hidden");
+
+  function addTile(layer, src, x, y, step) {
+    const span = tileSize * step;
+    const image = new Image();
+    image.alt = "";
+    image.style.visibility = "hidden";
+    image.style.left = x * span / width * 100 + "%";
+    image.style.top = y * span / height * 100 + "%";
+    image.style.width = Math.min(span + overlap * step, width - x * span) / width * 100 + "%";
+    image.style.height = Math.min(span + overlap * step, height - y * span) / height * 100 + "%";
+    image.onload = () => {
+      image.style.visibility = "visible";
+      if (status.textContent === "Loading detail…" && !isLoading()) status.hidden = true;
+    };
+    image.onerror = () => {
+      if (!image.isConnected) return;
+      clearTimeout(loadingTimer);
+      status.textContent = "Some close-ups couldn’t load. The overview is still available.";
+      status.hidden = false;
+      tiles.delete(src);
+      image.remove();
+    };
+    layer.querySelector(".reef-image").append(image);
+    tiles.set(src, image);
+    image.src = src;
+  }
+
+  function loadTiles() {
+    // Choose the coarsest layer within 15% of display resolution, up to 2×
+    // screen density. The overview already covers the first 2,360 pixels.
+    const density = scale * Math.min(window.devicePixelRatio, 2);
+    const step = [8, 4, 2, 1].find(n => density * n <= 1.15) || 1;
+    const span = tileSize * step;
+    const left = Math.max(0, centerX - frameWidth / (2 * scale));
+    const right = Math.min(width, centerX + frameWidth / (2 * scale));
+    const top = Math.max(0, centerY - frameHeight / (2 * scale));
+    const bottom = Math.min(height, centerY + frameHeight / (2 * scale));
+    const needed = new Set();
+
+    if (zoom > 1 && density * width > 2360) {
+      for (let y = Math.floor(top / span); y * span < bottom; y++) {
+        for (let x = Math.floor(left / span); x * span < right; x++) {
+          for (const layer of layers) {
+            const src = "assets/coki/plot-b-detail/" + layer.dataset.date + "/" + step + "/" + x + "-" + y + ".webp";
+            needed.add(src);
+            if (tiles.has(src)) continue;
+            addTile(layer, src, x, y, step);
+          }
+        }
+      }
+    }
+    for (const [src, image] of tiles) {
+      if (!needed.has(src)) {
+        image.remove();
+        tiles.delete(src);
+      }
+    }
+    if (isLoading()) {
+      loadingTimer = setTimeout(() => {
+        if (!isLoading()) return;
+        status.textContent = "Loading detail…";
+        status.hidden = false;
+      }, 350);
+    }
+  }
+
+  function draw() {
+    // At fit, letterbox the reef if the screen has a different aspect ratio.
+    // Once zoomed in, clamp each axis so panning never leaves the reef.
+    const maxZoom = 1 / fit;
+    zoom = clamp(zoom, 1, maxZoom);
+    scale = fit * zoom;
+    const halfWidth = Math.min(width / 2, frameWidth / (2 * scale));
+    const halfHeight = Math.min(height / 2, frameHeight / (2 * scale));
+    centerX = clamp(centerX, halfWidth, width - halfWidth);
+    centerY = clamp(centerY, halfHeight, height - halfHeight);
+    for (const layer of layers) {
+      const image = layer.querySelector(".reef-image");
+      image.style.width = width * scale + "px";
+      image.style.height = height * scale + "px";
+      image.style.left = frameWidth / 2 - centerX * scale + "px";
+      image.style.top = frameHeight / 2 - centerY * scale + "px";
+    }
+    frame.classList.toggle("zoomed", zoom > 1);
+    zoomOut.disabled = zoom === 1;
+    zoomIn.disabled = zoom === maxZoom;
+    const gap = Math.max(0, (frameHeight - height * scale) / 2);
+    frame.style.setProperty("--reef-gap", gap + "px");
+    scaleLabel.textContent = Number(zoom.toFixed(1)) + "×";
+    status.hidden = true;
+    clearTimeout(loadingTimer);
+    clearTimeout(tileTimer);
+    tileTimer = setTimeout(loadTiles, zoom === 1 ? 0 : 80);
+  }
+
+  function resize() {
+    frameWidth = frame.clientWidth;
+    frameHeight = frame.clientHeight;
+    if (!frameWidth || !frameHeight) return;
+    fit = Math.min(frameWidth / width, frameHeight / height);
+    // On a tall phone, open the overview large enough to fill the screen.
+    // Preserve any existing close-up. Reset still fits the whole survey.
+    if (fillOnOpen && (dialog.open || document.fullscreenElement === viewer)) {
+      zoom = Math.max(frameWidth / width, frameHeight / height) / fit;
+      fillOnOpen = false;
+    }
+    draw();
+  }
+  resize();
+  new ResizeObserver(resize).observe(frame);
+
+  // Keep the same reef feature under the cursor or midpoint of a pinch.
+  // Coordinates are measured from the center of the viewer in CSS pixels.
+  function zoomBy(factor, x = 0, y = 0) {
+    zoom = clamp(zoom * factor, 1, 1 / fit);
+    centerX += x / scale - x / (fit * zoom);
+    centerY += y / scale - y / (fit * zoom);
+    draw();
+  }
+  function reset() {
+    zoom = 1;
+    slider.value = 50;
+    showComparison();
+    draw();
+  }
+  zoomIn.onclick = () => zoomBy(2);
+  zoomOut.onclick = () => zoomBy(.5);
+  viewer.querySelector("#reef-reset").onclick = reset;
+  frame.addEventListener("wheel", event => {
+    if (!event.ctrlKey && zoom === 1 && event.deltaY > 0) return;
+    event.preventDefault();
+    const box = frame.getBoundingClientRect();
+    const delta = event.deltaY * (event.deltaMode ? 16 : 1);
+    zoomBy(Math.exp(-clamp(delta, -200, 200) * .003),
+           event.clientX - box.left - frameWidth / 2, event.clientY - box.top - frameHeight / 2);
+  }, {passive: false});
+
+  frame.onkeydown = event => {
+    if (event.target === slider) return;
+    const move = Math.min(frameWidth, frameHeight) / (4 * scale);
+    switch (event.key) {
+      case "+": case "=": zoomBy(2); break;
+      case "-": zoomBy(.5); break;
+      case "Home": reset(); break;
+      case "ArrowLeft": centerX -= move; draw(); break;
+      case "ArrowRight": centerX += move; draw(); break;
+      case "ArrowUp": centerY -= move; draw(); break;
+      case "ArrowDown": centerY += move; draw(); break;
+      default: return;
+    }
+    event.preventDefault();
+  };
+
+  // At the overview, a drag anywhere still moves the slider. After zooming,
+  // grab the divider to compare dates or grab the photograph to pan.
+  const pointers = new Map();
+  let sliding = false;
+  function revealAt(x) {
+    slider.value = clamp(100 * (x - frame.getBoundingClientRect().left) / frameWidth, 0, 100);
+    showComparison();
+  }
+  frame.onpointerdown = event => {
+    if (event.button !== 0 || pointers.size >= 2) return;
+    frame.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, event);
+    sliding = pointers.size === 1 && (zoom === 1 || !!event.target.closest(".reef-divider"));
+    if (sliding && event.pointerType === "mouse") revealAt(event.clientX);
+  };
+  frame.onpointermove = event => {
+    const old = pointers.get(event.pointerId);
+    if (!old) return;
+    pointers.set(event.pointerId, event);
+    if (sliding) {
+      revealAt(event.clientX);
+    } else if (pointers.size === 2) {
+      const other = [...pointers.values()].find(p => p.pointerId !== event.pointerId);
+      const distance = p => Math.hypot(p.clientX - other.clientX, p.clientY - other.clientY);
+      const before = distance(old), after = distance(event);
+      if (!before || !after) return;
+      const box = frame.getBoundingClientRect();
+      centerX -= (event.clientX - old.clientX) / (2 * scale);
+      centerY -= (event.clientY - old.clientY) / (2 * scale);
+      zoomBy(after / before,
+             (event.clientX + other.clientX - frameWidth) / 2 - box.left,
+             (event.clientY + other.clientY - frameHeight) / 2 - box.top);
+    } else {
+      centerX -= (event.clientX - old.clientX) / scale;
+      centerY -= (event.clientY - old.clientY) / scale;
+      draw();
+    }
+  };
+  frame.onpointerup = event => {
+    if (sliding && pointers.has(event.pointerId)) revealAt(event.clientX);
+    pointers.delete(event.pointerId);
+  };
+  frame.onpointercancel = frame.onlostpointercapture = event => pointers.delete(event.pointerId);
+
+  // Keep this same viewer and its position if element fullscreen is unavailable.
+  function labelScreen() {
+    const full = document.fullscreenElement === viewer || dialog.open;
+    expand.setAttribute("aria-pressed", full);
+    expand.querySelector("span").textContent = full ? "Exit full screen" : "Full screen";
+  }
+  document.addEventListener("fullscreenchange", labelScreen);
+  dialog.onclose = () => {
+    dialog.before(viewer);
+    labelScreen();
+    expand.focus({preventScroll: true});
+  };
+  expand.onclick = async () => {
+    if (dialog.open) return dialog.close();
+    if (document.fullscreenElement === viewer) return document.exitFullscreen();
+    fillOnOpen = zoom === 1;
+    if (document.fullscreenEnabled && viewer.requestFullscreen) {
+      try {
+        await viewer.requestFullscreen();
+        return;
+      } catch {
+        // Some browsers advertise fullscreen but restrict which elements can use it.
+      }
+    }
+    dialog.append(viewer);
+    dialog.showModal();
+    labelScreen();
+    expand.focus({preventScroll: true});
+  };
+}
 
 // Leaflet calls this after it has drawn the GPS boundaries and loaded the data.
 window.connectCokiMap = function(map, data) {

@@ -89,8 +89,21 @@ required_files <- c(
   "outputs/Tables/coki_interactive_map_summary.csv"
 )
 
+# Verify every location in both date grids, including the short edge tiles.
+tile_files <- character()
+for (step in c(8, 4, 2, 1)) {
+  grid <- ceiling(c(30208, 11776) / (1024 * step))
+  xy <- expand.grid(x = seq_len(grid[1]) - 1, y = seq_len(grid[2]) - 1)
+  for (date in c("20260223", "20260422")) {
+    tile_files <- c(tile_files, file.path(
+      "assets", "coki", "plot-b-detail", date, step, sprintf("%d-%d.webp", xy$x, xy$y)
+    ))
+  }
+}
 checks <- c(
   check_file_exists(required_files, root),
+  check_file_exists(tile_files, root),
+  check_file_exists(file.path("docs", tile_files), root),
   check_audit_file("outputs/Tables/outplant_file_audit.csv", root, "Outplant")
 )
 
